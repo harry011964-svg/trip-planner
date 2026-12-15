@@ -57,10 +57,6 @@
   .header h1 { font-size: 21px; margin: 8px 0 4px; }
   .header .meta { font-size: 13px; opacity: .9; }
 
-  .dayTabs { display: flex; gap: 8px; padding: 16px 16px 0; overflow-x: auto; }
-  .dayTabs button { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 14px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .dayTabs button.on { background: var(--accent2); color: #fff; border-color: var(--accent2); }
-
   /* 숙소 고정 칸 */
   .stay-wrap { padding: 16px 16px 0; }
   .stay-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
@@ -70,14 +66,20 @@
   .stay-card .pin { font-size: 11px; color: var(--soft-text); font-weight: 700; }
   .stay-card .name { font-size: 15px; font-weight: 700; margin-top: 2px; }
   .stay-card .addr { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-  .stay-card .sact { display: flex; gap: 6px; flex-direction: column; }
-  .stay-card .sact button { border: none; background: var(--soft); color: var(--soft-text); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
-  .stay-card .sact button.nav { background: #fff; border: 1px solid var(--line); color: var(--text); }
+  .stay-card .sub-info { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .stay-card .edit { border: none; background: var(--soft); color: var(--soft-text); font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+  .stay-card .nav-btn { border: 1px solid var(--line); background: #fff; color: var(--text); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 999px; cursor: pointer; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
+  .stay-card .nav-btn .n { display: inline-flex; width: 14px; height: 14px; border-radius: 3px; background: var(--naver); color: #fff; font-size: 10px; font-weight: 800; align-items: center; justify-content: center; }
+  .stay-card .actions-col { display: flex; flex-direction: column; align-items: flex-end; }
   .stay-empty { background: var(--card); border: 2px dashed #E8C9B3; border-radius: 18px; padding: 18px; text-align: center; cursor: pointer; }
   .stay-empty b { display: block; font-size: 14px; color: var(--soft-text); }
   .stay-empty span { font-size: 12px; color: var(--muted); }
   .stay-note { font-size: 11px; color: var(--muted); margin-top: 6px; padding: 0 4px; }
-  .stay-off { font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .stay-off { margin: 16px 16px 0; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+
+  .dayTabs { display: flex; gap: 8px; padding: 16px 16px 0; overflow-x: auto; }
+  .dayTabs button { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 14px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .dayTabs button.on { background: var(--accent2); color: #fff; border-color: var(--accent2); }
 
   .section { padding: 16px 16px 4px; }
   .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
@@ -103,7 +105,7 @@
   .actions button { border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .btn-map { flex: 1; background: #fff; border: 1px solid var(--line) !important; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 0; color: var(--text); }
   .btn-map .n { display: inline-flex; width: 18px; height: 18px; border-radius: 4px; background: var(--naver); color: #fff; font-size: 12px; font-weight: 800; align-items: center; justify-content: center; }
-  .btn-edit { flex: 1; padding: 9px 0; background: var(--bg); color: var(--text); border: 1px solid var(--line) !important; }
+  .btn-check { flex: 1; padding: 9px 0; background: var(--bg); color: var(--text); border: 1px solid var(--line) !important; }
 
   .money { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
   .money .amt { font-weight: 700; color: var(--text); }
@@ -150,7 +152,7 @@
   .modal { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 26px 26px 0 0; padding: 22px 20px 28px; max-height: 92vh; overflow-y: auto; }
   .modal .grip { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
   .modal h3 { font-size: 16px; margin-bottom: 4px; }
-  .modal .desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .modal .desc { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
   .field { margin-bottom: 14px; }
   .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
   .field input, .field select { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 14px; padding: 11px 14px; font-size: 14px; font-family: inherit; }
@@ -162,13 +164,17 @@
   .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: .2s; }
   .switch.on { background: var(--accent2); }
   .switch.on::after { left: 21px; }
-  .map-check { font-size: 12px; color: var(--soft-text); background: var(--soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; }
+  .map-check { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 14px; padding: 10px 12px; font-size: 12px; color: var(--soft-text); margin-bottom: 14px; }
   .modal .row { display: flex; gap: 8px; margin-top: 6px; }
   .modal .row button { flex: 1; border: none; border-radius: 999px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; }
   .btn-del { background: #FFF5F2; color: #B5523E; flex: 0 0 auto !important; padding: 13px 18px !important; }
   .btn-cancel { background: var(--bg); color: var(--text); }
   .btn-save { background: var(--accent2); color: #fff; }
   .btn-save:disabled { background: #EBD3C2; cursor: default; }
+
+  .seg { display: flex; background: var(--bg); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+  .seg button { flex: 1; border: none; background: transparent; padding: 8px 0; border-radius: 999px; font-size: 13px; color: var(--muted); cursor: pointer; font-weight: 600; }
+  .seg button.on { background: var(--card); color: var(--accent2); box-shadow: 0 2px 6px rgba(120,80,60,.08); }
 
   .date-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .date-pick button { border: 1px solid var(--line); background: var(--bg); border-radius: 14px; padding: 10px 12px; text-align: left; cursor: pointer; color: var(--text); font-size: 13px; }
@@ -193,9 +199,6 @@
   .search-box { position: relative; }
   .search-box input { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 12px 16px 12px 40px; font-size: 14px; }
   .search-box::before { content: "🔍"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; }
-  .seg { display: flex; background: var(--bg); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
-  .seg button { flex: 1; border: none; background: transparent; padding: 8px 0; border-radius: 999px; font-size: 13px; color: var(--muted); cursor: pointer; font-weight: 600; }
-  .seg button.on { background: var(--card); color: var(--accent2); box-shadow: 0 2px 6px rgba(120,80,60,.08); }
   .result-list { margin-top: 10px; max-height: 240px; overflow-y: auto; }
   .result { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 8px; cursor: pointer; background: var(--card); }
   .result.on { border-color: var(--accent2); background: var(--soft); }
@@ -248,13 +251,12 @@
       <div class="meta" id="tripMeta"></div>
     </div>
 
-    <div class="dayTabs" id="dayTabs"></div>
+    <div id="stayWrap" class="stay-wrap"></div>
 
-    <!-- 숙소 고정 칸 (연박일 때만 표시) -->
-    <div class="stay-wrap" id="stayWrap">
-      <div class="stay-label">🛏 이번 여행 숙소</div>
-      <div id="stayArea"></div>
-      <div class="stay-note">숙소는 여행 전체에 하나만 고정돼요. 날짜별 숙소가 필요하면 일정에 숙소를 따로 추가하세요.</div>
+    <div class="dayTabs" id="dayTabs">
+      <button class="on" onclick="showDay(1, this)">1일차</button>
+      <button onclick="showDay(2, this)">2일차</button>
+      <button onclick="showDay(3, this)">3일차</button>
     </div>
 
     <div id="dayContainer"></div>
@@ -302,6 +304,7 @@
   <div class="modal-bg" id="addTripModal"><div class="modal">
     <div class="grip"></div>
     <h3>새 여행 추가</h3>
+    <div class="desc">여행 이름, 지역, 기간을 입력해 주세요.</div>
     <div class="field"><label>여행 이름</label><input id="newName" placeholder="예: 부산 1박 2일"></div>
     <div class="field">
       <label>지역 (시/도)</label>
@@ -330,16 +333,17 @@
         <div class="cal-foot" id="calFoot">날짜를 누르세요</div>
       </div>
     </div>
-    <div class="row" style="display:flex; gap:8px"><button class="btn-cancel" style="flex:1; border:none; border-radius:999px; padding:13px; font-weight:700" onclick="closeModals()">취소</button><button class="btn-save" style="flex:1; border:none; border-radius:999px; padding:13px; font-weight:700; background:var(--accent2); color:#fff" onclick="createTrip()">만들기</button></div>
+    <div class="row"><button class="btn-cancel" onclick="closeModals()">취소</button><button class="btn-save" onclick="createTrip()">만들기</button></div>
   </div></div>
 
-  <!-- 장소·음식점·숙소 추가/수정 모달 -->
+  <!-- 장소·음식점·숙소 추가 모달 -->
   <div class="modal-bg" id="addPlaceModal"><div class="modal">
     <div class="grip"></div>
-    <h3 id="placeModalTitle">장소 · 음식점 추가</h3>
+    <h3>장소 · 음식점 추가</h3>
     <div class="seg" id="kindSeg">
       <button class="on" onclick="setKind('place', this)">📍 장소</button>
       <button onclick="setKind('food', this)">🍽 음식점</button>
+      <button id="kindStayBtn" onclick="setKind('stay', this)">🛏 숙소</button>
     </div>
     <div class="field" id="searchField">
       <label>검색</label>
@@ -356,21 +360,31 @@
     <div class="addr-card" id="addrCard" style="display:none">
       <b id="addrName">-</b>
       <span id="addrTxt">-</span>
-      <div class="hint">주소가 맞는지 확인하고 저장해 주세요.</div>
+      <div class="hint">주소가 맞는지 확인하고 추가해 주세요.</div>
     </div>
-    <div class="field" style="margin-top:12px" id="dateField">
+    <div class="field" style="margin-top:12px">
       <label>날짜</label>
       <select id="dateSel"></select>
     </div>
-    <div class="field" id="amtField" style="display:none">
-      <label>금액 (₩)</label>
-      <input id="fAmt" type="number" min="0" placeholder="₩ 0">
+    <div class="row"><button class="btn-cancel" onclick="closeModals()">취소</button><button class="btn-save" id="addBtn" disabled onclick="addPlace()">추가</button></div>
+  </div></div>
+
+  <!-- 장소 수정 모달 -->
+  <div class="modal-bg" id="editModal"><div class="modal">
+    <div class="grip"></div>
+    <h3>장소 수정</h3>
+    <div class="desc">바꾼 내용은 저장할 때만 반영돼요.</div>
+    <div class="field"><label>이름</label><input id="eName"></div>
+    <div class="field"><label>상세 주소 (길찾기에 사용돼요)</label><input id="eAddr"><div class="hint">주소를 바꾸면 네이버 길찾기 목적지도 함께 바뀌어요.</div></div>
+    <div class="two">
+      <div class="field"><label>날짜</label><select id="eDay"></select></div>
+      <div class="field"><label>금액 (₩)</label><input id="eAmt" type="number" min="0" placeholder="₩ 0"></div>
     </div>
-    <div class="toggle-row" id="doneRow"><span>방문 완료</span><button class="switch" id="fDone" onclick="this.classList.toggle('on')"></button></div>
-    <div class="row" style="display:flex; gap:8px">
-      <button id="delBtn" class="btn-del" style="display:none; border:none; border-radius:999px; padding:13px 18px; font-weight:700" onclick="deleteEditing()">삭제</button>
-      <button class="btn-cancel" style="flex:1; border:none; border-radius:999px; padding:13px; font-weight:700" onclick="closeModals()">취소</button>
-      <button class="btn-save" id="addBtn" style="flex:1; border:none; border-radius:999px; padding:13px; font-weight:700" disabled onclick="savePlace()">추가</button>
+    <div class="toggle-row"><span>방문 완료</span><button class="switch" id="eDone" onclick="this.classList.toggle('on')"></button></div>
+    <div class="row">
+      <button class="btn-del" onclick="deleteItem()">삭제</button>
+      <button class="btn-cancel" onclick="closeModals()">취소</button>
+      <button class="btn-save" onclick="saveEdit()">저장</button>
     </div>
   </div></div>
 
@@ -380,14 +394,14 @@
     <h3>숙소 고정</h3>
     <div class="desc">여행 전체에 적용되는 숙소예요. 나중에 입력해도 돼요.</div>
     <div class="field"><label>숙소 이름</label><input id="sName" placeholder="예: 오션뷰 호텔"></div>
-    <div class="field"><label>상세 주소 (길찾기에 사용돼요)</label><input id="sAddr" placeholder="예: 제주특별자치도 제주시 애월읍 ○○로 88"><div class="hint">길찾기 목적지로 쓰여요.</div></div>
+    <div class="field"><label>상세 주소</label><input id="sAddr" placeholder="예: 제주특별자치도 제주시 애월읍 ○○로 88"><div class="hint">길찾기 목적지로 쓰여요.</div></div>
     <div class="two">
       <div class="field"><label>체크인 (선택)</label><input type="time" id="sIn" value="15:00"></div>
-      <div class="field"><label>총 숙박비 (₩)</label><input type="number" id="sAmt" placeholder="₩ 0" min="0"></div>
+      <div class="field"><label>1박 금액 (₩)</label><input type="number" id="sAmt" placeholder="₩ 0" min="0"></div>
     </div>
-    <div class="row" style="display:flex; gap:8px">
-      <button class="btn-cancel" style="flex:1; border:none; border-radius:999px; padding:13px; font-weight:700" onclick="closeModals()">취소</button>
-      <button class="btn-save" style="flex:1; border:none; border-radius:999px; padding:13px; font-weight:700; background:var(--accent2); color:#fff" onclick="saveStay()">고정하기</button>
+    <div class="row">
+      <button class="btn-cancel" onclick="closeModals()">취소</button>
+      <button class="btn-save" onclick="saveStay()">고정하기</button>
     </div>
   </div></div>
 
@@ -412,25 +426,27 @@
   const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const dateOf = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
   const fmtDot = d => `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} (${'일월화수목금토'[d.getDay()]})`;
+  const $ = id => document.getElementById(id);
 
   /* ============ 저장소 (localStorage) ============ */
-  const STORAGE_KEY = 'trip-planner-v2';
+  const STORAGE_KEY = 'trip-planner-v1';
 
   function seedData(){
     return {
       trips: [
-        { id: 1, name: '제주 2박 3일', start: '2026-12-20', end: '2026-12-22', region: '제주특별자치도', ended: false, excl: 0, settle: null,
-          stay: { name: '오션뷰 호텔', addr: '제주특별자치도 제주시 애월읍 ○○로 88', checkin: '15:00', amt: 360000 },
+        { id: 1, name: '제주 2박 3일', start: '2026-12-20', end: '2026-12-22', region: '제주도', ended: false, excl: 0, settle: null, stay: null,
           items: [
             { id: 101, day: 1, type: 'place', name: '제주공항', addr: '제주특별자치도 제주시 용담이동 2180-1', done: true, amt: 0, isBase: true },
             { id: 102, day: 1, type: 'food', name: '흑돼지 한상', addr: '제주특별자치도 제주시 연동 ○○로 12', done: true, amt: 32000 },
             { id: 104, day: 2, type: 'place', name: '협재 해수욕장', addr: '제주특별자치도 제주시 한림읍 협재리 2497', done: false, amt: 0 },
             { id: 105, day: 2, type: 'food', name: '애월 카페 · 해산물 점심', addr: '제주특별자치도 제주시 애월읍 ○○길 45', done: false, amt: 58000 }
           ]},
-        { id: 2, name: '서울 나들이', start: '2026-10-10', end: '2026-10-10', region: '서울특별시', ended: true, excl: 0, stay: null,
-          settle: { total: 84000, food: 84000, stay: 0, days: {1:84000, 2:0, 3:0}, slots: {1:{food:84000,stay:0}, 2:{food:0,stay:0}, 3:{food:0,stay:0}} }, items: [] },
-        { id: 3, name: '부산 1박 2일', start: '2026-11-07', end: '2026-11-08', region: '부산광역시', ended: true, excl: 40000, stay: null,
-          settle: { total: 152000, food: 92000, stay: 60000, days: {1:112000, 2:40000, 3:0}, slots: {1:{food:52000,stay:60000}, 2:{food:40000,stay:0}, 3:{food:0,stay:0}} }, items: [] }
+        { id: 2, name: '서울 나들이', start: '2026-10-10', end: '2026-10-11', region: '서울', ended: true, excl: 0, stay: null,
+          settle: { total: 84000, food: 64000, stay: 20000, days: {1:60000, 2:24000, 3:0}, slots: {1:{food:40000,stay:20000}, 2:{food:24000,stay:0}, 3:{food:0,stay:0}} },
+          items: [] },
+        { id: 3, name: '부산 1박 2일', start: '2026-11-07', end: '2026-11-08', region: '부산', ended: true, excl: 40000, stay: null,
+          settle: { total: 152000, food: 132000, stay: 60000, days: {1:112000, 2:80000, 3:0}, slots: {1:{food:52000,stay:60000}, 2:{food:80000,stay:0}, 3:{food:0,stay:0}} },
+          items: [] }
       ],
       nextId: 200
     };
@@ -460,19 +476,7 @@
   function naverWebRouteUrl(fromName, toName){
     return `https://map.naver.com/p/directions/-/-/-/car/place/-?destination=${encodeURIComponent(toName)}&origin=${encodeURIComponent(fromName || '')}`;
   }
-  function navTo(itemId){
-    const trip = currentTrip();
-    let fromName = '현재 위치', toName = '';
-    if (itemId === 'stay'){
-      toName = trip.stay.name;
-      fromName = lastPlaceName(trip, trip.start) || '현재 위치';
-    } else {
-      const idx = trip.items.findIndex(i => i.id === itemId);
-      const item = trip.items[idx];
-      const prev = trip.items.slice(0, idx).filter(i => i.day === item.day).pop();
-      fromName = prev ? prev.name : '현재 위치';
-      toName = item.name;
-    }
+  function navOpen(fromName, toName){
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile){
       let appOpened = false;
@@ -487,16 +491,25 @@
       window.open(naverWebRouteUrl(fromName, toName), '_blank');
     }
   }
-  function lastPlaceName(trip){ const arr = trip.items.filter(i => i.day === 1); return arr.length ? arr[arr.length-1].name : null; }
+  function navTo(itemId){
+    const trip = currentTrip();
+    const idx = trip.items.findIndex(i => i.id === itemId);
+    const item = trip.items[idx];
+    const prev = trip.items.slice(0, idx).filter(i => i.day === item.day).pop();
+    navOpen(prev ? prev.name : '현재 위치', item.name);
+  }
+  function navStay(){
+    const t = currentTrip();
+    if (!t.stay) return;
+    navOpen('현재 위치', t.stay.name);
+  }
 
   /* ============ 화면 공통 ============ */
   let currentId = null;
-  let editingId = null;     // 수정 중인 항목 id (null이면 새로 추가)
-  let curDay = 1;
   const currentTrip = () => db.trips.find(t => t.id === currentId) || db.trips[0];
   const isSameDay = t => t.start === t.end;
-  const isNightStay = t => t.start !== t.end;   // 연박(1박 이상)
   const tripDayCount = t => isSameDay(t) ? 1 : Math.min(3, Math.round((dateOf(t.end) - dateOf(t.start)) / 86400000) + 1);
+  const isMultiNight = t => !isSameDay(t);
 
   function show(id){
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
@@ -520,7 +533,7 @@
     if (active.length) html += '<div class="section-label">진행 · 예정 여행</div>' + active.map(card).join('');
     if (done.length) html += '<div class="section-label">지난 여행</div>' + done.map(card).join('');
     if (!db.trips.length) html = '<div class="empty-home">아직 여행이 없어요. 아래에서 추가해 보세요 ✈️</div>';
-    document.getElementById('tripList').innerHTML = html;
+    $('tripList').innerHTML = html;
   }
   function settleBox(t){
     const s = t.settle;
@@ -554,7 +567,7 @@
     openSettle.has(id) ? openSettle.delete(id) : openSettle.add(id);
     renderHome();
   }
-  function goHome(){ renderHome(); show('home'); setTab('home'); }
+  function goHome(){ closeModals(); renderHome(); show('home'); setTab('home'); }
 
   /* ============ 상세 ============ */
   function openTrip(id){
@@ -566,74 +579,81 @@
     setTab('trip');
   }
   function openTripTab(){ if (!currentTrip()) { toast('먼저 여행을 추가해 주세요'); return; } openTrip(); }
+
+  function renderStay(t){
+    const wrap = $('stayWrap');
+    if (!isMultiNight(t)){
+      wrap.innerHTML = `<div class="stay-off">당일치기 여행이라 숙소 칸은 없어요.</div>`;
+      return;
+    }
+    if (!t.stay){
+      wrap.innerHTML = `<div class="stay-label">🛏 이번 여행 숙소</div>
+        <div class="stay-empty" onclick="openStay()"><b>＋ 숙소 고정하기</b><span>정해지지 않았다면 나중에 추가해도 돼요</span></div>
+        <div class="stay-note">숙소는 여행 전체에 하나만 고정돼요.</div>`;
+    } else {
+      wrap.innerHTML = `<div class="stay-label">🛏 이번 여행 숙소</div>
+        <div class="stay-card">
+          <div class="ic">🛏</div>
+          <div class="info">
+            <div class="pin">📌 고정된 숙소</div>
+            <div class="name">${t.stay.name}</div>
+            <div class="addr">${t.stay.addr}</div>
+            <div class="sub-info">체크인 ${t.stay.checkin || '--'}${t.stay.amt ? ' · 1박 ' + won(t.stay.amt) : ''}</div>
+          </div>
+          <div class="actions-col">
+            <button class="edit" onclick="openStay()">수정</button>
+            <button class="nav-btn" onclick="navStay()"><span class="n">N</span>길찾기</button>
+          </div>
+        </div>`;
+    }
+  }
+
   function renderTrip(day){
     const t = currentTrip();
     const same = isSameDay(t);
-    curDay = day;
-    document.getElementById('tripTitle').textContent = t.name;
-    document.getElementById('tripMeta').textContent = tripMeta(t);
+    $('tripTitle').textContent = t.name;
+    $('tripMeta').textContent = tripMeta(t);
     const dayCount = tripDayCount(t);
-    const tabsEl = document.getElementById('dayTabs');
-    tabsEl.innerHTML = [...Array(dayCount)].map((_,i) =>
-      `<button class="${i+1 === day ? 'on' : ''}" onclick="renderTrip(${i+1})">${same ? '당일' : (i+1)+'일차'}</button>`).join('');
-    document.getElementById('trip').classList.toggle('ended-view', t.ended);
-    document.getElementById('endWrap').style.display = t.ended ? 'none' : 'block';
-    document.getElementById('settle').classList.toggle('on', t.ended);
-
-    // 숙소: 연박일 때만 표시
-    const stayWrap = document.getElementById('stayWrap');
-    stayWrap.style.display = isNightStay(t) ? 'block' : 'none';
+    document.querySelectorAll('#dayTabs button').forEach((b, i) => {
+      b.style.display = i < dayCount ? '' : 'none';
+      b.classList.toggle('on', i + 1 === day);
+    });
+    $('trip').classList.toggle('ended-view', t.ended);
+    $('endWrap').style.display = t.ended ? 'none' : 'block';
+    $('settle').classList.toggle('on', t.ended);
     renderStay(t);
 
     const base = dateOf(t.start);
-    const d = new Date(base); d.setDate(base.getDate() + day - 1);
-    const title = same ? '📅 당일치기 · ' + fmtDot(base)
-      : `📅 ${day}일차 · ${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} (${'일월화수목금토'[d.getDay()]})`;
-    const items = t.items.filter(i => i.day === day);
-    document.getElementById('dayContainer').innerHTML = `<div class="section">
-      <div class="section-title"><h2>${title}</h2><div><button class="btn-sm add" onclick="openAddPlace(${day})">＋ 추가</button></div></div>
-      ${items.length ? items.map(i => itemCard(i, t)).join('') : '<div class="empty">아직 일정이 없어요. 첫 장소를 추가해 보세요 ✈️</div>'}
-    </div>`;
+    let html = '';
+    for (let n = 1; n <= dayCount; n++){
+      const d = new Date(base); d.setDate(base.getDate() + n - 1);
+      const title = same ? '📅 당일치기 · ' + fmtDot(base) : `📅 ${n}일차 · ${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} (${'일월화수목금토'[d.getDay()]})`;
+      const items = t.items.filter(i => i.day === n);
+      html += `<div class="section day-sec" style="display:${n === day ? 'block' : 'none'}" data-day="${n}">
+        <div class="section-title"><h2>${title}</h2><div><button class="btn-sm add" onclick="openAddPlace(${n})">＋ 추가</button></div></div>
+        ${items.length ? items.map(itemCard).join('') : '<div class="empty">아직 일정이 없어요. 첫 장소를 추가해 보세요 ✈️</div>'}
+      </div>`;
+    }
+    $('dayContainer').innerHTML = html;
     calc();
   }
-
-  function renderStay(t){
-    const area = document.getElementById('stayArea');
-    const s = t.stay;
-    if (!s){
-      area.innerHTML = `<div class="stay-empty" onclick="openStay()"><b>＋ 숙소 고정하기</b><span>정해지지 않았다면 나중에 추가해도 돼요</span></div>`;
-      return;
-    }
-    area.innerHTML = `<div class="stay-card">
-      <div class="ic">🛏</div>
-      <div class="info">
-        <div class="pin">📌 고정된 숙소 · 체크인 ${s.checkin || '--:--'}</div>
-        <div class="name">${s.name}</div>
-        <div class="addr">${s.addr}</div>
-        <div class="addr" style="margin-top:4px;color:var(--soft-text);font-weight:700">숙박비 ${won(s.amt || 0)}</div>
-      </div>
-      <div class="sact">
-        <button class="nav" onclick="navTo('stay')">네이버 길찾기</button>
-        <button onclick="openStay()">수정</button>
-      </div>
-    </div>`;
-  }
-
-  function itemCard(i, t){
+  function itemCard(i){
+    const t = currentTrip();
     const prev = t.items.filter(x => x.day === i.day && t.items.indexOf(x) < t.items.indexOf(i)).pop();
     const fromText = i.isBase ? '출발: 현재 위치' : `출발: ${prev ? prev.name : '현재 위치'}` + (prev ? ' (직전 목적지)' : '');
-    const kindLabel = { place: '📍 장소', food: '🍽 음식점' }[i.type];
+    const subMap = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' };
     const badge = i.done
-      ? `<button class="badge done" onclick="toggleDone(${i.id})">방문 완료</button>`
+      ? `<button class="badge done" onclick="toggleDone(${i.id})">${i.type === 'stay' ? '확정' : '방문 완료'}</button>`
       : `<button class="badge planned" onclick="toggleDone(${i.id})">예정</button>`;
     const amtText = i.amt > 0 ? won(i.amt) : '사용 금액 없음';
     return `<div class="item ${i.done ? '' : 'planned'}">
-      <div class="top"><div><div class="name">${i.name}</div><div class="sub">${kindLabel}${i.addr ? ' · ' + i.addr.split(' ').slice(0,3).join(' ') : ''}</div></div>${badge}</div>
+      <div class="top"><div><div class="name">${i.name}</div><div class="sub">${subMap[i.type]}${i.addr ? ' · ' + i.addr.split(' ').slice(0,2).join(' ') : ''}</div></div>${badge}</div>
       <div class="route"><span class="dot"></span><span class="from">${fromText}</span><span class="spacer">${i.isBase ? '기준' : '--'}</span></div>
-      <div class="actions"><button class="btn-map" onclick="navTo(${i.id})"><span class="n">N</span>네이버 길찾기</button><button class="btn-edit" onclick="openEditPlace(${i.id})">수정</button></div>
+      <div class="actions"><button class="btn-map" onclick="navTo(${i.id})"><span class="n">N</span>네이버 길찾기</button><button class="btn-check" onclick="openEdit(${i.id})">수정</button></div>
       <div class="money"><span class="amt ${i.amt > 0 ? '' : 'empty-amt'}">${amtText}</span><div class="amt-input"><input type="number" min="0" placeholder="₩ 0" value="${i.amt || ''}" oninput="enableSave(this)"><button class="btn-save-amt" disabled onclick="saveAmt(${i.id}, this)">저장</button></div></div>
     </div>`;
   }
+  function showDay(n){ renderTrip(n); }
   function toggleDone(id){
     const t = currentTrip();
     const it = t.items.find(x => x.id === id);
@@ -654,12 +674,82 @@
     toast('금액을 저장했어요');
   }
 
+  /* ============ 장소 수정 ============ */
+  let editId = null;
+  function openEdit(id){
+    const t = currentTrip();
+    const it = t.items.find(x => x.id === id);
+    if (!it) return;
+    editId = id;
+    $('eName').value = it.name;
+    $('eAddr').value = it.addr || '';
+    const dayCount = tripDayCount(t);
+    $('eDay').innerHTML = [...Array(dayCount)].map((_,i) =>
+      `<option value="${i+1}" ${i+1 === it.day ? 'selected' : ''}>${isSameDay(t) ? '당일치기' : (i+1)+'일차'}</option>`).join('');
+    $('eAmt').value = it.amt || '';
+    $('eDone').classList.toggle('on', !!it.done);
+    $('editModal').classList.add('on');
+  }
+  function saveEdit(){
+    const t = currentTrip();
+    const it = t.items.find(x => x.id === editId);
+    if (!it) return;
+    const name = $('eName').value.trim();
+    const addr = $('eAddr').value.trim();
+    if (!name || !addr){ toast('이름과 주소는 비워둘 수 없어요'); return; }
+    it.name = name; it.addr = addr;
+    it.day = +$('eDay').value;
+    it.amt = Math.max(0, Math.round(+$('eAmt').value || 0));
+    it.done = $('eDone').classList.contains('on');
+    save();
+    closeModals();
+    renderTrip(it.day);
+    toast('수정 내용을 저장했어요');
+  }
+  function deleteItem(){
+    const t = currentTrip();
+    const it = t.items.find(x => x.id === editId);
+    if (!it) return;
+    if (!confirm(`'${it.name}' 을(를) 일정에서 삭제할까요?`)) return;
+    t.items = t.items.filter(x => x.id !== editId);
+    save();
+    closeModals();
+    renderTrip(1);
+    toast('삭제했어요');
+  }
+
+  /* ============ 숙소 고정 (연박일 때만) ============ */
+  function openStay(){
+    const t = currentTrip();
+    if (!isMultiNight(t)){ toast('당일치기에는 숙소를 고정할 수 없어요'); return; }
+    if (t.stay){
+      $('sName').value = t.stay.name;
+      $('sAddr').value = t.stay.addr;
+      $('sIn').value = t.stay.checkin || '15:00';
+      $('sAmt').value = t.stay.amt || '';
+    } else {
+      $('sName').value = ''; $('sAddr').value = ''; $('sIn').value = '15:00'; $('sAmt').value = '';
+    }
+    $('stayModal').classList.add('on');
+  }
+  function saveStay(){
+    const t = currentTrip();
+    const name = $('sName').value.trim();
+    const addr = $('sAddr').value.trim();
+    if (!name || !addr){ toast('숙소 이름과 주소를 입력해 주세요'); return; }
+    t.stay = { name, addr, checkin: $('sIn').value, amt: Math.max(0, Math.round(+$('sAmt').value || 0)) };
+    save();
+    closeModals();
+    renderTrip(1);
+    toast('숙소를 고정했어요');
+  }
+
   /* ============ 정산 ============ */
   function endTrip(){
-    document.getElementById('settle').classList.add('on');
-    document.getElementById('endWrap').style.display = 'none';
+    $('settle').classList.add('on');
+    $('endWrap').style.display = 'none';
     calc();
-    document.getElementById('settle').scrollIntoView({behavior:'smooth', block:'start'});
+    $('settle').scrollIntoView({behavior:'smooth', block:'start'});
   }
   function sumByDay(t){
     const days = {1:0, 2:0, 3:0}, slots = {1:{food:0,stay:0}, 2:{food:0,stay:0}, 3:{food:0,stay:0}};
@@ -667,29 +757,32 @@
     t.items.forEach(i => {
       total += i.amt; days[i.day] += i.amt;
       if (i.type === 'food'){ slots[i.day].food += i.amt; food += i.amt; }
+      if (i.type === 'stay'){ slots[i.day].stay += i.amt; stay += i.amt; }
     });
-    // 숙소 고정 금액은 1일차 숙박으로 집계
-    if (t.stay && t.stay.amt){
-      total += t.stay.amt; days[1] += t.stay.amt; slots[1].stay += t.stay.amt; stay += t.stay.amt;
+    // 숙소 1박 금액: 연박일 때 여행 전체 숙소 금액을 숙박비로 포함
+    if (t.stay && t.stay.amt && isMultiNight(t)){
+      const nights = tripDayCount(t) - 1;
+      const stayTotal = t.stay.amt * nights;
+      total += stayTotal; stay += stayTotal;
     }
     return { total, food, stay, days, slots };
   }
   function calc(){
     const t = currentTrip();
     const s = sumByDay(t);
-    const budget = +document.getElementById('budgetUsed').value || 0;
+    const budget = +$('budgetUsed').value || 0;
     const net = Math.max(0, s.total - budget);
-    const people = +document.getElementById('people').value || 1;
-    document.getElementById('settleBig').textContent = won(s.total);
-    document.getElementById('rFood').textContent = won(s.food);
-    document.getElementById('rStay').textContent = won(s.stay);
-    document.getElementById('netAmt').textContent = won(net);
-    document.getElementById('perPerson').textContent = won(net / people);
+    const people = +$('people').value || 1;
+    $('settleBig').textContent = won(s.total);
+    $('rFood').textContent = won(s.food);
+    $('rStay').textContent = won(s.stay);
+    $('netAmt').textContent = won(net);
+    $('perPerson').textContent = won(net / people);
   }
   function confirmTrip(){
     const t = currentTrip();
     const s = sumByDay(t);
-    const budget = +document.getElementById('budgetUsed').value || 0;
+    const budget = +$('budgetUsed').value || 0;
     t.excl = budget;
     t.ended = true;
     t.settle = { total: Math.max(0, s.total - budget), food: s.food, stay: s.stay, days: s.days, slots: s.slots };
@@ -717,88 +810,49 @@
     goHome();
   }
 
-  /* ============ 장소·음식점 추가/수정 ============ */
+  /* ============ 장소·음식점·숙소 추가 ============ */
   const SAMPLE_PLACES = [
     { kind: 'place', name: '제주공항', addr: '제주특별자치도 제주시 용담이동 2180-1' },
     { kind: 'food', name: '흑돼지 한상', addr: '제주특별자치도 제주시 연동 ○○로 12' },
     { kind: 'food', name: '애월 카페 · 해산물', addr: '제주특별자치도 제주시 애월읍 ○○길 45' },
-    { kind: 'place', name: '협재 해수욕장', addr: '제주특별자치도 제주시 한림읍 협재리 2497' }
+    { kind: 'place', name: '협재 해수욕장', addr: '제주특별자치도 제주시 한림읍 협재리 2497' },
+    { kind: 'stay', name: '오션뷰 호텔', addr: '제주특별자치도 제주시 애월읍 ○○로 88' }
   ];
   let selectedPlace = null, selectedAddr = null, addKind = 'place', addDay = 1;
 
   function openAddPlace(day){
     const t = currentTrip();
-    editingId = null;
-    addDay = day || curDay;
+    addDay = day || 1;
     selectedPlace = null; selectedAddr = null;
-    document.getElementById('placeModalTitle').textContent = '장소 · 음식점 추가';
-    document.getElementById('searchQ').value = '';
-    document.getElementById('manName').value = '';
-    document.getElementById('manAddr').value = '';
-    document.getElementById('addrCard').style.display = 'none';
-    document.getElementById('addBtn').textContent = '추가';
-    document.getElementById('addBtn').disabled = true;
-    document.getElementById('delBtn').style.display = 'none';
-    document.getElementById('amtField').style.display = 'none';
-    document.getElementById('doneRow').style.display = 'none';
-    document.getElementById('searchField').style.display = 'block';
-    document.getElementById('dateField').style.display = 'block';
+    $('searchQ').value = '';
+    $('manName').value = '';
+    $('manAddr').value = '';
+    $('addrCard').style.display = 'none';
+    $('addBtn').disabled = true;
     addKind = 'place';
     document.querySelectorAll('#kindSeg button').forEach((b,i) => b.classList.toggle('on', i === 0));
-    fillDateSelect(t, addDay);
+    $('kindStayBtn').style.display = 'none'; // 숙소는 '숙소 고정하기'에서만 입력
+    const sel = $('dateSel');
+    sel.innerHTML = [...Array(tripDayCount(t))].map((_,i) =>
+      `<option value="${i+1}" ${i+1 === addDay ? 'selected' : ''}>${isSameDay(t) ? '당일치기' : (i+1)+'일차'}</option>`).join('');
     runSearch();
-    document.getElementById('addPlaceModal').classList.add('on');
-  }
-  function openEditPlace(id){
-    const t = currentTrip();
-    const it = t.items.find(x => x.id === id);
-    editingId = id;
-    addKind = it.type;
-    selectedPlace = it.name; selectedAddr = it.addr;
-    document.getElementById('placeModalTitle').textContent = '장소 수정';
-    document.getElementById('searchField').style.display = 'none';
-    document.getElementById('manualBox').classList.add('on');
-    document.getElementById('manName').value = it.name;
-    document.getElementById('manAddr').value = it.addr || '';
-    document.getElementById('addrCard').style.display = 'block';
-    document.getElementById('addrName').textContent = it.name;
-    document.getElementById('addrTxt').textContent = it.addr || '';
-    document.getElementById('dateField').style.display = 'block';
-    fillDateSelect(t, it.day);
-    document.getElementById('amtField').style.display = 'block';
-    document.getElementById('fAmt').value = it.amt || '';
-    document.getElementById('doneRow').style.display = 'flex';
-    document.getElementById('fDone').classList.toggle('on', !!it.done);
-    document.getElementById('delBtn').style.display = 'block';
-    document.getElementById('addBtn').textContent = '저장';
-    document.getElementById('addBtn').disabled = false;
-    document.querySelectorAll('#kindSeg button').forEach((b,i) => b.classList.toggle('on', (i === 0 && it.type === 'place') || (i === 1 && it.type === 'food')));
-    document.getElementById('kindSeg').style.display = 'flex';
-    document.getElementById('addPlaceModal').classList.add('on');
-  }
-  function fillDateSelect(t, selDay){
-    const sel = document.getElementById('dateSel');
-    const n = tripDayCount(t);
-    sel.innerHTML = [...Array(n)].map((_,i) => {
-      const label = isSameDay(t) ? '당일치기' : (i+1)+'일차';
-      return `<option value="${i+1}" ${i+1 === selDay ? 'selected' : ''}>${label}</option>`;
-    }).join('');
+    $('addPlaceModal').classList.add('on');
   }
   function setKind(k, btn){
     addKind = k;
     document.querySelectorAll('#kindSeg button').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
-    if (editingId === null) runSearch();
+    runSearch();
   }
   function runSearch(){
-    const q = document.getElementById('searchQ').value.trim();
-    const list = SAMPLE_PLACES.filter(p => p.kind === addKind && (!q || p.name.includes(q) || p.addr.includes(q)));
-    const wrap = document.getElementById('resultList');
+    const q = $('searchQ').value.trim();
+    const list = SAMPLE_PLACES.filter(p => (addKind === 'place' || p.kind === addKind) && (!q || p.name.includes(q) || p.addr.includes(q)));
+    const wrap = $('resultList');
     if (!list.length){
       wrap.innerHTML = '<div class="empty" style="padding:12px 0">검색 결과가 없어요.</div>';
-      document.getElementById('manualBox').classList.add('on');
+      $('manualBox').classList.add('on');
     } else {
-      document.getElementById('manualBox').classList.remove('on');
+      $('manualBox').classList.remove('on');
       wrap.innerHTML = list.map(p => `
         <div class="result ${selectedPlace === p.name ? 'on' : ''}" onclick="pickResult('${p.name}')">
           <div><div class="rn">${p.name}</div><div class="ra">${p.addr}</div></div>
@@ -810,91 +864,44 @@
   function pickResult(name){
     const p = SAMPLE_PLACES.find(x => x.name === name);
     selectedPlace = name; selectedAddr = p.addr;
-    document.getElementById('manualBox').classList.remove('on');
-    document.getElementById('addrName').textContent = name;
-    document.getElementById('addrTxt').textContent = p.addr;
-    document.getElementById('addrCard').style.display = 'block';
+    $('manualBox').classList.remove('on');
+    $('addrName').textContent = name;
+    $('addrTxt').textContent = p.addr;
+    $('addrCard').style.display = 'block';
     runSearch();
   }
   function updateAddBtn(){
-    const manualOn = document.getElementById('manualBox').classList.contains('on');
-    if (manualOn && editingId === null){
-      const name = document.getElementById('manName').value.trim();
-      const addr = document.getElementById('manAddr').value.trim();
+    const manualOn = $('manualBox').classList.contains('on');
+    if (manualOn){
+      const name = $('manName').value.trim();
+      const addr = $('manAddr').value.trim();
       selectedPlace = name || null;
       selectedAddr = addr || null;
       if (name && addr){
-        document.getElementById('addrName').textContent = name;
-        document.getElementById('addrTxt').textContent = addr;
-        document.getElementById('addrCard').style.display = 'block';
+        $('addrName').textContent = name;
+        $('addrTxt').textContent = addr;
+        $('addrCard').style.display = 'block';
       } else {
-        document.getElementById('addrCard').style.display = 'none';
+        $('addrCard').style.display = 'none';
       }
     }
-    if (editingId !== null){
-      const name = document.getElementById('manName').value.trim();
-      const addr = document.getElementById('manAddr').value.trim();
-      selectedPlace = name; selectedAddr = addr;
-      document.getElementById('addrName').textContent = name || '-';
-      document.getElementById('addrTxt').textContent = addr || '-';
-      document.getElementById('addBtn').disabled = !(name && addr);
-      return;
-    }
     const ok = manualOn ? !!(selectedPlace && selectedAddr) : !!selectedPlace;
-    document.getElementById('addBtn').disabled = !ok;
+    $('addBtn').disabled = !ok;
   }
-  function savePlace(){
-    const t = currentTrip();
-    const day = +document.getElementById('dateSel').value || addDay;
-    if (editingId !== null){
-      const it = t.items.find(x => x.id === editingId);
-      it.name = selectedPlace; it.addr = selectedAddr; it.day = day;
-      it.type = addKind;
-      it.amt = Math.max(0, Math.round(+document.getElementById('fAmt').value || 0));
-      it.done = document.getElementById('fDone').classList.contains('on');
-      save(); closeModals(); renderTrip(day);
-      toast('수정 내용을 저장했어요');
-      editingId = null;
-      return;
-    }
+  function addPlace(){
     if (!selectedPlace) return;
-    t.items.push({ id: newId(), day, type: addKind, name: selectedPlace, addr: selectedAddr || '', done: false, amt: 0 });
+    const t = currentTrip();
+    const day = +$('dateSel').value || addDay;
+    const type = addKind;
+    t.items.push({
+      id: newId(), day, type, name: selectedPlace,
+      addr: selectedAddr || '', done: false, amt: 0
+    });
     save();
     closeModals();
     renderTrip(day);
     toast(`'${selectedPlace}' 을(를) 일정에 추가했어요`);
     selectedPlace = null; selectedAddr = null;
-  }
-  function deleteEditing(){
-    if (editingId === null) return;
-    if (!confirm('이 항목을 삭제할까요?')) return;
-    const t = currentTrip();
-    const day = t.items.find(x => x.id === editingId).day;
-    t.items = t.items.filter(x => x.id !== editingId);
-    save(); closeModals(); renderTrip(day);
-    toast('삭제했어요');
-    editingId = null;
-  }
-
-  /* ============ 숙소 고정 (연박 전용) ============ */
-  function openStay(){
-    const t = currentTrip();
-    if (!isNightStay(t)){ toast('숙소는 연박 여행에서만 고정할 수 있어요'); return; }
-    const s = t.stay || {};
-    document.getElementById('sName').value = s.name || '';
-    document.getElementById('sAddr').value = s.addr || '';
-    document.getElementById('sIn').value = s.checkin || '15:00';
-    document.getElementById('sAmt').value = s.amt || '';
-    document.getElementById('stayModal').classList.add('on');
-  }
-  function saveStay(){
-    const name = document.getElementById('sName').value.trim();
-    const addr = document.getElementById('sAddr').value.trim();
-    if (!name || !addr){ toast('숙소 이름과 주소를 입력해 주세요'); return; }
-    const t = currentTrip();
-    t.stay = { name, addr, checkin: document.getElementById('sIn').value, amt: Math.max(0, Math.round(+document.getElementById('sAmt').value || 0)) };
-    save(); closeModals(); renderTrip(curDay);
-    toast('숙소를 고정했어요');
   }
 
   /* ============ 새 여행 추가 ============ */
@@ -905,17 +912,17 @@
 
   function openAddTrip(){
     closeModals();
-    document.getElementById('addTripModal').classList.add('on');
+    $('addTripModal').classList.add('on');
     pickMode = 'start';
     calYear = startDate.getFullYear(); calMonth = startDate.getMonth();
     renderCal(); setPickUI();
   }
   function setPickUI(){
-    document.getElementById('btnStart').classList.toggle('on', pickMode === 'start');
-    document.getElementById('btnEnd').classList.toggle('on', pickMode === 'end');
-    document.getElementById('startTxt').textContent = fmtDot(startDate);
-    document.getElementById('endTxt').textContent = fmtDot(endDate);
-    document.getElementById('calFoot').textContent = pickMode === 'start' ? '출발일을 선택하세요' : '도착일을 선택하세요 (같은 날이면 당일치기)';
+    $('btnStart').classList.toggle('on', pickMode === 'start');
+    $('btnEnd').classList.toggle('on', pickMode === 'end');
+    $('startTxt').textContent = fmtDot(startDate);
+    $('endTxt').textContent = fmtDot(endDate);
+    $('calFoot').textContent = pickMode === 'start' ? '출발일을 선택하세요' : '도착일을 선택하세요 (같은 날이면 당일치기)';
   }
   function showCal(mode){ pickMode = mode; setPickUI(); renderCal(); }
   function moveMonth(d){
@@ -925,7 +932,7 @@
     renderCal();
   }
   function renderCal(){
-    document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth+1}월`;
+    $('calTitle').textContent = `${calYear}년 ${calMonth+1}월`;
     const first = new Date(calYear, calMonth, 1).getDay();
     const last = new Date(calYear, calMonth+1, 0).getDate();
     const today = new Date(2026, 11, 15);
@@ -939,4 +946,42 @@
       let cls = '';
       if (isStart || isEnd) cls = 'sel';
       else if (inRange) cls = 'inrange';
-      html += `<button class="${cls}" ${past ? 'disabled' : ''} onclick="pickDate(${calYear},${calM
+      html += `<button class="${cls}" ${past ? 'disabled' : ''} onclick="pickDate(${calYear},${calMonth},${d})">${d}</button>`;
+    }
+    $('calGrid').innerHTML = html;
+  }
+  function pickDate(y,m,d){
+    const picked = new Date(y,m,d);
+    if (pickMode === 'start'){
+      startDate = picked;
+      if (endDate < startDate) endDate = new Date(startDate);
+      pickMode = 'end';
+    } else {
+      if (picked < startDate) startDate = picked; else endDate = picked;
+      pickMode = 'start';
+    }
+    setPickUI(); renderCal();
+  }
+  function onRegionChange(){
+    const v = $('regionSel').value;
+    $('regionEtc').style.display = v === '__etc' ? 'block' : 'none';
+  }
+  function createTrip(){
+    const name = $('newName').value.trim() || '새 여행';
+    const sel = $('regionSel');
+    const region = sel.value === '__etc'
+      ? ($('regionEtc').value.trim() || '기타')
+      : (sel.value || '지역 미정');
+    db.trips.push({ id: newId(), name, start: isoOf(startDate), end: isoOf(endDate), region, ended: false, excl: 0, settle: null, stay: null, items: [] });
+    save();
+    closeModals();
+    toast('여행을 추가했어요');
+    goHome();
+  }
+
+  /* ============ 시작 ============ */
+  if (db.trips.length) currentId = db.trips[0].id;
+  renderHome();
+</script>
+</body>
+</html>
