@@ -294,7 +294,7 @@
     </div>
     <div class="setting-card">
       <h3>저장된 데이터 초기화</h3>
-      <p>모든 여행, 일정, 금액 기록이 삭제되고 샘플 데이터로 돌아가요. 되돌릴 수 없어요.</p>
+      <p>모든 여행, 일정, 금액 기록이 삭제되고 처음 상태(빈 화면)로 돌아가요. 되돌릴 수 없어요.</p>
       <button class="btn-danger" onclick="resetData()">모든 데이터 지우기</button>
     </div>
   </div>
@@ -414,24 +414,7 @@
   const STORAGE_KEY = 'trip-planner-v1';
 
   function seedData(){
-    return {
-      trips: [
-        { id: 1, name: '제주 2박 3일', start: '2026-12-20', end: '2026-12-22', region: '제주도', ended: false, excl: 0, settle: null, 
-          items: [
-            { id: 101, day: 1, type: 'place', name: '제주공항', addr: '제주특별자치도 제주시 용담이동 2180-1', done: true, amt: 0, isBase: true },
-            { id: 102, day: 1, type: 'food', name: '흑돼지 한상', addr: '제주특별자치도 제주시 연동 ○○로 12', done: true, amt: 32000 },
-            { id: 104, day: 2, type: 'place', name: '협재 해수욕장', addr: '제주특별자치도 제주시 한림읍 협재리 2497', done: false, amt: 0 },
-            { id: 105, day: 2, type: 'food', name: '애월 카페 · 해산물 점심', addr: '제주특별자치도 제주시 애월읍 ○○길 45', done: false, amt: 58000 }
-          ]},
-        { id: 2, name: '서울 나들이', start: '2026-10-10', end: '2026-10-11', region: '서울', ended: true, excl: 0, 
-          settle: { total: 84000, food: 64000, stay: 20000, days: {1:60000, 2:24000, 3:0}, slots: {1:{food:40000,stay:20000}, 2:{food:24000,stay:0}, 3:{food:0,stay:0}} },
-          items: [] },
-        { id: 3, name: '부산 1박 2일', start: '2026-11-07', end: '2026-11-08', region: '부산', ended: true, excl: 40000, 
-          settle: { total: 152000, food: 132000, stay: 60000, days: {1:112000, 2:80000, 3:0}, slots: {1:{food:52000,stay:60000}, 2:{food:80000,stay:0}, 3:{food:0,stay:0}} },
-          items: [] }
-      ],
-      nextId: 200
-    };
+    return { trips: [], nextId: 200 };
   }
 
   let db = load();
@@ -509,7 +492,7 @@
     let html = '';
     if (active.length) html += '<div class="section-label">진행 · 예정 여행</div>' + active.map(card).join('');
     if (done.length) html += '<div class="section-label">지난 여행</div>' + done.map(card).join('');
-    if (!db.trips.length) html = '<div class="empty-home">아직 여행이 없어요. 아래에서 추가해 보세요 ✈️</div>';
+    if (!db.trips.length) html = '<div class="empty-home">아직 여행이 없어요. 아래에서 새 여행을 추가해 보세요 ✈️</div>';
     $('tripList').innerHTML = html;
   }
   function settleBox(t){
@@ -717,7 +700,7 @@
   /* ============ 설정 ============ */
   function openSetting(){ show('setting'); setTab('setting'); }
   function resetData(){
-    if (!confirm('모든 여행 기록을 지우고 샘플로 되돌릴까요?')) return;
+    if (!confirm('모든 여행 기록을 지우고 처음 상태로 되돌릴까요?')) return;
     db = seedData();
     save();
     openSettle = new Set();
