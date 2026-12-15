@@ -251,7 +251,6 @@
       <div class="meta" id="tripMeta"></div>
     </div>
 
-    <div id="stayWrap" class="stay-wrap"></div>
 
     <div class="dayTabs" id="dayTabs">
       <button class="on" onclick="showDay(1, this)">1일차</button>
@@ -388,23 +387,6 @@
     </div>
   </div></div>
 
-  <!-- 숙소 고정 모달 -->
-  <div class="modal-bg" id="stayModal"><div class="modal">
-    <div class="grip"></div>
-    <h3>숙소 고정</h3>
-    <div class="desc">여행 전체에 적용되는 숙소예요. 나중에 입력해도 돼요.</div>
-    <div class="field"><label>숙소 이름</label><input id="sName" placeholder="예: 오션뷰 호텔"></div>
-    <div class="field"><label>상세 주소</label><input id="sAddr" placeholder="예: 제주특별자치도 제주시 애월읍 ○○로 88"><div class="hint">길찾기 목적지로 쓰여요.</div></div>
-    <div class="two">
-      <div class="field"><label>체크인 (선택)</label><input type="time" id="sIn" value="15:00"></div>
-      <div class="field"><label>1박 금액 (₩)</label><input type="number" id="sAmt" placeholder="₩ 0" min="0"></div>
-    </div>
-    <div class="row">
-      <button class="btn-cancel" onclick="closeModals()">취소</button>
-      <button class="btn-save" onclick="saveStay()">고정하기</button>
-    </div>
-  </div></div>
-
   <div class="toast" id="toast"></div>
 
   <div class="tabbar">
@@ -434,17 +416,17 @@
   function seedData(){
     return {
       trips: [
-        { id: 1, name: '제주 2박 3일', start: '2026-12-20', end: '2026-12-22', region: '제주도', ended: false, excl: 0, settle: null, stay: null,
+        { id: 1, name: '제주 2박 3일', start: '2026-12-20', end: '2026-12-22', region: '제주도', ended: false, excl: 0, settle: null, 
           items: [
             { id: 101, day: 1, type: 'place', name: '제주공항', addr: '제주특별자치도 제주시 용담이동 2180-1', done: true, amt: 0, isBase: true },
             { id: 102, day: 1, type: 'food', name: '흑돼지 한상', addr: '제주특별자치도 제주시 연동 ○○로 12', done: true, amt: 32000 },
             { id: 104, day: 2, type: 'place', name: '협재 해수욕장', addr: '제주특별자치도 제주시 한림읍 협재리 2497', done: false, amt: 0 },
             { id: 105, day: 2, type: 'food', name: '애월 카페 · 해산물 점심', addr: '제주특별자치도 제주시 애월읍 ○○길 45', done: false, amt: 58000 }
           ]},
-        { id: 2, name: '서울 나들이', start: '2026-10-10', end: '2026-10-11', region: '서울', ended: true, excl: 0, stay: null,
+        { id: 2, name: '서울 나들이', start: '2026-10-10', end: '2026-10-11', region: '서울', ended: true, excl: 0, 
           settle: { total: 84000, food: 64000, stay: 20000, days: {1:60000, 2:24000, 3:0}, slots: {1:{food:40000,stay:20000}, 2:{food:24000,stay:0}, 3:{food:0,stay:0}} },
           items: [] },
-        { id: 3, name: '부산 1박 2일', start: '2026-11-07', end: '2026-11-08', region: '부산', ended: true, excl: 40000, stay: null,
+        { id: 3, name: '부산 1박 2일', start: '2026-11-07', end: '2026-11-08', region: '부산', ended: true, excl: 40000, 
           settle: { total: 152000, food: 132000, stay: 60000, days: {1:112000, 2:80000, 3:0}, slots: {1:{food:52000,stay:60000}, 2:{food:80000,stay:0}, 3:{food:0,stay:0}} },
           items: [] }
       ],
@@ -497,11 +479,6 @@
     const item = trip.items[idx];
     const prev = trip.items.slice(0, idx).filter(i => i.day === item.day).pop();
     navOpen(prev ? prev.name : '현재 위치', item.name);
-  }
-  function navStay(){
-    const t = currentTrip();
-    if (!t.stay) return;
-    navOpen('현재 위치', t.stay.name);
   }
 
   /* ============ 화면 공통 ============ */
@@ -580,34 +557,6 @@
   }
   function openTripTab(){ if (!currentTrip()) { toast('먼저 여행을 추가해 주세요'); return; } openTrip(); }
 
-  function renderStay(t){
-    const wrap = $('stayWrap');
-    if (!isMultiNight(t)){
-      wrap.innerHTML = `<div class="stay-off">당일치기 여행이라 숙소 칸은 없어요.</div>`;
-      return;
-    }
-    if (!t.stay){
-      wrap.innerHTML = `<div class="stay-label">🛏 이번 여행 숙소</div>
-        <div class="stay-empty" onclick="openStay()"><b>＋ 숙소 고정하기</b><span>정해지지 않았다면 나중에 추가해도 돼요</span></div>
-        <div class="stay-note">숙소는 여행 전체에 하나만 고정돼요.</div>`;
-    } else {
-      wrap.innerHTML = `<div class="stay-label">🛏 이번 여행 숙소</div>
-        <div class="stay-card">
-          <div class="ic">🛏</div>
-          <div class="info">
-            <div class="pin">📌 고정된 숙소</div>
-            <div class="name">${t.stay.name}</div>
-            <div class="addr">${t.stay.addr}</div>
-            <div class="sub-info">체크인 ${t.stay.checkin || '--'}${t.stay.amt ? ' · 1박 ' + won(t.stay.amt) : ''}</div>
-          </div>
-          <div class="actions-col">
-            <button class="edit" onclick="openStay()">수정</button>
-            <button class="nav-btn" onclick="navStay()"><span class="n">N</span>길찾기</button>
-          </div>
-        </div>`;
-    }
-  }
-
   function renderTrip(day){
     const t = currentTrip();
     const same = isSameDay(t);
@@ -621,7 +570,6 @@
     $('trip').classList.toggle('ended-view', t.ended);
     $('endWrap').style.display = t.ended ? 'none' : 'block';
     $('settle').classList.toggle('on', t.ended);
-    renderStay(t);
 
     const base = dateOf(t.start);
     let html = '';
@@ -718,32 +666,6 @@
     toast('삭제했어요');
   }
 
-  /* ============ 숙소 고정 (연박일 때만) ============ */
-  function openStay(){
-    const t = currentTrip();
-    if (!isMultiNight(t)){ toast('당일치기에는 숙소를 고정할 수 없어요'); return; }
-    if (t.stay){
-      $('sName').value = t.stay.name;
-      $('sAddr').value = t.stay.addr;
-      $('sIn').value = t.stay.checkin || '15:00';
-      $('sAmt').value = t.stay.amt || '';
-    } else {
-      $('sName').value = ''; $('sAddr').value = ''; $('sIn').value = '15:00'; $('sAmt').value = '';
-    }
-    $('stayModal').classList.add('on');
-  }
-  function saveStay(){
-    const t = currentTrip();
-    const name = $('sName').value.trim();
-    const addr = $('sAddr').value.trim();
-    if (!name || !addr){ toast('숙소 이름과 주소를 입력해 주세요'); return; }
-    t.stay = { name, addr, checkin: $('sIn').value, amt: Math.max(0, Math.round(+$('sAmt').value || 0)) };
-    save();
-    closeModals();
-    renderTrip(1);
-    toast('숙소를 고정했어요');
-  }
-
   /* ============ 정산 ============ */
   function endTrip(){
     $('settle').classList.add('on');
@@ -759,12 +681,6 @@
       if (i.type === 'food'){ slots[i.day].food += i.amt; food += i.amt; }
       if (i.type === 'stay'){ slots[i.day].stay += i.amt; stay += i.amt; }
     });
-    // 숙소 1박 금액: 연박일 때 여행 전체 숙소 금액을 숙박비로 포함
-    if (t.stay && t.stay.amt && isMultiNight(t)){
-      const nights = tripDayCount(t) - 1;
-      const stayTotal = t.stay.amt * nights;
-      total += stayTotal; stay += stayTotal;
-    }
     return { total, food, stay, days, slots };
   }
   function calc(){
@@ -831,7 +747,7 @@
     $('addBtn').disabled = true;
     addKind = 'place';
     document.querySelectorAll('#kindSeg button').forEach((b,i) => b.classList.toggle('on', i === 0));
-    $('kindStayBtn').style.display = 'none'; // 숙소는 '숙소 고정하기'에서만 입력
+    $('kindStayBtn').style.display = '';
     const sel = $('dateSel');
     sel.innerHTML = [...Array(tripDayCount(t))].map((_,i) =>
       `<option value="${i+1}" ${i+1 === addDay ? 'selected' : ''}>${isSameDay(t) ? '당일치기' : (i+1)+'일차'}</option>`).join('');
@@ -972,7 +888,7 @@
     const region = sel.value === '__etc'
       ? ($('regionEtc').value.trim() || '기타')
       : (sel.value || '지역 미정');
-    db.trips.push({ id: newId(), name, start: isoOf(startDate), end: isoOf(endDate), region, ended: false, excl: 0, settle: null, stay: null, items: [] });
+    db.trips.push({ id: newId(), name, start: isoOf(startDate), end: isoOf(endDate), region, ended: false, excl: 0, settle: null,  items: [] });
     save();
     closeModals();
     toast('여행을 추가했어요');
