@@ -739,19 +739,15 @@ function itemCard(i, prev){
   const est = (!i.km && !i.mins && prev && !prev.pending && !i.pending) ? estLeg(prev, i) : null;
   const dKm = i.km || (est ? est.km : 0), dMin = i.mins || (est ? est.mins : 0);
   const estTag = est ? ' <span class="chip">추정</span>' : '';
-  if (dKm || dMin){
-    let depart = '';
-    if (i.arr && dMin){
-      const [h, m] = i.arr.split(':').map(Number);
-      const t0 = ((h * 60 + m - dMin) % 1440 + 1440) % 1440;
-      depart = `<div class="depart">출발 권장 <b>${p2(Math.floor(t0 / 60))}:${p2(t0 % 60)}</b> → 도착 ${i.arr}</div>`;
-    } else if (i.arr) depart = `<div class="time-line">🕒 도착 ${i.arr}</div>`;
-  } else if (i.arr) {
-    travel = `<div class="time-line">🕒 도착 ${i.arr}</div>`;
-    travel = `<div class="route"><span class="dot"></span><span class="from">${esc(prev ? prev.name : '현재 위치')} → ${esc(i.name)}</span>
-      <span class="dist">${dKm ? dKm + 'km' : ''}${dKm && dMin ? ' · ' : ''}${dMin ? dMin + '분' : ''}${estTag}</span></div>${depart}`;
-  }
-  const amtLabel = i.type === 'stay' ? '숙박비' : '사용 금액';
+  let depart = '';
+  if (i.arr && dMin){
+    const [h, m] = i.arr.split(':').map(Number);
+    const t0 = ((h * 60 + m - dMin) % 1440 + 1440) % 1440;
+    depart = `<div class="depart">출발 권장 <b>${p2(Math.floor(t0 / 60))}:${p2(t0 % 60)}</b> → 도착 ${i.arr}</div>`;
+  } else if (i.arr) depart = `<div class="time-line">🕒 도착 ${i.arr}</div>`;
+  if (dKm || dMin) travel = `<div class="route"><span class="dot"></span><span class="from">${esc(prev ? prev.name : '현재 위치')} → ${esc(i.name)}</span><span class="dist">${dKm ? dKm + 'km' : ''}${dKm && dMin ? ' · ' : ''}${dMin ? dMin + '분' : ''}${estTag}</span></div>${depart}`;
+  else travel = depart;
+    const amtLabel = i.type === 'stay' ? '숙박비' : '사용 금액';
   return `<div class="item ${i.done ? '' : 'planned'}">
     <div class="top"><div><div class="name">${esc(i.name)}</div><div class="sub">${kindTxt}${i.addr ? ' · ' + esc(i.addr) : ''}</div></div>${badge}</div>
     ${travel}
