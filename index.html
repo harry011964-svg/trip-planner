@@ -166,6 +166,27 @@
   .addr-check { width:100%; margin-top:8px; border:1px solid var(--line); background:#fff; color:var(--text); border-radius:12px; padding:10px; font-size:13px; font-weight:600; cursor:pointer; }
   .addr-note { font-size:11px; color:var(--muted); margin-top:6px; }
   .search-result { margin-top:8px; }
+  .addr-row { display:flex; gap:8px; align-items:center; }
+  .addr-row .inp { flex:1; }
+  .pend-btn { flex:none; border:1.5px dashed var(--accent); background:#fff; color:var(--soft-text); border-radius:14px; padding:10px 12px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .pend-btn.on { background:var(--accent); color:#fff; border-style:solid; }
+  .cand-box { margin-top:10px; padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:16px; }
+  .cand-box .ch { font-size:12px; font-weight:700; color:var(--soft-text); margin-bottom:8px; }
+  .cand { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px; margin-bottom:8px; }
+  .cand:last-child { margin-bottom:0; }
+  .cand small { display:block; font-size:11px; color:var(--muted); margin:0 0 4px 2px; }
+  .cand .inp { padding:8px 11px; font-size:13px; border-radius:10px; background:var(--bg); }
+  .cand .inp + .inp { margin-top:5px; }
+  .item.pending { border:1.5px dashed var(--accent); background:#FFF8F2; }
+  .badge.pend { background:var(--soft); color:var(--soft-text); cursor:default; }
+  .pend-box { margin-top:10px; padding:10px; background:var(--bg); border-radius:12px; }
+  .pend-box .ph { font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .pend-box .pr { display:flex; gap:6px; }
+  .pend-box select { flex:1; min-width:0; border:1px solid var(--line); background:#fff; color:var(--text); border-radius:999px; padding:9px 12px; font-size:13px; }
+  .pend-box .ok { flex:none; border:none; background:var(--accent); color:#fff; border-radius:999px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer; }
+  .time-line { font-size:12px; color:var(--settle); margin-top:6px; }
+  .io-row { display:flex; gap:8px; margin:10px 16px 0; }
+  .io-row button { flex:1; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:14px; padding:12px 0; font-size:13px; font-weight:700; cursor:pointer; }
 
   .tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:420px; background:var(--card); border-top:1px solid var(--line); display:flex; justify-content:space-around; padding:10px 0 14px; z-index:5; }
   .tabbar div { font-size:12px; color:var(--muted); text-align:center; cursor:pointer; }
@@ -183,6 +204,11 @@
     <div class="head"><h1>내 여행</h1><p>일정·이동·정산을 한곳에서</p></div>
     <div id="tripList" class="trip-list"></div>
     <button class="add-trip" onclick="openTripModal()"><span>＋</span>여행 추가하기</button>
+    <div class="io-row">
+      <button onclick="$('xlsFile').click()">📥 엑셀에서 불러오기</button>
+      <button onclick="downloadTemplate()">📄 엑셀 양식 받기</button>
+    </div>
+    <input type="file" id="xlsFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importExcel(this)">
   </section>
 
   <!-- 일정 -->
@@ -339,9 +365,20 @@
     <label class="fl">이름</label>
     <input class="inp" id="iName" placeholder="예: 흑돼지 한상">
     <label class="fl">상세 주소 (길찾기에 쓰여요)</label>
-    <input class="inp" id="iAddr" placeholder="예: 제주특별자치도 제주시 연동 ○○로 12">
-    <button class="addr-check" onclick="checkAddr()">🗺 네이버 지도에서 주소 확인하기</button>
-    <div class="addr-note">확인 후 주소가 맞으면 아래 저장을 눌러 주세요.</div>
+    <div class="addr-row">
+      <input class="inp" id="iAddr" placeholder="예: 제주특별자치도 제주시 연동 ○○로 12">
+      <button class="pend-btn" id="iPendBtn" onclick="setPending(!pending)">🤔 미정</button>
+    </div>
+    <div id="addrCheckWrap">
+      <button class="addr-check" onclick="checkAddr()">🗺 네이버 지도에서 주소 확인하기</button>
+      <div class="addr-note">확인 후 주소가 맞으면 아래 저장을 눌러 주세요.</div>
+    </div>
+    <div class="cand-box hidden" id="candBox">
+      <div class="ch">후보 1~3곳 · 이름이나 주소, 둘 다 적어도 돼요</div>
+      <div class="cand"><small>후보 1</small><input class="inp" id="c1n" placeholder="이름 (예: 영덕 대게 식당)"><input class="inp" id="c1a" placeholder="주소 (선택)"></div>
+      <div class="cand"><small>후보 2</small><input class="inp" id="c2n" placeholder="이름 (선택)"><input class="inp" id="c2a" placeholder="주소 (선택)"></div>
+      <div class="cand"><small>후보 3</small><input class="inp" id="c3n" placeholder="이름 (선택)"><input class="inp" id="c3a" placeholder="주소 (선택)"></div>
+    </div>
     <div class="two">
       <div><label class="fl">날짜</label><select class="inp" id="iDay"></select></div>
       <div><label class="fl">도착 시간</label><input class="inp" type="time" id="iArr"></div>
@@ -370,6 +407,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 /* ===== 유틸 ===== */
 const $ = id => document.getElementById(id);
@@ -390,6 +428,7 @@ let db = JSON.parse(localStorage.getItem(KEY) || 'null') || { trips: [], nid: 10
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('저장 공간이 부족해요'); } };
 const tripOf = () => db.trips.find(t => t.id === curId);
 
+let pending = false;
 let curId = null, curDay = 1, editId = null, kind = 'place', calcMode = 'quick', calcTripId = null, calcCat = 'car';
 const CATS = [
   { k: 'car', label: '🚗 차량', ph: '예: 렌터카, 주유' },
@@ -486,25 +525,235 @@ function renderTrip(d){
   $('endWrap').style.display = t.ended ? 'none' : 'block';
   show('trip', 'trip');
 }
+function pendCard(i){
+  const kindTxt = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' }[i.type];
+  const c = i.cands || [];
+  const opts = c.map((x, k) => `<option value="${k}">${esc(x.name || x.addr)}${x.name && x.addr ? ' · ' + esc(x.addr) : ''}</option>`).join('');
+  return `<div class="item pending">
+    <div class="top"><div><div class="name">${esc(i.name || '미정')}</div><div class="sub">${kindTxt} · 후보 ${c.length}곳</div></div><span class="badge pend">🤔 미정</span></div>
+    ${i.arr ? `<div class="time-line">🕒 도착 ${i.arr}</div>` : ''}
+    <div class="pend-box">
+      <div class="ph">후보 중 갈 곳을 고르면 일정이 확정돼요</div>
+      <div class="pr"><select id="pc${i.id}">${opts}</select><button class="ok" onclick="confirmCand(${i.id})">이걸로 확정</button></div>
+    </div>
+    <div class="actions"><button onclick="openItem(${i.id})">수정</button></div>
+  </div>`;
+}
+function confirmCand(id){
+  const it = tripOf().items.find(x => x.id === id);
+  const c = (it.cands || [])[+$('pc' + id).value];
+  if (!c) return;
+  it.name = c.name || c.addr; it.addr = c.addr || '';
+  it.pending = false; it.cands = [];
+  save(); renderTrip(curDay); toast(`'${it.name}'(으)로 확정했어요`);
+}
+
+/* ===== 직선거리 추정 (전국 시·군·구 중심 좌표, 도로 보정 1.35, 시내 30 / 국도 50 / 고속도로 100 km/h) ===== */
+const GEO = [
+  ['서울특별시',37.5665,126.978],
+  ['부산광역시',35.1796,129.0756],
+  ['대구광역시',35.8714,128.6014],
+  ['인천광역시',37.4563,126.7052],
+  ['광주광역시',35.1595,126.8526],
+  ['대전광역시',36.3504,127.3845],
+  ['울산광역시',35.5384,129.3114],
+  ['세종특별자치시',36.48,127.289],
+  ['수원시',37.2636,127.0286],
+  ['성남시',37.4201,127.1267],
+  ['고양시',37.6584,126.832],
+  ['용인시',37.2411,127.1776],
+  ['부천시',37.5034,126.766],
+  ['안산시',37.3219,126.8309],
+  ['안양시',37.3943,126.9568],
+  ['평택시',36.9921,127.1129],
+  ['의정부시',37.7381,127.0337],
+  ['시흥시',37.38,126.8029],
+  ['김포시',37.6152,126.7156],
+  ['광명시',37.4786,126.8645],
+  ['광주시',37.4292,127.2553],
+  ['이천시',37.2723,127.4348],
+  ['양주시',37.7853,127.0457],
+  ['파주시',37.7598,126.78],
+  ['여주시',37.2983,127.6374],
+  ['동두천시',37.9036,127.0606],
+  ['안성시',37.0078,127.2797],
+  ['구리시',37.5943,127.1296],
+  ['춘천시',37.8813,127.7298],
+  ['원주시',37.3422,127.9202],
+  ['강릉시',37.7519,128.8761],
+  ['동해시',37.5247,129.1144],
+  ['태백시',37.1641,128.9856],
+  ['속초시',38.207,128.5918],
+  ['삼척시',37.45,129.1651],
+  ['홍천군',37.6969,127.8886],
+  ['횡성군',37.4917,127.9847],
+  ['영월군',37.1836,128.4617],
+  ['평창군',37.3705,128.39],
+  ['정선군',37.3808,128.6608],
+  ['철원군',38.1467,127.3133],
+  ['화천군',38.1061,127.7083],
+  ['양구군',38.1066,127.9897],
+  ['인제군',38.0697,128.1707],
+  ['고성군',38.38,128.4678],
+  ['양양군',38.0754,128.619],
+  ['청주시',36.6424,127.489],
+  ['충주시',36.991,127.9259],
+  ['제천시',37.1326,128.191],
+  ['보은군',36.4894,127.7296],
+  ['옥천군',36.3064,127.5713],
+  ['영동군',36.175,127.7838],
+  ['증평군',36.7853,127.5814],
+  ['진천군',36.8553,127.4355],
+  ['괴산군',36.8155,127.7866],
+  ['음성군',36.9403,127.6908],
+  ['단양군',36.9847,128.3653],
+  ['천안시',36.8151,127.1139],
+  ['공주시',36.4466,127.119],
+  ['보령시',36.3335,126.6127],
+  ['아산시',36.7898,127.0019],
+  ['서산시',36.7848,126.4503],
+  ['논산시',36.1872,127.0988],
+  ['계룡시',36.2745,127.2486],
+  ['당진시',36.8898,126.628],
+  ['금산군',36.1089,127.488],
+  ['부여군',36.2757,126.91],
+  ['서천군',36.078,126.6913],
+  ['청양군',36.459,126.8025],
+  ['홍성군',36.6013,126.6608],
+  ['예산군',36.6827,126.8456],
+  ['태안군',36.7456,126.2979],
+  ['전주시',35.8242,127.148],
+  ['군산시',35.9676,126.7368],
+  ['익산시',35.9483,126.9577],
+  ['정읍시',35.5699,126.856],
+  ['남원시',35.4164,127.3903],
+  ['김제시',35.8034,126.8809],
+  ['완주군',35.9047,127.1622],
+  ['진안군',35.7917,127.4249],
+  ['무주군',36.007,127.6604],
+  ['장수군',35.6473,127.521],
+  ['임실군',35.6177,127.289],
+  ['순창군',35.3743,127.1373],
+  ['고창군',35.4358,126.7018],
+  ['부안군',35.7316,126.7332],
+  ['목포시',34.8118,126.3922],
+  ['여수시',34.7604,127.6622],
+  ['순천시',34.9506,127.4872],
+  ['나주시',35.0159,126.7108],
+  ['광양시',34.9407,127.6957],
+  ['담양군',35.3211,126.9882],
+  ['곡성군',35.282,127.2919],
+  ['구례군',35.2025,127.4625],
+  ['고흥군',34.6118,127.285],
+  ['보성군',34.7712,127.08],
+  ['화순군',35.0645,126.9864],
+  ['장흥군',34.6817,126.9069],
+  ['강진군',34.642,126.7672],
+  ['해남군',34.5732,126.5989],
+  ['영암군',34.8003,126.6967],
+  ['무안군',34.9902,126.4818],
+  ['함평군',35.066,126.5169],
+  ['영광군',35.2772,126.5117],
+  ['장성군',35.3019,126.7845],
+  ['완도군',34.311,126.7551],
+  ['진도군',34.4868,126.2636],
+  ['신안군',34.8336,126.1],
+  ['포항시',36.019,129.343],
+  ['경주시',35.8562,129.2247],
+  ['김천시',36.1398,128.1136],
+  ['안동시',36.5684,128.7294],
+  ['구미시',36.1195,128.3444],
+  ['영주시',36.8056,128.6239],
+  ['영천시',35.9733,128.9386],
+  ['상주시',36.4109,128.1591],
+  ['문경시',36.5914,128.1867],
+  ['경산시',35.8251,128.7414],
+  ['군위군',36.2428,128.5728],
+  ['의성군',36.3528,128.6975],
+  ['청송군',36.4364,129.0572],
+  ['영양군',36.6667,129.1124],
+  ['영덕군',36.415,129.365],
+  ['청도군',35.6474,128.7337],
+  ['고령군',35.7267,128.2631],
+  ['성주군',35.9192,128.2826],
+  ['칠곡군',35.9954,128.4015],
+  ['예천군',36.6574,128.4523],
+  ['봉화군',36.893,128.7325],
+  ['울진군',36.9932,129.4004],
+  ['울릉군',37.4845,130.9057],
+  ['창원시',35.228,128.6811],
+  ['진주시',35.18,128.1076],
+  ['통영시',34.8544,128.4331],
+  ['사천시',35.0037,128.0642],
+  ['김해시',35.2285,128.8894],
+  ['밀양시',35.5038,128.7466],
+  ['거제시',34.8806,128.6211],
+  ['양산시',35.335,129.0372],
+  ['의령군',35.3222,128.2617],
+  ['함안군',35.2725,128.4066],
+  ['창녕군',35.5444,128.4927],
+  ['고성군',34.9733,128.3221],
+  ['남해군',34.8375,127.8924],
+  ['하동군',35.0673,127.7514],
+  ['산청군',35.4156,127.8735],
+  ['함양군',35.5204,127.7252],
+  ['거창군',35.6868,127.9097],
+  ['합천군',35.5665,128.1658],
+  ['제주시',33.4996,126.5312],
+  ['서귀포시',33.2541,126.5601],
+  ['강남구',37.5172,127.0473],
+  ['송파구',37.5145,127.1059],
+  ['해운대구',35.1631,129.1639],
+  ['수영구',35.1454,129.1131],
+  ['영해',36.5575,129.3914],
+  ['강구',36.3608,129.4443]
+];
+function geoOf(text){
+  const s = String(text || '');
+  let best = null;
+  GEO.forEach(g => { if (s.includes(g[0]) && (!best || g[0].length > best[0].length)) best = g; });
+  return best ? { lat: best[1], lng: best[2] } : null;
+}
+function haversine(a, b){
+  const R = 6371, rad = x => x * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function estLeg(from, to){
+  const a = geoOf(from.name + ' ' + (from.addr || '')), b = geoOf(to.name + ' ' + (to.addr || ''));
+  if (!a || !b) return null;
+  const straight = haversine(a, b);
+  if (straight < 0.05) return { km: 0, mins: 0 };
+  const road = straight * 1.35;
+  const speed = road < 15 ? 30 : (road < 60 ? 50 : 100);
+  return { km: Math.round(road * 10) / 10, mins: Math.max(1, Math.round(road / speed * 60)) };
+}
 function itemCard(i, prev){
+  if (i.pending) return pendCard(i);
   const kindTxt = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' }[i.type];
   const badge = i.done
     ? `<button class="badge done" onclick="toggleDone(${i.id})">${i.type === 'stay' ? '확정' : '방문 완료'}</button>`
     : `<button class="badge planned" onclick="toggleDone(${i.id})">예정</button>`;
   let travel = '';
-  if (i.km || i.mins){
+  const est = (!i.km && !i.mins && prev && !prev.pending && !i.pending) ? estLeg(prev, i) : null;
+  const dKm = i.km || (est ? est.km : 0), dMin = i.mins || (est ? est.mins : 0);
+  const estTag = est ? ' <span class="chip">추정</span>' : '';
+  if (dKm || dMin){
     let depart = '';
-    if (i.arr && i.mins){
+    if (i.arr && dMin){
       const [h, m] = i.arr.split(':').map(Number);
-      const t0 = ((h * 60 + m - i.mins) % 1440 + 1440) % 1440;
+      const t0 = ((h * 60 + m - dMin) % 1440 + 1440) % 1440;
       depart = `<div class="depart">출발 권장 <b>${p2(Math.floor(t0 / 60))}:${p2(t0 % 60)}</b> → 도착 ${i.arr}</div>`;
-    }
+    } else if (i.arr) depart = `<div class="time-line">🕒 도착 ${i.arr}</div>`;
+  } else if (i.arr) {
+    travel = `<div class="time-line">🕒 도착 ${i.arr}</div>`;
     travel = `<div class="route"><span class="dot"></span><span class="from">${esc(prev ? prev.name : '현재 위치')} → ${esc(i.name)}</span>
-      <span class="dist">${i.km ? i.km + 'km' : ''}${i.km && i.mins ? ' · ' : ''}${i.mins ? i.mins + '분' : ''}</span></div>${depart}`;
+      <span class="dist">${dKm ? dKm + 'km' : ''}${dKm && dMin ? ' · ' : ''}${dMin ? dMin + '분' : ''}${estTag}</span></div>${depart}`;
   }
   const amtLabel = i.type === 'stay' ? '숙박비' : '사용 금액';
   return `<div class="item ${i.done ? '' : 'planned'}">
-    <div class="top"><div><div class="name">${esc(i.name)}</div><div class="sub">${kindTxt} · ${esc(i.addr)}</div></div>${badge}</div>
+    <div class="top"><div><div class="name">${esc(i.name)}</div><div class="sub">${kindTxt}${i.addr ? ' · ' + esc(i.addr) : ''}</div></div>${badge}</div>
     ${travel}
     <div class="actions">
       <button onclick="navTo(${i.id})"><span class="naver-n">N</span>네이버 길찾기</button>
@@ -546,7 +795,19 @@ function openItem(id){
   $('iAmt').value = it ? (it.amt || '') : '';
   $('iDone').classList.toggle('on', !!(it && it.done));
   $('iDel').style.display = it ? 'block' : 'none';
+  const c = (it && it.cands) || [];
+  [1, 2, 3].forEach(n => { $('c' + n + 'n').value = c[n - 1] ? c[n - 1].name : ''; $('c' + n + 'a').value = c[n - 1] ? c[n - 1].addr : ''; });
+  setPending(!!(it && it.pending));
   openModal('itemModal');
+}
+function setPending(on){
+  pending = on;
+  $('iPendBtn').classList.toggle('on', on);
+  $('iPendBtn').textContent = on ? '✓ 미정' : '🤔 미정';
+  $('iAddr').disabled = on;
+  $('iAddr').placeholder = on ? '미정 · 아래 후보에서 나중에 골라요' : '예: 제주특별자치도 제주시 연동 ○○로 12';
+  $('candBox').classList.toggle('hidden', !on);
+  $('addrCheckWrap').classList.toggle('hidden', on);
 }
 function checkAddr(){
   const q = `${$('iName').value.trim()} ${$('iAddr').value.trim()}`.trim();
@@ -556,9 +817,12 @@ function checkAddr(){
 function saveItem(){
   const t = tripOf();
   const name = $('iName').value.trim(), addr = $('iAddr').value.trim();
-  if (!name || !addr) { toast('이름과 주소를 입력해 주세요'); return; }
+  const cands = [1, 2, 3].map(n => ({ name: $('c' + n + 'n').value.trim(), addr: $('c' + n + 'a').value.trim() })).filter(c => c.name || c.addr);
+  if (pending) { if (!cands.length) { toast('후보를 1곳 이상 입력해 주세요'); return; } }
+  else if (!name) { toast('이름을 입력해 주세요'); return; }
   const data = {
-    type: kind, name, addr,
+    type: kind, name: pending ? (name || '') : name, addr: pending ? '' : addr,
+    pending, cands: pending ? cands : [],
     day: +$('iDay').value,
     arr: $('iArr').value,
     km: +$('iKm').value || 0,
@@ -755,6 +1019,82 @@ function confirmCalc(){
   t.ended = true;
   save(); toast('정산을 확정했어요');
   goHome();
+}
+
+/* ===== 엑셀 불러오기 ===== */
+const XLS_HEAD = ['여행명','지역','출발일','도착일','일차','구분','이름','주소','도착시간','이동거리(km)','이동시간(분)','금액','미정','후보1 이름','후보1 주소','후보2 이름','후보2 주소','후보3 이름','후보3 주소'];
+function downloadTemplate(){
+  if (!window.XLSX) { toast('인터넷 연결 후 다시 시도해 주세요'); return; }
+  const rows = [XLS_HEAD,
+    ['영덕 여행','경상북도','2026-12-31','2027-01-03',1,'숙소','영덕 식스 호텔','경상북도 영덕군 영해면','15:00','','','',''],
+    ['영덕 여행','경상북도','2026-12-31','2027-01-03',1,'음식점','','','18:30','','','','O','대게 식당 A','경상북도 영덕군 강구면','대게 식당 B','','','']];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), '일정');
+  XLSX.writeFile(wb, '여행일정_양식.xlsx');
+}
+function normDate(v){
+  if (typeof v === 'number') { const d = new Date(Math.round((v - 25569) * 864e5)); return isoD(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); }
+  if (v instanceof Date) return isoD(v);
+  const m = String(v).trim().match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? `${m[1]}-${p2(+m[2])}-${p2(+m[3])}` : '';
+}
+function normTime(v){
+  if (v === '' || v == null) return '';
+  if (typeof v === 'number') { const t = Math.round((v % 1) * 1440); return `${p2(Math.floor(t / 60) % 24)}:${p2(t % 60)}`; }
+  const s = String(v).trim(), m = s.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return '';
+  let h = +m[1]; if (/오후|PM/i.test(s) && h < 12) h += 12; if (/오전|AM/i.test(s) && h === 12) h = 0;
+  return `${p2(h)}:${m[2]}`;
+}
+const KIND = { '장소': 'place', '음식점': 'food', '음식': 'food', '식당': 'food', '숙소': 'stay', '숙박': 'stay', place: 'place', food: 'food', stay: 'stay' };
+function importExcel(input){
+  const f = input.files[0]; input.value = '';
+  if (!f) return;
+  if (!window.XLSX) { toast('엑셀 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요'); return; }
+  const rd = new FileReader();
+  rd.onload = e => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '', raw: true });
+      const g = k => r => { const key = Object.keys(r).find(x => x.replace(/\s/g, '') === k.replace(/\s/g, '')); return key ? r[key] : ''; };
+      const col = Object.fromEntries(XLS_HEAD.map(h => [h, g(h)]));
+      const groups = {};
+      rows.forEach(r => {
+        const name = String(col['여행명'](r)).trim(); if (!name) return;
+        const start = normDate(col['출발일'](r)), end = normDate(col['도착일'](r)) || start;
+        if (!start) return;
+        const key = name + '|' + start;
+        groups[key] = groups[key] || { name, region: String(col['지역'](r)).trim() || '지역 미정', start, end, items: [] };
+        const cands = [1, 2, 3].map(n => ({ name: String(col[`후보${n} 이름`](r)).trim(), addr: String(col[`후보${n} 주소`](r)).trim() })).filter(c => c.name || c.addr);
+        const pend = /^(o|y|yes|1|true|미정|예)$/i.test(String(col['미정'](r)).trim()) || (!String(col['이름'](r)).trim() && cands.length > 0);
+        const iname = String(col['이름'](r)).trim();
+        if (!iname && !pend) return;
+        groups[key].items.push({
+          id: ++db.nid, type: KIND[String(col['구분'](r)).trim()] || 'place',
+          name: iname, addr: pend ? '' : String(col['주소'](r)).trim(),
+          day: Math.max(1, parseInt(col['일차'](r)) || 1),
+          arr: normTime(col['도착시간'](r)),
+          km: +col['이동거리(km)'](r) || 0, mins: +col['이동시간(분)'](r) || 0,
+          amt: Math.max(0, Math.round(+String(col['금액'](r)).replace(/[^\d.]/g, '') || 0)),
+          done: false, pending: pend, cands: pend ? cands : []
+        });
+      });
+      const list = Object.values(groups);
+      if (!list.length) { toast('불러올 일정이 없어요. 양식을 확인해 주세요'); return; }
+      let made = 0, replaced = 0;
+      list.forEach(gr => {
+        if (gr.end < gr.start) [gr.start, gr.end] = [gr.end, gr.start];
+        const n = Math.round((dOf(gr.end) - dOf(gr.start)) / 864e5) + 1;
+        gr.items.forEach(x => { if (x.day > n) x.day = n; });
+        const old = db.trips.find(t => t.name === gr.name && t.start === gr.start);
+        if (old) { Object.assign(old, { region: gr.region, end: gr.end, items: gr.items }); replaced++; }
+        else { db.trips.push({ id: ++db.nid, name: gr.name, region: gr.region, start: gr.start, end: gr.end, ended: false, items: gr.items, settle: null }); made++; }
+      });
+      save(); goHome();
+      toast(`불러오기 완료 · 새 여행 ${made}개, 덮어쓴 여행 ${replaced}개`);
+    } catch (err) { toast('파일을 읽지 못했어요: ' + err.message); }
+  };
+  rd.readAsArrayBuffer(f);
 }
 
 /* ===== 설정 ===== */
