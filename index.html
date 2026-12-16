@@ -3,387 +3,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>여행 플래너 · 웹앱</title>
+<title>여행 플래너</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --primary: #8A5A44; --accent2: #D98C63;
-    --bg: #FFF9F4; --card: #FFFFFF; --text: #4A3A32; --muted: #A08B7E;
-    --line: #F3E6DB; --soft: #FCEBDD; --soft-text: #B26B43;
-    --hero1: #FBD5C0; --hero2: #F6E3C6; --hero-text: #6B4535;
-    --settle: #6B4A3C; --btn-end: #F9CBAE; --btn-end-text: #5A3A2C;
-    --badge-plan-bg: #FFF1D6; --badge-plan-text: #8A6A2B;
-    --badge-done-bg: #E3F4EA; --badge-done-text: #3F7A55;
-    --naver: #03C75A;
+    --primary:#8A5A44; --accent:#D98C63; --bg:#FFF9F4; --card:#FFFFFF; --text:#4A3A32; --muted:#A08B7E;
+    --line:#F3E6DB; --soft:#FCEBDD; --soft-text:#B26B43; --hero1:#FBD5C0; --hero2:#F6E3C6; --hero-text:#6B4535;
+    --settle:#6B4A3C; --btn-end:#F9CBAE; --btn-end-text:#5A3A2C; --naver:#03C75A;
   }
-  body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #E9DED6; color: var(--text); }
-  .app { max-width: 420px; margin: 0 auto; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 90px; }
-  .screen { display: none; }
-  .screen.on { display: block; }
+  body { font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:#E9DED6; color:var(--text); }
+  .app { max-width:420px; margin:0 auto; min-height:100vh; background:var(--bg); position:relative; padding-bottom:90px; }
+  .screen { display:none; }
+  .screen.on { display:block; }
+  .hidden { display:none !important; }
+  button, input, select { font-family:inherit; }
+
+  /* 공통 헤더 */
+  .head { padding:26px 20px 14px; }
+  .head h1 { font-size:24px; color:var(--primary); }
+  .head p { font-size:12px; color:var(--muted); margin-top:4px; }
+  .hero { background:linear-gradient(135deg,var(--hero1),var(--hero2)); color:var(--hero-text); padding:20px 20px 26px; border-radius:0 0 24px 24px; }
+  .hero .back { font-size:13px; opacity:.9; cursor:pointer; }
+  .hero h1 { font-size:21px; margin:8px 0 4px; }
+  .hero .meta { font-size:13px; opacity:.9; }
 
   /* 홈 */
-  .home-head { padding: 26px 20px 14px; }
-  .home-head h1 { font-size: 24px; color: var(--primary); }
-  .home-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .trip-list { padding: 0 16px; }
-  .trip-card { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: var(--hero-text); border-radius: 20px; padding: 18px; cursor: pointer; box-shadow: 0 6px 18px rgba(120,80,60,.10); margin-bottom: 12px; }
-  .trip-card.ended { background: var(--card); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
-  .status-chip { font-size: 11px; background: rgba(255,255,255,.6); display: inline-block; padding: 3px 9px; border-radius: 999px; }
-  .trip-card.ended .status-chip { background: #EFE7E1; color: var(--muted); }
-  .trip-card h2 { font-size: 19px; margin: 10px 0 4px; }
-  .trip-card .m { font-size: 12px; opacity: .9; }
-  .card-foot { display: flex; justify-content: flex-end; align-items: center; margin-top: 12px; min-height: 30px; }
-  .card-foot .btn-settle { border: none; background: var(--settle); color: #fff; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
-  .card-foot .btn-settle.ghost { background: var(--card); color: var(--settle); border: 1px solid var(--line); }
-  .card-foot .hint-end { font-size: 11px; color: var(--muted); }
-  .settle-box { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-size: 13px; }
-  .settle-box.on { display: block; }
-  .settle-box .day { padding: 8px 0; border-bottom: 1px dashed var(--line); }
-  .settle-box .day:last-of-type { border-bottom: none; }
-  .settle-box .day-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
-  .settle-box .day-head b { color: var(--accent2); }
-  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .slot { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
-  .slot b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
-  .settle-box .row.total { display: flex; justify-content: space-between; margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 800; }
-  .section-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 14px 16px 8px; }
-  .add-trip { margin: 6px 16px 0; width: calc(100% - 32px); border: 2px dashed var(--accent2); background: var(--card); color: var(--text); border-radius: 20px; padding: 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .add-trip span { display: block; font-size: 28px; color: var(--accent2); margin-bottom: 4px; }
-  .empty-home { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 0; }
+  .trip-list { padding:0 16px; }
+  .trip-card { background:linear-gradient(135deg,var(--hero1),var(--hero2)); color:var(--hero-text); border-radius:20px; padding:18px; cursor:pointer; box-shadow:0 6px 18px rgba(120,80,60,.10); margin-bottom:12px; }
+  .trip-card.ended { background:var(--card); color:var(--text); border:1px solid var(--line); box-shadow:none; }
+  .chip { font-size:11px; background:rgba(255,255,255,.6); display:inline-block; padding:3px 9px; border-radius:999px; }
+  .trip-card.ended .chip { background:#EFE7E1; color:var(--muted); }
+  .trip-card h2 { font-size:19px; margin:10px 0 4px; }
+  .trip-card .m { font-size:12px; opacity:.9; }
+  .trip-card .mini { margin-top:10px; font-size:12px; background:var(--bg); border-radius:10px; padding:8px 10px; color:var(--settle); }
+  .section-label { font-size:12px; font-weight:700; color:var(--muted); margin:14px 16px 8px; }
+  .add-trip { margin:6px 16px 0; width:calc(100% - 32px); border:2px dashed var(--accent); background:var(--card); color:var(--text); border-radius:20px; padding:20px; font-size:14px; font-weight:700; cursor:pointer; }
+  .add-trip span { display:block; font-size:28px; color:var(--accent); margin-bottom:4px; }
+  .empty { text-align:center; color:var(--muted); font-size:13px; padding:26px 0; }
 
-  /* 상세 헤더 */
-  .header { background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: var(--hero-text); padding: 20px 20px 26px; border-radius: 0 0 24px 24px; }
-  .back { font-size: 13px; opacity: .9; cursor: pointer; }
-  .header h1 { font-size: 21px; margin: 8px 0 4px; }
-  .header .meta { font-size: 13px; opacity: .9; }
+  /* 일정 */
+  .dayTabs { display:flex; gap:8px; padding:16px 16px 0; overflow-x:auto; }
+  .dayTabs button { border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:14px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .dayTabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .section { padding:14px 16px 4px; }
+  .section-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .section-title h2 { font-size:15px; }
+  .btn-sm { border:none; background:var(--soft); color:var(--soft-text); font-size:12px; padding:6px 11px; border-radius:999px; cursor:pointer; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px; }
+  .item.planned { border:1.5px dashed #E8C9B3; background:#FFFCF9; }
+  .item .top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .item .name { font-size:15px; font-weight:700; }
+  .item .sub { font-size:12px; color:var(--muted); margin-top:3px; }
+  .badge { font-size:11px; padding:3px 8px; border-radius:999px; border:none; cursor:pointer; white-space:nowrap; }
+  .badge.planned { background:#FFF1D6; color:#8A6A2B; }
+  .badge.done { background:#E3F4EA; color:#3F7A55; }
+  .route { display:flex; align-items:center; gap:8px; margin-top:10px; padding:8px 10px; background:var(--bg); border-radius:10px; font-size:12px; }
+  .route .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+  .route .from { color:var(--muted); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .route .dist { font-weight:700; color:var(--soft-text); white-space:nowrap; }
+  .depart { font-size:12px; color:var(--settle); margin-top:6px; padding-left:2px; }
+  .actions { display:flex; gap:8px; margin-top:10px; }
+  .actions button { flex:1; border:1px solid var(--line); background:#fff; color:var(--text); border-radius:10px; padding:9px 0; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .naver-n { display:inline-flex; width:18px; height:18px; border-radius:4px; background:var(--naver); color:#fff; font-size:12px; font-weight:800; align-items:center; justify-content:center; }
+  .money { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:13px; }
+  .money .amt { font-weight:700; }
+  .money .amt.none { color:var(--muted); font-weight:500; }
+  .money .inp-wrap { display:flex; gap:6px; margin-left:auto; }
+  .money input { width:110px; border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:7px 12px; font-size:13px; text-align:right; color:var(--text); }
+  .money input:focus { outline:none; border-color:var(--accent); }
+  .money .save-amt { border:none; background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; }
+  .bottom-pad { padding:14px 16px 0; }
+  .btn-add-wide { width:100%; border:none; background:var(--soft); color:var(--soft-text); font-weight:700; padding:13px; border-radius:14px; font-size:14px; cursor:pointer; }
+  .btn-end-trip { width:100%; border:none; background:var(--settle); color:#fff; font-weight:800; padding:15px; border-radius:16px; font-size:15px; cursor:pointer; }
+  .del-trip { display:block; margin:18px auto 0; border:none; background:none; color:#B5523E; font-size:12px; text-decoration:underline; cursor:pointer; }
 
-  /* 숙소 고정 칸 */
-  .stay-wrap { padding: 16px 16px 0; }
-  .stay-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-  .stay-card { background: var(--card); border: 1.5px solid var(--accent2); border-radius: 18px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 4px 14px rgba(217,140,99,.12); }
-  .stay-card .ic { width: 42px; height: 42px; border-radius: 14px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-  .stay-card .info { flex: 1; min-width: 0; }
-  .stay-card .pin { font-size: 11px; color: var(--soft-text); font-weight: 700; }
-  .stay-card .name { font-size: 15px; font-weight: 700; margin-top: 2px; }
-  .stay-card .addr { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-  .stay-card .sub-info { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .stay-card .edit { border: none; background: var(--soft); color: var(--soft-text); font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
-  .stay-card .nav-btn { border: 1px solid var(--line); background: #fff; color: var(--text); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 999px; cursor: pointer; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
-  .stay-card .nav-btn .n { display: inline-flex; width: 14px; height: 14px; border-radius: 3px; background: var(--naver); color: #fff; font-size: 10px; font-weight: 800; align-items: center; justify-content: center; }
-  .stay-card .actions-col { display: flex; flex-direction: column; align-items: flex-end; }
-  .stay-empty { background: var(--card); border: 2px dashed #E8C9B3; border-radius: 18px; padding: 18px; text-align: center; cursor: pointer; }
-  .stay-empty b { display: block; font-size: 14px; color: var(--soft-text); }
-  .stay-empty span { font-size: 12px; color: var(--muted); }
-  .stay-note { font-size: 11px; color: var(--muted); margin-top: 6px; padding: 0 4px; }
-  .stay-off { margin: 16px 16px 0; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  /* 정산 (여행 끝내기 후) */
+  .card { margin:14px 16px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px; }
+  .card h3 { font-size:14px; margin-bottom:8px; }
+  .card.big { background:var(--settle); color:#fff; border:none; }
+  .card.big small { opacity:.8; font-size:12px; }
+  .card.big b { display:block; font-size:30px; font-weight:800; margin:4px 0; }
+  .card.big p { font-size:12px; opacity:.8; }
+  .ln { display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .ln:last-child { border-bottom:none; }
+  .ln.tot { font-weight:800; border-top:1px dashed var(--line); margin-top:6px; padding-top:10px; }
+  .dayln { display:flex; justify-content:space-between; font-size:12px; padding:5px 0; color:var(--muted); }
+  .fl { display:block; font-size:12px; color:var(--muted); margin:12px 0 6px; }
+  .inp { width:100%; border:1px solid var(--line); background:var(--bg); color:var(--text); border-radius:14px; padding:11px 13px; font-size:14px; }
+  .inp:focus { outline:none; border-color:var(--accent); }
+  .btn-confirm { width:calc(100% - 32px); margin:16px 16px 0; display:block; border:none; background:var(--btn-end); color:var(--btn-end-text); font-weight:800; padding:15px; border-radius:999px; font-size:15px; cursor:pointer; }
 
-  .dayTabs { display: flex; gap: 8px; padding: 16px 16px 0; overflow-x: auto; }
-  .dayTabs button { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 14px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .dayTabs button.on { background: var(--accent2); color: #fff; border-color: var(--accent2); }
-
-  .section { padding: 16px 16px 4px; }
-  .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .section-title h2 { font-size: 15px; }
-  .btn-sm { border: none; background: var(--soft); color: var(--soft-text); font-size: 12px; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
-  .ended-view .btn-sm.add { display: none; }
-  .ended-view .actions .btn-check, .ended-view .end-wrap { display: none; }
-
-  .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
-  .item.planned { border: 1.5px dashed #E8C9B3; background: #FFFCF9; }
-  .item .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .item .name { font-size: 15px; font-weight: 700; }
-  .item .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; cursor: pointer; border: none; }
-  .badge.planned { background: var(--badge-plan-bg); color: var(--badge-plan-text); }
-  .badge.done { background: var(--badge-done-bg); color: var(--badge-done-text); }
-  .route { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; background: var(--bg); border-radius: 10px; font-size: 12px; }
-  .route .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
-  .route .from { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .route .spacer { font-weight: 700; color: var(--accent2); white-space: nowrap; }
-
-  .actions { display: flex; gap: 8px; margin-top: 10px; }
-  .actions button { border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .btn-map { flex: 1; background: #fff; border: 1px solid var(--line) !important; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 0; color: var(--text); }
-  .btn-map .n { display: inline-flex; width: 18px; height: 18px; border-radius: 4px; background: var(--naver); color: #fff; font-size: 12px; font-weight: 800; align-items: center; justify-content: center; }
-  .btn-check { flex: 1; padding: 9px 0; background: var(--bg); color: var(--text); border: 1px solid var(--line) !important; }
-
-  .money { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
-  .money .amt { font-weight: 700; color: var(--text); }
-  .money .amt.empty-amt { color: var(--muted); font-weight: 500; }
-  .money .amt-input { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-  .money input { width: 120px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 12px; font-size: 13px; text-align: right; color: var(--text); font-family: inherit; }
-  .money input:focus { outline: none; border-color: var(--accent2); }
-  .money .btn-save-amt { border: none; background: var(--accent2); color: #fff; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
-  .money .btn-save-amt:disabled { background: #EBD3C2; cursor: default; }
-  .ended-view .money .amt-input { display: none; }
-
-  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 22px 0; }
-
-  .end-wrap { margin: 20px 16px 0; }
-  .btn-end-trip { width: 100%; border: none; background: var(--settle); color: #fff; font-weight: 800; padding: 15px; border-radius: 16px; font-size: 15px; cursor: pointer; }
-
-  .settle { display: none; margin: 18px 16px 0; background: var(--settle); color: #fff; border-radius: 20px; padding: 20px; }
-  .settle.on { display: block; }
-  .settle h3 { font-size: 14px; opacity: .85; font-weight: 500; }
-  .settle .big { font-size: 30px; font-weight: 800; margin: 6px 0 4px; }
-  .settle .sub2 { font-size: 12px; opacity: .8; margin-bottom: 12px; }
-  .settle .rows { font-size: 13px; line-height: 2; }
-  .settle .rows .r { float: right; }
-  .budget-box { margin-top: 12px; padding: 12px; background: rgba(255,255,255,.12); border-radius: 12px; font-size: 13px; }
-  .budget-box label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .budget-box input { width: 120px; border: none; border-radius: 10px; padding: 7px 10px; text-align: right; font-size: 13px; }
-  .budget-box .net { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.4); display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; }
-  .split { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: rgba(255,255,255,.15); border-radius: 999px; font-size: 13px; }
-  .split select { border: none; border-radius: 999px; padding: 6px 12px; font-size: 13px; background: #fff; color: var(--settle); cursor: pointer; appearance: none; }
-  .split .per { font-weight: 800; }
-  .btn-confirm { width: 100%; margin-top: 14px; border: none; background: var(--btn-end); color: var(--btn-end-text); font-weight: 800; padding: 14px; border-radius: 999px; font-size: 15px; cursor: pointer; }
-
-  .same-day-badge { display: inline-block; font-size: 11px; background: var(--badge-plan-bg); color: var(--badge-plan-text); padding: 3px 9px; border-radius: 999px; margin-left: 6px; font-weight: 700; }
+  /* 계산기 */
+  .seg { display:flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; margin:14px 16px 0; }
+  .seg button { flex:1; border:none; background:transparent; padding:9px 0; border-radius:999px; font-size:13px; font-weight:700; color:var(--muted); cursor:pointer; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .calc-pick { margin:14px 16px 0; }
+  .calc-pick select { width:100%; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:12px 16px; font-size:14px; }
+  .calc-card { margin:14px 16px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; }
+  .calc-card label { display:block; font-size:12px; color:var(--muted); margin:10px 0 6px; }
+  .calc-card label:first-child { margin-top:0; }
+  .calc-card .big-in { font-size:18px; font-weight:700; text-align:right; }
+  .quick-chips { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .quick-chips button { border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ppl { display:flex; align-items:center; gap:6px; }
+  .ppl button { width:36px; height:40px; border:1px solid var(--line); background:var(--bg); border-radius:12px; font-size:16px; color:var(--text); cursor:pointer; flex:none; }
+  .ppl input { text-align:center; }
+  .result { margin-top:14px; background:var(--settle); color:#fff; border-radius:18px; padding:16px 18px; }
+  .result .r-row { display:flex; justify-content:space-between; font-size:13px; line-height:1.9; opacity:.95; }
+  .result .r-final { display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; padding-top:10px; border-top:1px dashed rgba(255,255,255,.4); }
+  .result .r-final b { font-size:24px; font-weight:800; }
+  .result .r-per { margin-top:10px; background:rgba(255,255,255,.15); border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
+  .result .r-per b { font-size:17px; }
+  .cat-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 16px 0; }
+  .cat-tabs button { border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:14px; padding:9px 0; font-size:12px; font-weight:700; cursor:pointer; }
+  .cat-tabs button small { display:block; font-size:11px; color:var(--text); margin-top:2px; }
+  .cat-tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .cat-tabs button.on small { color:#fff; }
+  .row-item { margin:10px 16px 0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
+  .row-item .r1 { display:flex; gap:8px; align-items:center; }
+  .row-item .r1 input[type=text] { flex:1; min-width:0; border:1px solid var(--line); background:var(--bg); border-radius:12px; padding:9px 12px; font-size:13px; color:var(--text); }
+  .row-item .r1 input[type=number] { width:110px; border:1px solid var(--line); background:var(--bg); border-radius:12px; padding:9px 10px; font-size:13px; text-align:right; color:var(--text); }
+  .row-item .r1 input:focus { outline:none; border-color:var(--accent); }
+  .row-item .del { border:none; background:#FFF5F2; color:#B5523E; width:32px; height:32px; border-radius:10px; cursor:pointer; flex:none; }
+  .row-item .r2 { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:var(--muted); }
+  .mini-seg { display:flex; background:var(--bg); border-radius:999px; padding:3px; }
+  .mini-seg button { border:none; background:transparent; padding:5px 10px; border-radius:999px; font-size:11px; color:var(--muted); cursor:pointer; font-weight:600; }
+  .mini-seg button.on { background:#fff; color:var(--accent); box-shadow:0 1px 4px rgba(120,80,60,.1); }
+  .who { display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+  .who button { width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:11px; color:var(--muted); cursor:pointer; }
+  .who button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .add-row { margin:12px 16px 0; width:calc(100% - 32px); border:1.5px dashed var(--accent); background:var(--card); color:var(--soft-text); border-radius:14px; padding:12px; font-weight:700; font-size:13px; cursor:pointer; }
+  .ppl-ctrl { display:flex; align-items:center; gap:8px; }
+  .ppl-ctrl button { width:26px; height:26px; border-radius:50%; border:none; background:rgba(255,255,255,.25); color:#fff; cursor:pointer; }
 
   /* 설정 */
-  .setting-card { margin: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-  .setting-card h3 { font-size: 15px; margin-bottom: 6px; }
-  .setting-card p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
-  .btn-danger { width: 100%; border: 1px solid #F0C9C0; background: #FFF5F2; color: #B5523E; font-weight: 700; padding: 12px; border-radius: 12px; font-size: 14px; cursor: pointer; }
+  .setting-card { margin:16px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .setting-card h3 { font-size:15px; margin-bottom:6px; }
+  .setting-card p { font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:12px; }
+  .btn-danger { width:100%; border:1px solid #F0C9C0; background:#FFF5F2; color:#B5523E; font-weight:700; padding:12px; border-radius:12px; font-size:14px; cursor:pointer; }
 
   /* 모달 */
-  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(60,40,30,.35); z-index: 10; }
-  .modal-bg.on { display: flex; align-items: flex-end; justify-content: center; }
-  .modal { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 26px 26px 0 0; padding: 22px 20px 28px; max-height: 92vh; overflow-y: auto; }
-  .modal .grip { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
-  .modal h3 { font-size: 16px; margin-bottom: 4px; }
-  .modal .desc { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
-  .field { margin-bottom: 14px; }
-  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .field input, .field select { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 14px; padding: 11px 14px; font-size: 14px; font-family: inherit; }
-  .field input:focus, .field select:focus { outline: none; border-color: var(--accent2); }
-  .field .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .toggle-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
-  .switch { width: 44px; height: 26px; border-radius: 999px; background: #E3D5CA; position: relative; cursor: pointer; border: none; }
-  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: .2s; }
-  .switch.on { background: var(--accent2); }
-  .switch.on::after { left: 21px; }
-  .map-check { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 14px; padding: 10px 12px; font-size: 12px; color: var(--soft-text); margin-bottom: 14px; }
-  .modal .row { display: flex; gap: 8px; margin-top: 6px; }
-  .modal .row button { flex: 1; border: none; border-radius: 999px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .btn-del { background: #FFF5F2; color: #B5523E; flex: 0 0 auto !important; padding: 13px 18px !important; }
-  .btn-cancel { background: var(--bg); color: var(--text); }
-  .btn-save { background: var(--accent2); color: #fff; }
-  .btn-save:disabled { background: #EBD3C2; cursor: default; }
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(60,40,30,.35); z-index:10; }
+  .modal-bg.on { display:flex; align-items:flex-end; justify-content:center; }
+  .modal { width:100%; max-width:420px; background:var(--card); border-radius:26px 26px 0 0; padding:22px 20px 28px; max-height:92vh; overflow-y:auto; }
+  .modal .grip { width:40px; height:4px; border-radius:4px; background:var(--line); margin:0 auto 14px; }
+  .modal h3 { font-size:16px; margin-bottom:4px; }
+  .modal .desc { font-size:12px; color:var(--muted); margin-bottom:14px; line-height:1.5; }
+  .toggle-row { display:flex; justify-content:space-between; align-items:center; background:var(--bg); border-radius:14px; padding:12px 14px; margin-top:12px; font-size:14px; }
+  .switch { width:44px; height:26px; border-radius:999px; background:#E3D5CA; position:relative; cursor:pointer; border:none; }
+  .switch::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:.2s; }
+  .switch.on { background:var(--accent); }
+  .switch.on::after { left:21px; }
+  .seg-kind { display:flex; background:var(--bg); border-radius:999px; padding:4px; margin-bottom:8px; }
+  .seg-kind button { flex:1; border:none; background:transparent; padding:8px 0; border-radius:999px; font-size:13px; color:var(--muted); cursor:pointer; font-weight:600; }
+  .seg-kind button.on { background:#fff; color:var(--accent); box-shadow:0 2px 6px rgba(120,80,60,.08); }
+  .modal .row { display:flex; gap:8px; margin-top:16px; }
+  .modal .row button { flex:1; border:none; border-radius:999px; padding:13px; font-size:14px; font-weight:700; cursor:pointer; }
+  .btn-del { background:#FFF5F2; color:#B5523E; flex:0 0 auto !important; padding:13px 18px !important; }
+  .btn-cancel { background:var(--bg); color:var(--text); }
+  .btn-save { background:var(--accent); color:#fff; }
+  .addr-check { width:100%; margin-top:8px; border:1px solid var(--line); background:#fff; color:var(--text); border-radius:12px; padding:10px; font-size:13px; font-weight:600; cursor:pointer; }
+  .addr-note { font-size:11px; color:var(--muted); margin-top:6px; }
+  .search-result { margin-top:8px; }
 
-  .seg { display: flex; background: var(--bg); border-radius: 999px; padding: 4px; margin-bottom: 12px; }
-  .seg button { flex: 1; border: none; background: transparent; padding: 8px 0; border-radius: 999px; font-size: 13px; color: var(--muted); cursor: pointer; font-weight: 600; }
-  .seg button.on { background: var(--card); color: var(--accent2); box-shadow: 0 2px 6px rgba(120,80,60,.08); }
-
-  .date-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .date-pick button { border: 1px solid var(--line); background: var(--bg); border-radius: 14px; padding: 10px 12px; text-align: left; cursor: pointer; color: var(--text); font-size: 13px; }
-  .date-pick button small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
-  .date-pick button.on { border-color: var(--accent2); background: var(--soft); }
-  .cal { margin-top: 10px; background: var(--bg); border-radius: 18px; padding: 12px; border: 1px solid var(--line); }
-  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
-  .cal-head button { border: none; background: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: var(--text); }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-  .cal-grid .wd { font-size: 11px; color: var(--muted); padding: 4px 0; }
-  .cal-grid button { border: none; background: transparent; border-radius: 50%; aspect-ratio: 1; font-size: 13px; cursor: pointer; color: var(--text); }
-  .cal-grid button:disabled { color: #D8C8BD; cursor: default; }
-  .cal-grid button.inrange { background: var(--soft); border-radius: 0; }
-  .cal-grid button.sel { background: var(--accent2); color: #fff; font-weight: 700; }
-  .cal-grid button.pad { visibility: hidden; }
-  .cal-foot { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
-
-  .select-round { position: relative; }
-  .select-round select { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 12px 40px 12px 16px; font-size: 14px; appearance: none; cursor: pointer; }
-  .select-round::after { content: "▾"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-
-  .search-box { position: relative; }
-  .search-box input { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 12px 16px 12px 40px; font-size: 14px; }
-  .search-box::before { content: "🔍"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; }
-  .result-list { margin-top: 10px; max-height: 240px; overflow-y: auto; }
-  .result { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 8px; cursor: pointer; background: var(--card); }
-  .result.on { border-color: var(--accent2); background: var(--soft); }
-  .result .rn { font-size: 14px; font-weight: 700; }
-  .result .ra { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-  .result .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex-shrink: 0; }
-  .result.on .radio { border-color: var(--accent2); background: var(--accent2); box-shadow: inset 0 0 0 3px #fff; }
-  .search-note { font-size: 11px; color: var(--muted); margin-top: 6px; }
-
-  .manual-box { margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; display: none; }
-  .manual-box.on { display: block; }
-  .manual-box .mh { font-size: 12px; font-weight: 700; color: var(--soft-text); margin-bottom: 8px; }
-  .manual-box .mf { margin-bottom: 8px; }
-  .manual-box .mf label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-  .manual-box .mf input { width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-family: inherit; color: var(--text); }
-  .manual-box .mnote { font-size: 11px; color: var(--muted); margin-top: 4px; }
-
-  .addr-card { margin-top: 12px; padding: 12px; background: var(--bg); border-radius: 14px; border: 1px solid var(--line); }
-  .addr-card b { display: block; font-size: 13px; margin-bottom: 4px; }
-  .addr-card span { font-size: 12px; color: var(--muted); line-height: 1.5; }
-  .addr-card .hint { font-size: 11px; color: var(--soft-text); margin-top: 6px; }
-
-  .tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 420px; background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 5; }
-  .tabbar div { font-size: 12px; color: var(--muted); text-align: center; cursor: pointer; }
-  .tabbar div.on { color: var(--accent2); font-weight: 700; }
-  .tabbar .ic { font-size: 18px; display: block; }
-
-  .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--settle); color: #fff; font-size: 13px; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 20; }
-  .toast.on { opacity: 1; }
+  .tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:420px; background:var(--card); border-top:1px solid var(--line); display:flex; justify-content:space-around; padding:10px 0 14px; z-index:5; }
+  .tabbar div { font-size:12px; color:var(--muted); text-align:center; cursor:pointer; }
+  .tabbar div.on { color:var(--accent); font-weight:700; }
+  .tabbar .ic { font-size:18px; display:block; }
+  .toast { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:var(--settle); color:#fff; font-size:13px; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:20; }
+  .toast.on { opacity:1; }
 </style>
 </head>
 <body>
 <div class="app">
 
   <!-- 홈 -->
-  <div class="screen on" id="home">
-    <div class="home-head">
-      <h1>내 여행</h1>
-      <p>여행을 추가하고 일정·정산을 한곳에서</p>
-    </div>
+  <section class="screen on" id="home">
+    <div class="head"><h1>내 여행</h1><p>일정·이동·정산을 한곳에서</p></div>
     <div id="tripList" class="trip-list"></div>
-    <button class="add-trip" onclick="openAddTrip()"><span>＋</span>여행 추가하기</button>
-  </div>
+    <button class="add-trip" onclick="openTripModal()"><span>＋</span>여행 추가하기</button>
+  </section>
 
-  <!-- 상세 -->
-  <div class="screen" id="trip">
-    <div class="header">
+  <!-- 일정 -->
+  <section class="screen" id="trip">
+    <div class="hero">
       <div class="back" onclick="goHome()">← 내 여행</div>
-      <h1 id="tripTitle">여행</h1>
-      <div class="meta" id="tripMeta"></div>
+      <h1 id="tTitle"></h1>
+      <div class="meta" id="tMeta"></div>
+    </div>
+    <div class="dayTabs" id="dayTabs"></div>
+    <div id="dayBody"></div>
+    <div class="bottom-pad" id="addWrap"><button class="btn-add-wide" onclick="openItem()">＋ 장소 · 음식점 · 숙소 추가</button></div>
+    <div class="bottom-pad" id="endWrap"><button class="btn-end-trip" onclick="goSettle()">🏁 이번 여행 끝내기</button></div>
+    <button class="del-trip" onclick="deleteTrip()">이 여행 삭제</button>
+  </section>
+
+  <!-- 정산 -->
+  <section class="screen" id="settle">
+    <div class="hero">
+      <div class="back" onclick="showTrip()">← 일정으로</div>
+      <h1>정산</h1>
+      <div class="meta" id="sMeta"></div>
+    </div>
+    <div class="card big"><small>최종 정산 금액</small><b id="sFinal">₩0</b><p id="sSub"></p></div>
+    <div class="card">
+      <h3>항목별 지출</h3>
+      <div class="ln"><span>🛏 숙박</span><b id="sStay"></b></div>
+      <div class="ln"><span>🍽 음식점</span><b id="sFood"></b></div>
+      <div class="ln"><span>📍 장소·기타</span><b id="sEtc"></b></div>
+      <div class="ln tot"><span>총 지출</span><b id="sTotal"></b></div>
+    </div>
+    <div class="card"><h3>날짜별 지출</h3><div id="sDays"></div></div>
+    <div class="card">
+      <label class="fl" style="margin-top:0">데이트 통장·모아둔 돈 사용 (정산 제외)</label>
+      <input class="inp" id="sExcl" type="number" min="0" placeholder="₩ 0" oninput="renderSettle()">
+      <label class="fl">여행 인원</label>
+      <select class="inp" id="sPpl" onchange="renderSettle()">
+        <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+      </select>
+      <div class="ln tot" style="margin-top:12px"><span>1인당 부담</span><b id="sPer"></b></div>
+    </div>
+    <button class="btn-confirm" onclick="confirmTrip()">✔ 정산 확정하기</button>
+  </section>
+
+  <!-- 계산기 -->
+  <section class="screen" id="calc">
+    <div class="head"><h1>계산기</h1><p>금액을 넣으면 인원수대로 나눠드려요</p></div>
+    <div class="seg">
+      <button id="modeQ" class="on" onclick="setCalcMode('quick')">🧮 빠른 계산</button>
+      <button id="modeT" onclick="setCalcMode('trip')">🗂 여행별 정산</button>
     </div>
 
-
-    <div class="dayTabs" id="dayTabs">
-      <button class="on" onclick="showDay(1, this)">1일차</button>
-      <button onclick="showDay(2, this)">2일차</button>
-      <button onclick="showDay(3, this)">3일차</button>
-    </div>
-
-    <div id="dayContainer"></div>
-
-    <div class="end-wrap" id="endWrap">
-      <button class="btn-end-trip" onclick="endTrip()">🏁 이번 여행 끝내기</button>
-    </div>
-
-    <div class="settle" id="settle">
-      <h3>이번 여행 정산</h3>
-      <div class="big" id="settleBig">₩0</div>
-      <div class="sub2">총 지출 기준 금액이에요</div>
-      <div class="rows">
-        <div>식비 <span class="r" id="rFood">₩0</span></div>
-        <div>숙박 <span class="r" id="rStay">₩0</span></div>
+    <!-- 빠른 계산 -->
+    <div id="quickView">
+      <div class="calc-card">
+        <label>총 금액 (₩)</label>
+        <input class="inp big-in" id="qAmt" type="number" min="0" placeholder="₩ 0" oninput="renderQuick()">
+        <div class="quick-chips">
+          <button onclick="addQuick(10000)">+1만</button>
+          <button onclick="addQuick(50000)">+5만</button>
+          <button onclick="addQuick(100000)">+10만</button>
+          <button onclick="setQuick(0)">지우기</button>
+        </div>
+        <div class="two" style="margin-top:12px">
+          <div>
+            <label>인원</label>
+            <div class="ppl">
+              <button onclick="stepQPpl(-1)">−</button>
+              <input class="inp" id="qPpl" type="number" min="1" value="3" oninput="renderQuick()">
+              <button onclick="stepQPpl(1)">＋</button>
+            </div>
+          </div>
+          <div>
+            <label>데이트 통장 제외 (₩)</label>
+            <input class="inp" id="qExcl" type="number" min="0" placeholder="₩ 0" oninput="renderQuick()">
+          </div>
+        </div>
+        <div class="result">
+          <div class="r-row"><span>총 금액</span><span id="qTotal">₩0</span></div>
+          <div class="r-row"><span>제외 금액</span><span id="qEx">− ₩0</span></div>
+          <div class="r-final"><span>정산 금액</span><b id="qFinal">₩0</b></div>
+          <div class="r-per"><span>1인당 부담</span><b id="qPer">₩0</b></div>
+        </div>
       </div>
-      <div class="budget-box">
-        <label>예산 사용 (데이트 통장 등) <input type="number" id="budgetUsed" value="0" min="0" oninput="calc()" placeholder="₩ 0"></label>
-        <div class="net"><span>최종 정산 금액</span><span id="netAmt">₩0</span></div>
-      </div>
-      <div class="split">
-        <span>여행 인원</span>
-        <span><select id="people" onchange="calc()">
-          <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
-        </select> 명 · 1인당 <span class="per" id="perPerson">₩0</span></span>
-      </div>
-      <button class="btn-confirm" onclick="confirmTrip()">✔ 정산 확정하기</button>
     </div>
-  </div>
+
+    <!-- 여행별 정산 -->
+    <div id="tripCalcView" class="hidden">
+      <div class="calc-pick"><select id="calcTripSel" onchange="onCalcTripChange()"></select></div>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div id="catRows"></div>
+      <button class="add-row" onclick="addCalcRow()">＋ 항목 추가</button>
+      <div class="result" style="margin:14px 16px 0">
+        <div class="r-row"><span>🚗 차량</span><span id="cCar">₩0</span></div>
+        <div class="r-row"><span>🍽 음식</span><span id="cFood">₩0</span></div>
+        <div class="r-row"><span>🍺 술</span><span id="cDrink">₩0</span></div>
+        <div class="r-row"><span>🛏 숙박</span><span id="cStay">₩0</span></div>
+        <div class="r-row"><span>전체 합계</span><span id="cTotal">₩0</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px">
+          <span style="font-size:13px">데이트 통장 제외</span>
+          <input class="inp" id="cExcl" type="number" min="0" placeholder="₩ 0" style="width:120px;text-align:right;padding:7px 10px" oninput="renderTripCalc()">
+        </div>
+        <div class="r-final"><span>최종 정산 금액</span><b id="cFinal">₩0</b></div>
+        <div class="r-per">
+          <div class="ppl-ctrl"><span>1인당</span><button onclick="stepCPpl(-1)">−</button><span id="cPplN">3</span><button onclick="stepCPpl(1)">＋</button><span>명</span></div>
+          <b id="cPer">₩0</b>
+        </div>
+      </div>
+      <button class="btn-confirm" onclick="confirmCalc()">✔ 정산 확정하기</button>
+    </div>
+  </section>
 
   <!-- 설정 -->
-  <div class="screen" id="setting">
-    <div class="home-head">
-      <h1>설정</h1>
-      <p>데이터는 이 기기 브라우저에 저장돼요</p>
-    </div>
+  <section class="screen" id="setting">
+    <div class="head"><h1>설정</h1><p>데이터는 이 기기 브라우저에 저장돼요</p></div>
     <div class="setting-card">
       <h3>저장된 데이터 초기화</h3>
-      <p>모든 여행, 일정, 금액 기록이 삭제되고 처음 상태(빈 화면)로 돌아가요. 되돌릴 수 없어요.</p>
-      <button class="btn-danger" onclick="resetData()">모든 데이터 지우기</button>
+      <p>모든 여행, 일정, 금액 기록이 삭제돼요. 되돌릴 수 없어요.</p>
+      <button class="btn-danger" onclick="resetAll()">모든 데이터 지우기</button>
     </div>
-  </div>
+  </section>
 
-  <!-- 새 여행 추가 모달 -->
-  <div class="modal-bg" id="addTripModal"><div class="modal">
+  <!-- 여행 추가 모달 -->
+  <div class="modal-bg" id="tripModal"><div class="modal">
     <div class="grip"></div>
     <h3>새 여행 추가</h3>
     <div class="desc">여행 이름, 지역, 기간을 입력해 주세요.</div>
-    <div class="field"><label>여행 이름</label><input id="newName" placeholder="예: 부산 1박 2일"></div>
-    <div class="field">
-      <label>지역 (시/도)</label>
-      <div class="select-round">
-        <select id="regionSel" onchange="onRegionChange()">
-          <option value="">시/도를 선택하세요</option>
-          <option>서울특별시</option><option>부산광역시</option><option>대구광역시</option><option>인천광역시</option>
-          <option>광주광역시</option><option>대전광역시</option><option>울산광역시</option><option>세종특별자치시</option>
-          <option>경기도</option><option>강원특별자치도</option><option>충청북도</option><option>충청남도</option>
-          <option>전북특별자치도</option><option>전라남도</option><option>경상북도</option><option>경상남도</option>
-          <option selected>제주특별자치도</option>
-          <option value="__etc">기타 (해외·직접 입력)</option>
-        </select>
-      </div>
-      <input id="regionEtc" placeholder="지역을 직접 입력 (예: 일본 오사카)" style="display:none; margin-top:8px">
-    </div>
-    <div class="field">
-      <label>여행 기간 <span style="color:var(--muted)">(같은 날 선택 시 당일치기)</span></label>
-      <div class="date-pick">
-        <button id="btnStart" class="on" onclick="showCal('start')"><small>출발일</small><span id="startTxt"></span></button>
-        <button id="btnEnd" onclick="showCal('end')"><small>도착일</small><span id="endTxt"></span></button>
-      </div>
-      <div class="cal" id="calBox">
-        <div class="cal-head"><button onclick="moveMonth(-1)">‹</button><span id="calTitle"></span><button onclick="moveMonth(1)">›</button></div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-foot" id="calFoot">날짜를 누르세요</div>
-      </div>
-    </div>
-    <div class="row"><button class="btn-cancel" onclick="closeModals()">취소</button><button class="btn-save" onclick="createTrip()">만들기</button></div>
-  </div></div>
-
-  <!-- 장소·음식점·숙소 추가 모달 -->
-  <div class="modal-bg" id="addPlaceModal"><div class="modal">
-    <div class="grip"></div>
-    <h3>장소 · 음식점 추가</h3>
-    <div class="seg" id="kindSeg">
-      <button class="on" onclick="setKind('place', this)">📍 장소</button>
-      <button onclick="setKind('food', this)">🍽 음식점</button>
-      <button id="kindStayBtn" onclick="setKind('stay', this)">🛏 숙소</button>
-    </div>
-    <div class="field" id="searchField">
-      <label>검색</label>
-      <div class="search-box"><input id="searchQ" placeholder="예: 흑돼지, 제주공항, 애월 카페" oninput="runSearch()"></div>
-      <div class="result-list" id="resultList"></div>
-      <div class="search-note">목록에 없으면 아래에서 직접 입력해 주세요.</div>
-    </div>
-    <div class="manual-box" id="manualBox">
-      <div class="mh">✏️ 직접 입력</div>
-      <div class="mf"><label>이름</label><input id="manName" placeholder="예: 단골 국숫집" oninput="updateAddBtn()"></div>
-      <div class="mf"><label>상세 주소 (길찾기에 사용돼요)</label><input id="manAddr" placeholder="예: 제주특별자치도 제주시 연동 ○○로 12" oninput="updateAddBtn()"></div>
-      <div class="mnote">주소는 네이버 지도 길찾기에서 검색어로 쓰여요.</div>
-    </div>
-    <div class="addr-card" id="addrCard" style="display:none">
-      <b id="addrName">-</b>
-      <span id="addrTxt">-</span>
-      <div class="hint">주소가 맞는지 확인하고 추가해 주세요.</div>
-    </div>
-    <div class="field" style="margin-top:12px">
-      <label>날짜</label>
-      <select id="dateSel"></select>
-    </div>
-    <div class="row"><button class="btn-cancel" onclick="closeModals()">취소</button><button class="btn-save" id="addBtn" disabled onclick="addPlace()">추가</button></div>
-  </div></div>
-
-  <!-- 장소 수정 모달 -->
-  <div class="modal-bg" id="editModal"><div class="modal">
-    <div class="grip"></div>
-    <h3>장소 수정</h3>
-    <div class="desc">바꾼 내용은 저장할 때만 반영돼요.</div>
-    <div class="field"><label>이름</label><input id="eName"></div>
-    <div class="field"><label>상세 주소 (길찾기에 사용돼요)</label><input id="eAddr"><div class="hint">주소를 바꾸면 네이버 길찾기 목적지도 함께 바뀌어요.</div></div>
+    <label class="fl">여행 이름</label>
+    <input class="inp" id="tName" placeholder="예: 제주 2박 3일">
+    <label class="fl">지역</label>
+    <select class="inp" id="tRegion" onchange="toggleRegionEtc()"></select>
+    <input class="inp" id="tRegionEtc" placeholder="지역 직접 입력 (예: 일본 오사카)" style="display:none;margin-top:8px">
     <div class="two">
-      <div class="field"><label>날짜</label><select id="eDay"></select></div>
-      <div class="field"><label>금액 (₩)</label><input id="eAmt" type="number" min="0" placeholder="₩ 0"></div>
+      <div><label class="fl">출발일</label><input class="inp" type="date" id="tStart" onchange="syncEnd()"></div>
+      <div><label class="fl">도착일</label><input class="inp" type="date" id="tEnd"></div>
     </div>
-    <div class="toggle-row"><span>방문 완료</span><button class="switch" id="eDone" onclick="this.classList.toggle('on')"></button></div>
+    <div class="desc" style="margin-top:8px">같은 날이면 당일치기예요. 일차 수는 기간에 맞춰 자동으로 만들어져요.</div>
+    <div class="row" style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-cancel" style="flex:1;border:none;border-radius:999px;padding:13px;font-weight:700" onclick="closeModal()">취소</button>
+      <button class="btn-save" style="flex:1;border:none;border-radius:999px;padding:13px;font-weight:700" onclick="createTrip()">만들기</button>
+    </div>
+  </div></div>
+
+  <!-- 장소·음식점·숙소 추가/수정 모달 -->
+  <div class="modal-bg" id="itemModal"><div class="modal">
+    <div class="grip"></div>
+    <h3 id="iTitle">추가</h3>
+    <div class="desc">이동 거리와 시간은 네이버 지도에서 확인한 값을 넣어 주세요. 도착 시간을 넣으면 출발 시간을 역산해 보여줘요.</div>
+    <div class="seg-kind" id="kindSeg">
+      <button data-k="place" onclick="setKind('place')">📍 장소</button>
+      <button data-k="food" onclick="setKind('food')">🍽 음식점</button>
+      <button data-k="stay" onclick="setKind('stay')">🛏 숙소</button>
+    </div>
+    <label class="fl">이름</label>
+    <input class="inp" id="iName" placeholder="예: 흑돼지 한상">
+    <label class="fl">상세 주소 (길찾기에 쓰여요)</label>
+    <input class="inp" id="iAddr" placeholder="예: 제주특별자치도 제주시 연동 ○○로 12">
+    <button class="addr-check" onclick="checkAddr()">🗺 네이버 지도에서 주소 확인하기</button>
+    <div class="addr-note">확인 후 주소가 맞으면 아래 저장을 눌러 주세요.</div>
+    <div class="two">
+      <div><label class="fl">날짜</label><select class="inp" id="iDay"></select></div>
+      <div><label class="fl">도착 시간</label><input class="inp" type="time" id="iArr"></div>
+    </div>
+    <div class="two">
+      <div><label class="fl">이동 거리 (km)</label><input class="inp" type="number" min="0" step="0.1" id="iKm" placeholder="0"></div>
+      <div><label class="fl">이동 시간 (분)</label><input class="inp" type="number" min="0" id="iMin" placeholder="0"></div>
+    </div>
+    <label class="fl" id="iAmtLbl">사용 금액 (₩)</label>
+    <input class="inp" type="number" min="0" id="iAmt" placeholder="₩ 0">
+    <div class="toggle-row"><span>방문 완료</span><button class="switch" id="iDone" onclick="this.classList.toggle('on')"></button></div>
     <div class="row">
-      <button class="btn-del" onclick="deleteItem()">삭제</button>
-      <button class="btn-cancel" onclick="closeModals()">취소</button>
-      <button class="btn-save" onclick="saveEdit()">저장</button>
+      <button class="btn-del" id="iDel" onclick="deleteItem()">삭제</button>
+      <button class="btn-cancel" onclick="closeModal()">취소</button>
+      <button class="btn-save" onclick="saveItem()">저장</button>
     </div>
   </div></div>
 
@@ -391,496 +364,404 @@
 
   <div class="tabbar">
     <div class="on" id="tab-home" onclick="goHome()"><span class="ic">🏠</span>홈</div>
-    <div id="tab-trip" onclick="openTripTab()"><span class="ic">🗓</span>일정</div>
-    <div id="tab-settle" onclick="openSettleTab()"><span class="ic">💰</span>정산</div>
-    <div id="tab-setting" onclick="openSetting()"><span class="ic">⚙️</span>설정</div>
+    <div id="tab-trip" onclick="tabTrip()"><span class="ic">🗓</span>일정</div>
+    <div id="tab-calc" onclick="tabCalc()"><span class="ic">🧮</span>계산기</div>
+    <div id="tab-setting" onclick="tabSetting()"><span class="ic">⚙️</span>설정</div>
   </div>
 </div>
 
 <script>
-  /* ============ 기본 유틸 ============ */
-  const won = n => '₩' + Math.round(n).toLocaleString('ko-KR');
-  const toast = msg => {
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('on');
-    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800);
+/* ===== 유틸 ===== */
+const $ = id => document.getElementById(id);
+const won = n => '₩' + Math.round(n || 0).toLocaleString('ko-KR');
+const p2 = n => String(n).padStart(2, '0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dOf = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const isoD = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const addDays = (s, i) => { const x = dOf(s); x.setDate(x.getDate() + i); return isoD(x); };
+const dayCount = t => Math.round((dOf(t.end) - dOf(t.start)) / 864e5) + 1;
+const fmtDate = s => { const d = dOf(s); return `${d.getMonth() + 1}.${d.getDate()} (${'일월화수목금토'[d.getDay()]})`; };
+const REGIONS = ['제주특별자치도','서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도'];
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); };
+const KEY = 'trip-planner-v2';
+
+/* ===== 저장소 ===== */
+let db = JSON.parse(localStorage.getItem(KEY) || 'null') || { trips: [], nid: 100, quick: { amt: 0, excl: 0, ppl: 3 } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('저장 공간이 부족해요'); } };
+const tripOf = () => db.trips.find(t => t.id === curId);
+
+let curId = null, curDay = 1, editId = null, kind = 'place', calcMode = 'quick', calcTripId = null, calcCat = 'car';
+const CATS = [
+  { k: 'car', label: '🚗 차량', ph: '예: 렌터카, 주유' },
+  { k: 'food', label: '🍽 음식', ph: '예: 흑돼지 한상' },
+  { k: 'drink', label: '🍺 술', ph: '예: 소주 2병' },
+  { k: 'stay', label: '🛏 숙박', ph: '예: 오션뷰 호텔 1박' }
+];
+
+/* ===== 화면 전환 ===== */
+function closeModal(){ document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('on')); }
+function openModal(id){ closeModal(); $(id).classList.add('on'); }
+function show(id, tab){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('.tabbar > div').forEach(d => d.classList.toggle('on', d.id === 'tab-' + tab));
+  closeModal();
+  window.scrollTo(0, 0);
+}
+
+/* ===== 홈 ===== */
+function goHome(){
+  const list = [...db.trips].sort((a, b) => a.start.localeCompare(b.start));
+  $('tripList').innerHTML = list.length
+    ? list.map(tripCard).join('')
+    : '<div class="empty">아직 여행이 없어요. 아래에서 추가해 보세요 ✈️</div>';
+  show('home', 'home');
+}
+function tripCard(t){
+  const n = dayCount(t);
+  const s = t.ended && t.settle ? t.settle : null;
+  return `<div class="trip-card ${t.ended ? 'ended' : ''}" onclick="openTrip(${t.id})">
+    <span class="chip">${t.ended ? '🏁 끝난 여행' : '✈️ 예정 · 진행'}</span>
+    <h2>${esc(t.name)}${t.start === t.end ? ' <span class="chip">당일치기</span>' : ''}</h2>
+    <div class="m">${t.start.replace(/-/g, '.')} – ${t.end.slice(5).replace('-', '.')} · ${n}일 · ${esc(t.region)}</div>
+    ${s ? `<div class="mini">최종 정산 <b>${won(s.final)}</b> · 1인당 ${won(s.per)}</div>` : ''}
+  </div>`;
+}
+function openTripModal(){
+  $('tName').value = '';
+  $('tRegion').innerHTML = REGIONS.map(r => `<option ${r === '제주특별자치도' ? 'selected' : ''}>${r}</option>`).join('')
+    + '<option value="__etc">기타 (해외·직접 입력)</option>';
+  $('tRegionEtc').style.display = 'none';
+  const today = new Date();
+  $('tStart').value = isoD(today);
+  $('tEnd').value = isoD(new Date(today.getTime() + 2 * 864e5));
+  openModal('tripModal');
+}
+function toggleRegionEtc(){ $('tRegionEtc').style.display = $('tRegion').value === '__etc' ? 'block' : 'none'; }
+function syncEnd(){ if ($('tEnd').value < $('tStart').value) $('tEnd').value = $('tStart').value; }
+function createTrip(){
+  const sel = $('tRegion').value;
+  const region = sel === '__etc' ? ($('tRegionEtc').value.trim() || '기타') : sel;
+  let start = $('tStart').value, end = $('tEnd').value;
+  if (!start || !end) { toast('출발일과 도착일을 입력해 주세요'); return; }
+  if (end < start) [start, end] = [end, start];
+  const id = ++db.nid;
+  db.trips.push({ id, name: $('tName').value.trim() || '새 여행', region, start, end, ended: false, items: [], settle: null });
+  save(); closeModal(); toast('여행을 추가했어요');
+  openTrip(id);
+}
+function resetAll(){
+  if (!confirm('모든 여행 기록을 지울까요? 되돌릴 수 없어요.')) return;
+  db = { trips: [], nid: 100, quick: { amt: 0, excl: 0, ppl: 3 } };
+  save(); curId = null; calcTripId = null; goHome(); toast('초기화했어요');
+}
+function deleteTrip(){
+  const t = tripOf(); if (!t) return;
+  if (!confirm(`'${t.name}' 여행을 삭제할까요?`)) return;
+  db.trips = db.trips.filter(x => x.id !== t.id); save(); curId = null; goHome();
+}
+
+/* ===== 일정 ===== */
+function openTrip(id){ curId = id; curDay = 1; renderTrip(1); }
+function showTrip(){ if (tripOf()) renderTrip(curDay); else goHome(); }
+function tabTrip(){
+  if (!db.trips.length) { toast('먼저 여행을 추가해 주세요'); return; }
+  if (!tripOf()) curId = db.trips[0].id;
+  renderTrip(curDay);
+}
+function renderTrip(d){
+  const t = tripOf(); if (!t) return goHome();
+  const n = dayCount(t);
+  if (d > n) d = 1;
+  curDay = d;
+  $('tTitle').textContent = t.name;
+  $('tMeta').textContent = `${t.start.replace(/-/g, '.')} – ${t.end.slice(5).replace('-', '.')} · ${n}일 · ${t.region}`;
+  $('dayTabs').innerHTML = [...Array(n)].map((_, i) =>
+    `<button class="${i + 1 === d ? 'on' : ''}" onclick="renderTrip(${i + 1})">${t.start === t.end ? '당일' : (i + 1) + '일차'}</button>`).join('');
+  const list = t.items.filter(x => x.day === d);
+  $('dayBody').innerHTML = `<div class="section">
+    <div class="section-title"><h2>📅 ${t.start === t.end ? '당일치기' : d + '일차'} · ${fmtDate(addDays(t.start, d - 1))}</h2></div>
+    ${list.length ? list.map((x, i) => itemCard(x, list[i - 1])).join('') : '<div class="empty">이 날 일정이 아직 없어요. 첫 장소를 추가해 보세요 ✈️</div>'}
+  </div>`;
+  $('addWrap').style.display = t.ended ? 'none' : 'block';
+  $('endWrap').style.display = t.ended ? 'none' : 'block';
+  show('trip', 'trip');
+}
+function itemCard(i, prev){
+  const kindTxt = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' }[i.type];
+  const badge = i.done
+    ? `<button class="badge done" onclick="toggleDone(${i.id})">${i.type === 'stay' ? '확정' : '방문 완료'}</button>`
+    : `<button class="badge planned" onclick="toggleDone(${i.id})">예정</button>`;
+  let travel = '';
+  if (i.km || i.mins){
+    let depart = '';
+    if (i.arr && i.mins){
+      const [h, m] = i.arr.split(':').map(Number);
+      const t0 = ((h * 60 + m - i.mins) % 1440 + 1440) % 1440;
+      depart = `<div class="depart">출발 권장 <b>${p2(Math.floor(t0 / 60))}:${p2(t0 % 60)}</b> → 도착 ${i.arr}</div>`;
+    }
+    travel = `<div class="route"><span class="dot"></span><span class="from">${esc(prev ? prev.name : '현재 위치')} → ${esc(i.name)}</span>
+      <span class="dist">${i.km ? i.km + 'km' : ''}${i.km && i.mins ? ' · ' : ''}${i.mins ? i.mins + '분' : ''}</span></div>${depart}`;
+  }
+  const amtLabel = i.type === 'stay' ? '숙박비' : '사용 금액';
+  return `<div class="item ${i.done ? '' : 'planned'}">
+    <div class="top"><div><div class="name">${esc(i.name)}</div><div class="sub">${kindTxt} · ${esc(i.addr)}</div></div>${badge}</div>
+    ${travel}
+    <div class="actions">
+      <button onclick="navTo(${i.id})"><span class="naver-n">N</span>네이버 길찾기</button>
+      <button onclick="openItem(${i.id})">수정</button>
+    </div>
+    <div class="money">
+      <span class="amt ${i.amt ? '' : 'none'}">${amtLabel} ${i.amt ? won(i.amt) : '미입력'}</span>
+      <span class="inp-wrap"><input type="number" min="0" id="amt${i.id}" placeholder="₩ 0" value="${i.amt || ''}"><button class="save-amt" onclick="saveAmt(${i.id})">저장</button></span>
+    </div>
+  </div>`;
+}
+function toggleDone(id){ const it = tripOf().items.find(x => x.id === id); it.done = !it.done; save(); renderTrip(curDay); }
+function saveAmt(id){
+  const it = tripOf().items.find(x => x.id === id);
+  it.amt = Math.max(0, Math.round(+$('amt' + id).value || 0));
+  save(); renderTrip(curDay); toast('금액을 저장했어요');
+}
+
+/* ===== 장소·음식점·숙소 추가/수정 ===== */
+function setKind(k){
+  kind = k;
+  document.querySelectorAll('#kindSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  $('iAmtLbl').textContent = k === 'stay' ? '숙박비 · 1박 기준 (₩)' : '사용 금액 (₩)';
+}
+function openItem(id){
+  const t = tripOf();
+  const it = id ? t.items.find(x => x.id === id) : null;
+  editId = id || null;
+  $('iTitle').textContent = it ? '항목 수정' : '장소 · 음식점 · 숙소 추가';
+  setKind(it ? it.type : 'place');
+  $('iName').value = it ? it.name : '';
+  $('iAddr').value = it ? it.addr : '';
+  $('iDay').innerHTML = [...Array(dayCount(t))].map((_, i) =>
+    `<option value="${i + 1}">${i + 1}일차 · ${fmtDate(addDays(t.start, i))}</option>`).join('');
+  $('iDay').value = it ? it.day : curDay;
+  $('iArr').value = it ? (it.arr || '') : '';
+  $('iKm').value = it ? (it.km || '') : '';
+  $('iMin').value = it ? (it.mins || '') : '';
+  $('iAmt').value = it ? (it.amt || '') : '';
+  $('iDone').classList.toggle('on', !!(it && it.done));
+  $('iDel').style.display = it ? 'block' : 'none';
+  openModal('itemModal');
+}
+function checkAddr(){
+  const q = `${$('iName').value.trim()} ${$('iAddr').value.trim()}`.trim();
+  if (!q) { toast('이름이나 주소를 먼저 입력해 주세요'); return; }
+  window.open(`https://map.naver.com/p/search/${encodeURIComponent(q)}`, '_blank');
+}
+function saveItem(){
+  const t = tripOf();
+  const name = $('iName').value.trim(), addr = $('iAddr').value.trim();
+  if (!name || !addr) { toast('이름과 주소를 입력해 주세요'); return; }
+  const data = {
+    type: kind, name, addr,
+    day: +$('iDay').value,
+    arr: $('iArr').value,
+    km: +$('iKm').value || 0,
+    mins: +$('iMin').value || 0,
+    amt: Math.max(0, Math.round(+$('iAmt').value || 0)),
+    done: $('iDone').classList.contains('on')
   };
-  const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const dateOf = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
-  const fmtDot = d => `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} (${'일월화수목금토'[d.getDay()]})`;
-  const $ = id => document.getElementById(id);
+  if (editId) Object.assign(t.items.find(x => x.id === editId), data);
+  else t.items.push({ id: ++db.nid, ...data });
+  save(); closeModal(); renderTrip(data.day); toast('저장했어요');
+}
+function deleteItem(){
+  if (!editId || !confirm('이 항목을 삭제할까요?')) return;
+  const t = tripOf();
+  t.items = t.items.filter(x => x.id !== editId);
+  save(); closeModal(); renderTrip(curDay); toast('삭제했어요');
+}
 
-  /* ============ 저장소 (localStorage) ============ */
-  const STORAGE_KEY = 'trip-planner-v1';
+/* ===== 네이버 지도 길찾기 (현위치 → 목적지) ===== */
+function navTo(id){
+  const it = tripOf().items.find(x => x.id === id);
+  if (!it) return;
+  const q = `${it.name} ${it.addr}`;
+  const web = `https://map.naver.com/p/directions/-/-/-/car/place/-?destination=${encodeURIComponent(q)}`;
+  if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) { window.open(web, '_blank'); return; }
+  location.href = `nmap://route/car?dname=${encodeURIComponent(it.name)}&appname=trip-planner`;
+  setTimeout(() => { if (document.visibilityState === 'visible') location.href = web; }, 1000);
+}
 
-  function seedData(){
-    return { trips: [], nextId: 200 };
-  }
+/* ===== 정산 ===== */
+function tripTotals(t){
+  const byType = { food: 0, stay: 0, etc: 0 };
+  const byDay = {};
+  let total = 0;
+  t.items.forEach(x => {
+    const a = x.amt || 0;
+    total += a;
+    byDay[x.day] = (byDay[x.day] || 0) + a;
+    if (x.type === 'food') byType.food += a;
+    else if (x.type === 'stay') byType.stay += a;
+    else byType.etc += a;
+  });
+  return { total, byType, byDay };
+}
+function goSettle(){
+  const t = tripOf(); if (!t) return;
+  $('sMeta').textContent = `${t.name} · ${dayCount(t)}일`;
+  $('sExcl').value = t.settle ? (t.settle.excl || '') : '';
+  $('sPpl').value = t.settle ? (t.settle.people || 3) : 3;
+  renderSettle();
+  show('settle', 'trip');
+}
+function renderSettle(){
+  const t = tripOf(); if (!t) return;
+  const tt = tripTotals(t);
+  const excl = Math.max(0, +$('sExcl').value || 0);
+  const ppl = Math.max(1, +$('sPpl').value || 1);
+  const final = Math.max(0, tt.total - excl);
+  $('sFinal').textContent = won(final);
+  $('sSub').textContent = `총 지출 ${won(tt.total)} − 제외 ${won(excl)}`;
+  $('sStay').textContent = won(tt.byType.stay);
+  $('sFood').textContent = won(tt.byType.food);
+  $('sEtc').textContent = won(tt.byType.etc);
+  $('sTotal').textContent = won(tt.total);
+  $('sDays').innerHTML = [...Array(dayCount(t))].map((_, i) =>
+    `<div class="dayln"><span>${i + 1}일차 · ${fmtDate(addDays(t.start, i))}</span><span>${won(tt.byDay[i + 1] || 0)}</span></div>`).join('');
+  $('sPer').textContent = won(final / ppl) + ` (${ppl}명)`;
+}
+function confirmTrip(){
+  const t = tripOf(); if (!t) return;
+  const tt = tripTotals(t);
+  const excl = Math.max(0, +$('sExcl').value || 0);
+  const ppl = Math.max(1, +$('sPpl').value || 1);
+  const final = Math.max(0, tt.total - excl);
+  t.settle = { total: tt.total, excl, final, people: ppl, per: final / ppl, byType: tt.byType };
+  t.ended = true;
+  save(); toast('정산을 확정했어요');
+  goHome();
+}
 
-  let db = load();
-  function load(){
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch(e) {}
-    const seed = seedData();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-    return seed;
-  }
-  function save(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-    catch(e) { toast('저장 공간이 부족해요'); }
-  }
-  const newId = () => ++db.nextId;
+/* ===== 계산기 ===== */
+function tabCalc(){
+  if (!calcTripId || !db.trips.find(t => t.id === calcTripId)) calcTripId = db.trips[0] ? db.trips[0].id : null;
+  setCalcMode(calcMode);
+  show('calc', 'calc');
+}
+function setCalcMode(m){
+  calcMode = m;
+  $('modeQ').classList.toggle('on', m === 'quick');
+  $('modeT').classList.toggle('on', m === 'trip');
+  $('quickView').classList.toggle('hidden', m !== 'quick');
+  $('tripCalcView').classList.toggle('hidden', m !== 'trip');
+  if (m === 'quick') renderQuick(); else renderTripCalc();
+}
+function stepQPpl(d){ $('qPpl').value = Math.min(20, Math.max(1, (+$('qPpl').value || 1) + d)); renderQuick(); }
+function addQuick(n){ $('qAmt').value = (+$('qAmt').value || 0) + n; renderQuick(); }
+function setQuick(n){ $('qAmt').value = n || ''; renderQuick(); }
+function renderQuick(){
+  const total = Math.max(0, +$('qAmt').value || 0);
+  const excl = Math.max(0, +$('qExcl').value || 0);
+  const ppl = Math.max(1, Math.round(+$('qPpl').value || 1));
+  const final = Math.max(0, total - excl);
+  $('qTotal').textContent = won(total);
+  $('qEx').textContent = '− ' + won(excl);
+  $('qFinal').textContent = won(final);
+  $('qPer').textContent = won(final / ppl) + ` (${ppl}명)`;
+}
 
-  /* ============ 네이버 지도 길찾기 ============ */
-  function naverAppRouteUrl(fromName, toName){
-    const enc = encodeURIComponent;
-    return `nmap://route/car?sname=${enc(fromName || '출발지')}&dname=${enc(toName)}&appname=whizi-trip`;
-  }
-  function naverWebRouteUrl(fromName, toName){
-    return `https://map.naver.com/p/directions/-/-/-/car/place/-?destination=${encodeURIComponent(toName)}&origin=${encodeURIComponent(fromName || '')}`;
-  }
-  function navOpen(fromName, toName){
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isMobile){
-      let appOpened = false;
-      const onBlur = () => { appOpened = true; };
-      window.addEventListener('blur', onBlur, { once: true });
-      location.href = naverAppRouteUrl(fromName, toName);
-      setTimeout(() => {
-        window.removeEventListener('blur', onBlur);
-        if (!appOpened) window.open(naverWebRouteUrl(fromName, toName), '_blank');
-      }, 900);
-    } else {
-      window.open(naverWebRouteUrl(fromName, toName), '_blank');
-    }
-  }
-  function navTo(itemId){
-    const trip = currentTrip();
-    const idx = trip.items.findIndex(i => i.id === itemId);
-    const item = trip.items[idx];
-    const prev = trip.items.slice(0, idx).filter(i => i.day === item.day).pop();
-    navOpen(prev ? prev.name : '현재 위치', item.name);
-  }
+function calcTrip(){ return db.trips.find(t => t.id === calcTripId); }
+function getCalc(t){
+  if (!t.calc) t.calc = { people: 3, excl: 0, rows: { car: [], food: [], drink: [], stay: [] } };
+  return t.calc;
+}
+const catSum = (st, k) => st.rows[k].reduce((a, r) => a + (+r.amt || 0), 0);
+function renderTripCalc(){
+  const sel = $('calcTripSel');
+  sel.innerHTML = db.trips.length
+    ? db.trips.map(t => `<option value="${t.id}" ${t.id === calcTripId ? 'selected' : ''}>${esc(t.name)}${t.ended ? ' (정산 완료)' : ''}</option>`).join('')
+    : '<option value="">여행을 먼저 추가해 주세요</option>';
+  const t = calcTrip();
+  if (!t){ $('catRows').innerHTML = '<div class="empty">여행을 먼저 추가해 주세요.</div>'; $('catTabs').innerHTML = ''; return; }
+  const st = getCalc(t);
+  $('cExcl').value = st.excl || '';
+  $('catTabs').innerHTML = CATS.map(c =>
+    `<button class="${c.k === calcCat ? 'on' : ''}" onclick="switchCat('${c.k}')">${c.label}<small>${won(catSum(st, c.k))}</small></button>`).join('');
+  const cat = CATS.find(c => c.k === calcCat);
+  const rows = st.rows[calcCat];
+  $('catRows').innerHTML = rows.length ? rows.map((r, idx) => `
+    <div class="row-item">
+      <div class="r1">
+        <input type="text" placeholder="${cat.ph}" value="${esc(r.name)}" oninput="setRowField(${idx},'name',this.value)">
+        <input type="number" min="0" placeholder="₩ 0" value="${r.amt || ''}" oninput="setRowField(${idx},'amt',this.value)">
+        <button class="del" onclick="removeRow(${idx})">✕</button>
+      </div>
+      <div class="r2">
+        <div class="mini-seg">
+          <button class="${r.mode !== 'some' ? 'on' : ''}" onclick="setRowMode(${idx},'all')">전원</button>
+          <button class="${r.mode === 'some' ? 'on' : ''}" onclick="setRowMode(${idx},'some')">일부</button>
+        </div>
+        ${r.mode === 'some'
+          ? `<div class="who">${[...Array(st.people)].map((_, p) =>
+              `<button class="${(r.who || []).includes(p) ? 'on' : ''}" onclick="toggleWho(${idx},${p})">${p + 1}</button>`).join('')}</div>`
+          : `<span>${st.people}명 나눔</span>`}
+      </div>
+    </div>`).join('') : `<div class="empty" style="padding:14px 0">${cat.label} 항목이 아직 없어요.</div>`;
 
-  /* ============ 화면 공통 ============ */
-  let currentId = null;
-  const currentTrip = () => db.trips.find(t => t.id === currentId) || db.trips[0];
-  const isSameDay = t => t.start === t.end;
-  const tripDayCount = t => isSameDay(t) ? 1 : Math.min(3, Math.round((dateOf(t.end) - dateOf(t.start)) / 86400000) + 1);
-  const isMultiNight = t => !isSameDay(t);
+  const total = CATS.reduce((a, c) => a + catSum(st, c.k), 0);
+  const excl = Math.max(0, +$('cExcl').value || 0);
+  st.excl = excl;
+  const final = Math.max(0, total - excl);
+  $('cCar').textContent = won(catSum(st, 'car'));
+  $('cFood').textContent = won(catSum(st, 'food'));
+  $('cDrink').textContent = won(catSum(st, 'drink'));
+  $('cStay').textContent = won(catSum(st, 'stay'));
+  $('cTotal').textContent = won(total);
+  $('cFinal').textContent = won(final);
+  $('cPplN').textContent = st.people;
+  $('cPer').textContent = won(final / st.people);
+  save();
+}
+function onCalcTripChange(){ calcTripId = +$('calcTripSel').value; renderTripCalc(); }
+function switchCat(k){ calcCat = k; renderTripCalc(); }
+function addCalcRow(){
+  const t = calcTrip(); if (!t) return;
+  getCalc(t).rows[calcCat].push({ name: '', amt: 0, mode: 'all', who: [] });
+  renderTripCalc();
+}
+function removeRow(idx){ getCalc(calcTrip()).rows[calcCat].splice(idx, 1); renderTripCalc(); }
+function setRowField(idx, f, v){
+  const r = getCalc(calcTrip()).rows[calcCat][idx];
+  if (f === 'amt'){ r.amt = Math.max(0, Math.round(+v || 0)); renderTripCalc(); }
+  else { r[f] = v; save(); }
+}
+function setRowMode(idx, m){ const r = getCalc(calcTrip()).rows[calcCat][idx]; r.mode = m; r.who = r.who || []; renderTripCalc(); }
+function toggleWho(idx, p){
+  const r = getCalc(calcTrip()).rows[calcCat][idx];
+  r.who = r.who || [];
+  const i = r.who.indexOf(p); i >= 0 ? r.who.splice(i, 1) : r.who.push(p);
+  renderTripCalc();
+}
+function stepCPpl(d){
+  const t = calcTrip(); if (!t) return;
+  const st = getCalc(t);
+  st.people = Math.min(9, Math.max(1, st.people + d));
+  renderTripCalc();
+}
+function confirmCalc(){
+  const t = calcTrip(); if (!t) { toast('여행을 먼저 추가해 주세요'); return; }
+  const st = getCalc(t);
+  const total = CATS.reduce((a, c) => a + catSum(st, c.k), 0);
+  const final = Math.max(0, total - (st.excl || 0));
+  t.settle = { total, excl: st.excl || 0, final, people: st.people, per: final / st.people,
+    byType: { car: catSum(st,'car'), food: catSum(st,'food'), drink: catSum(st,'drink'), stay: catSum(st,'stay') } };
+  t.ended = true;
+  save(); toast('정산을 확정했어요');
+  goHome();
+}
 
-  function show(id){
-    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-    document.querySelectorAll('.tabbar > div').forEach(d => d.classList.remove('on'));
-  }
-  function closeModals(){ document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('on')); }
-  function setTab(name){
-    document.querySelectorAll('.tabbar > div').forEach(d => d.classList.toggle('on', d.id === 'tab-' + name));
-  }
+/* ===== 설정 ===== */
+function tabSetting(){ show('setting', 'setting'); }
 
-  /* ============ 홈 ============ */
-  let openSettle = new Set();
-  function tripMeta(t){
-    const s = t.start.replace(/-/g,'.'), e = t.end.replace(/-/g,'.');
-    return isSameDay(t) ? `${s} (당일치기) · ${t.region}` : `${s} – ${e.slice(5)} · ${t.region}`;
-  }
-  function renderHome(){
-    const active = db.trips.filter(t => !t.ended).sort((a,b) => a.start.localeCompare(b.start));
-    const done = db.trips.filter(t => t.ended).sort((a,b) => b.start.localeCompare(a.start));
-    let html = '';
-    if (active.length) html += '<div class="section-label">진행 · 예정 여행</div>' + active.map(card).join('');
-    if (done.length) html += '<div class="section-label">지난 여행</div>' + done.map(card).join('');
-    if (!db.trips.length) html = '<div class="empty-home">아직 여행이 없어요. 아래에서 새 여행을 추가해 보세요 ✈️</div>';
-    $('tripList').innerHTML = html;
-  }
-  function settleBox(t){
-    const s = t.settle;
-    if (!s) return '';
-    const dayCount = isSameDay(t) ? 1 : 3;
-    const body = [1,2,3].slice(0, dayCount).map(n => {
-      const sl = s.slots[n];
-      return `<div class="day">
-        <div class="day-head"><span>${isSameDay(t) ? '당일' : n+'일차'}</span><b>${won(s.days[n])}</b></div>
-        <div class="slots">
-          <div class="slot">식비<b>${won(sl.food)}</b></div>
-          <div class="slot">숙박<b>${won(sl.stay)}</b></div>
-        </div></div>`;
-    }).join('');
-    return `<div class="settle-box ${openSettle.has(t.id) ? 'on' : ''}">${body}<div class="row total"><span>최종 정산 금액</span><span>${won(s.total)}</span></div></div>`;
-  }
-  function card(t){
-    const status = t.ended ? '🏁 끝난 여행' : '✈️ 예정 · 진행';
-    const foot = t.ended
-      ? `<button class="btn-settle ghost" onclick="event.stopPropagation(); toggleSettle(${t.id})">${openSettle.has(t.id) ? '정산 닫기' : '정산 보기'}</button>`
-      : `<span class="hint-end">여행이 끝나면 정산 버튼이 생겨요</span>`;
-    return `<div class="trip-card ${t.ended ? 'ended' : ''}" onclick="openTrip(${t.id})">
-      <span class="status-chip">${status}</span>
-      <h2>${t.name}${isSameDay(t) ? '<span class="same-day-badge">당일치기</span>' : ''}</h2>
-      <div class="m">${tripMeta(t)}</div>
-      <div class="card-foot">${foot}</div>
-      ${t.ended ? settleBox(t) : ''}
-    </div>`;
-  }
-  function toggleSettle(id){
-    openSettle.has(id) ? openSettle.delete(id) : openSettle.add(id);
-    renderHome();
-  }
-  function goHome(){ closeModals(); renderHome(); show('home'); setTab('home'); }
-
-  /* ============ 상세 ============ */
-  function openTrip(id){
-    if (id) currentId = id;
-    if (!currentTrip()) return;
-    closeModals();
-    renderTrip(1);
-    show('trip');
-    setTab('trip');
-  }
-  function openTripTab(){ if (!currentTrip()) { toast('먼저 여행을 추가해 주세요'); return; } openTrip(); }
-
-  function renderTrip(day){
-    const t = currentTrip();
-    const same = isSameDay(t);
-    $('tripTitle').textContent = t.name;
-    $('tripMeta').textContent = tripMeta(t);
-    const dayCount = tripDayCount(t);
-    document.querySelectorAll('#dayTabs button').forEach((b, i) => {
-      b.style.display = i < dayCount ? '' : 'none';
-      b.classList.toggle('on', i + 1 === day);
-    });
-    $('trip').classList.toggle('ended-view', t.ended);
-    $('endWrap').style.display = t.ended ? 'none' : 'block';
-    $('settle').classList.toggle('on', t.ended);
-
-    const base = dateOf(t.start);
-    let html = '';
-    for (let n = 1; n <= dayCount; n++){
-      const d = new Date(base); d.setDate(base.getDate() + n - 1);
-      const title = same ? '📅 당일치기 · ' + fmtDot(base) : `📅 ${n}일차 · ${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} (${'일월화수목금토'[d.getDay()]})`;
-      const items = t.items.filter(i => i.day === n);
-      html += `<div class="section day-sec" style="display:${n === day ? 'block' : 'none'}" data-day="${n}">
-        <div class="section-title"><h2>${title}</h2><div><button class="btn-sm add" onclick="openAddPlace(${n})">＋ 추가</button></div></div>
-        ${items.length ? items.map(itemCard).join('') : '<div class="empty">아직 일정이 없어요. 첫 장소를 추가해 보세요 ✈️</div>'}
-      </div>`;
-    }
-    $('dayContainer').innerHTML = html;
-    calc();
-  }
-  function itemCard(i){
-    const t = currentTrip();
-    const prev = t.items.filter(x => x.day === i.day && t.items.indexOf(x) < t.items.indexOf(i)).pop();
-    const fromText = i.isBase ? '출발: 현재 위치' : `출발: ${prev ? prev.name : '현재 위치'}` + (prev ? ' (직전 목적지)' : '');
-    const subMap = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' };
-    const badge = i.done
-      ? `<button class="badge done" onclick="toggleDone(${i.id})">${i.type === 'stay' ? '확정' : '방문 완료'}</button>`
-      : `<button class="badge planned" onclick="toggleDone(${i.id})">예정</button>`;
-    const amtText = i.amt > 0 ? won(i.amt) : '사용 금액 없음';
-    return `<div class="item ${i.done ? '' : 'planned'}">
-      <div class="top"><div><div class="name">${i.name}</div><div class="sub">${subMap[i.type]}${i.addr ? ' · ' + i.addr.split(' ').slice(0,2).join(' ') : ''}</div></div>${badge}</div>
-      <div class="route"><span class="dot"></span><span class="from">${fromText}</span><span class="spacer">${i.isBase ? '기준' : '--'}</span></div>
-      <div class="actions"><button class="btn-map" onclick="navTo(${i.id})"><span class="n">N</span>네이버 길찾기</button><button class="btn-check" onclick="openEdit(${i.id})">수정</button></div>
-      <div class="money"><span class="amt ${i.amt > 0 ? '' : 'empty-amt'}">${amtText}</span><div class="amt-input"><input type="number" min="0" placeholder="₩ 0" value="${i.amt || ''}" oninput="enableSave(this)"><button class="btn-save-amt" disabled onclick="saveAmt(${i.id}, this)">저장</button></div></div>
-    </div>`;
-  }
-  function showDay(n){ renderTrip(n); }
-  function toggleDone(id){
-    const t = currentTrip();
-    const it = t.items.find(x => x.id === id);
-    it.done = !it.done;
-    save(); renderTrip(it.day);
-  }
-  function enableSave(input){
-    const btn = input.parentElement.querySelector('.btn-save-amt');
-    btn.disabled = !(input.value !== '' && +input.value >= 0);
-  }
-  function saveAmt(id, btn){
-    const t = currentTrip();
-    const it = t.items.find(x => x.id === id);
-    const input = btn.parentElement.querySelector('input');
-    it.amt = Math.max(0, Math.round(+input.value || 0));
-    save();
-    renderTrip(it.day);
-    toast('금액을 저장했어요');
-  }
-
-  /* ============ 장소 수정 ============ */
-  let editId = null;
-  function openEdit(id){
-    const t = currentTrip();
-    const it = t.items.find(x => x.id === id);
-    if (!it) return;
-    editId = id;
-    $('eName').value = it.name;
-    $('eAddr').value = it.addr || '';
-    const dayCount = tripDayCount(t);
-    $('eDay').innerHTML = [...Array(dayCount)].map((_,i) =>
-      `<option value="${i+1}" ${i+1 === it.day ? 'selected' : ''}>${isSameDay(t) ? '당일치기' : (i+1)+'일차'}</option>`).join('');
-    $('eAmt').value = it.amt || '';
-    $('eDone').classList.toggle('on', !!it.done);
-    $('editModal').classList.add('on');
-  }
-  function saveEdit(){
-    const t = currentTrip();
-    const it = t.items.find(x => x.id === editId);
-    if (!it) return;
-    const name = $('eName').value.trim();
-    const addr = $('eAddr').value.trim();
-    if (!name || !addr){ toast('이름과 주소는 비워둘 수 없어요'); return; }
-    it.name = name; it.addr = addr;
-    it.day = +$('eDay').value;
-    it.amt = Math.max(0, Math.round(+$('eAmt').value || 0));
-    it.done = $('eDone').classList.contains('on');
-    save();
-    closeModals();
-    renderTrip(it.day);
-    toast('수정 내용을 저장했어요');
-  }
-  function deleteItem(){
-    const t = currentTrip();
-    const it = t.items.find(x => x.id === editId);
-    if (!it) return;
-    if (!confirm(`'${it.name}' 을(를) 일정에서 삭제할까요?`)) return;
-    t.items = t.items.filter(x => x.id !== editId);
-    save();
-    closeModals();
-    renderTrip(1);
-    toast('삭제했어요');
-  }
-
-  /* ============ 정산 ============ */
-  function endTrip(){
-    $('settle').classList.add('on');
-    $('endWrap').style.display = 'none';
-    calc();
-    $('settle').scrollIntoView({behavior:'smooth', block:'start'});
-  }
-  function sumByDay(t){
-    const days = {1:0, 2:0, 3:0}, slots = {1:{food:0,stay:0}, 2:{food:0,stay:0}, 3:{food:0,stay:0}};
-    let total = 0, food = 0, stay = 0;
-    t.items.forEach(i => {
-      total += i.amt; days[i.day] += i.amt;
-      if (i.type === 'food'){ slots[i.day].food += i.amt; food += i.amt; }
-      if (i.type === 'stay'){ slots[i.day].stay += i.amt; stay += i.amt; }
-    });
-    return { total, food, stay, days, slots };
-  }
-  function calc(){
-    const t = currentTrip();
-    const s = sumByDay(t);
-    const budget = +$('budgetUsed').value || 0;
-    const net = Math.max(0, s.total - budget);
-    const people = +$('people').value || 1;
-    $('settleBig').textContent = won(s.total);
-    $('rFood').textContent = won(s.food);
-    $('rStay').textContent = won(s.stay);
-    $('netAmt').textContent = won(net);
-    $('perPerson').textContent = won(net / people);
-  }
-  function confirmTrip(){
-    const t = currentTrip();
-    const s = sumByDay(t);
-    const budget = +$('budgetUsed').value || 0;
-    t.excl = budget;
-    t.ended = true;
-    t.settle = { total: Math.max(0, s.total - budget), food: s.food, stay: s.stay, days: s.days, slots: s.slots };
-    save();
-    toast('정산이 확정되었어요');
-    openSettle.add(t.id);
-    goHome();
-  }
-  function openSettleTab(){
-    const t = currentTrip();
-    if (!t){ toast('먼저 여행을 추가해 주세요'); return; }
-    openTrip();
-    if (!t.ended) endTrip();
-  }
-
-  /* ============ 설정 ============ */
-  function openSetting(){ show('setting'); setTab('setting'); }
-  function resetData(){
-    if (!confirm('모든 여행 기록을 지우고 처음 상태로 되돌릴까요?')) return;
-    db = seedData();
-    save();
-    openSettle = new Set();
-    currentId = null;
-    toast('초기화되었어요');
-    goHome();
-  }
-
-  /* ============ 장소·음식점·숙소 추가 ============ */
-  const SAMPLE_PLACES = [
-    { kind: 'place', name: '제주공항', addr: '제주특별자치도 제주시 용담이동 2180-1' },
-    { kind: 'food', name: '흑돼지 한상', addr: '제주특별자치도 제주시 연동 ○○로 12' },
-    { kind: 'food', name: '애월 카페 · 해산물', addr: '제주특별자치도 제주시 애월읍 ○○길 45' },
-    { kind: 'place', name: '협재 해수욕장', addr: '제주특별자치도 제주시 한림읍 협재리 2497' },
-    { kind: 'stay', name: '오션뷰 호텔', addr: '제주특별자치도 제주시 애월읍 ○○로 88' }
-  ];
-  let selectedPlace = null, selectedAddr = null, addKind = 'place', addDay = 1;
-
-  function openAddPlace(day){
-    const t = currentTrip();
-    addDay = day || 1;
-    selectedPlace = null; selectedAddr = null;
-    $('searchQ').value = '';
-    $('manName').value = '';
-    $('manAddr').value = '';
-    $('addrCard').style.display = 'none';
-    $('addBtn').disabled = true;
-    addKind = 'place';
-    document.querySelectorAll('#kindSeg button').forEach((b,i) => b.classList.toggle('on', i === 0));
-    $('kindStayBtn').style.display = '';
-    const sel = $('dateSel');
-    sel.innerHTML = [...Array(tripDayCount(t))].map((_,i) =>
-      `<option value="${i+1}" ${i+1 === addDay ? 'selected' : ''}>${isSameDay(t) ? '당일치기' : (i+1)+'일차'}</option>`).join('');
-    runSearch();
-    $('addPlaceModal').classList.add('on');
-  }
-  function setKind(k, btn){
-    addKind = k;
-    document.querySelectorAll('#kindSeg button').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    runSearch();
-  }
-  function runSearch(){
-    const q = $('searchQ').value.trim();
-    const list = SAMPLE_PLACES.filter(p => (addKind === 'place' || p.kind === addKind) && (!q || p.name.includes(q) || p.addr.includes(q)));
-    const wrap = $('resultList');
-    if (!list.length){
-      wrap.innerHTML = '<div class="empty" style="padding:12px 0">검색 결과가 없어요.</div>';
-      $('manualBox').classList.add('on');
-    } else {
-      $('manualBox').classList.remove('on');
-      wrap.innerHTML = list.map(p => `
-        <div class="result ${selectedPlace === p.name ? 'on' : ''}" onclick="pickResult('${p.name}')">
-          <div><div class="rn">${p.name}</div><div class="ra">${p.addr}</div></div>
-          <div class="radio"></div>
-        </div>`).join('');
-    }
-    updateAddBtn();
-  }
-  function pickResult(name){
-    const p = SAMPLE_PLACES.find(x => x.name === name);
-    selectedPlace = name; selectedAddr = p.addr;
-    $('manualBox').classList.remove('on');
-    $('addrName').textContent = name;
-    $('addrTxt').textContent = p.addr;
-    $('addrCard').style.display = 'block';
-    runSearch();
-  }
-  function updateAddBtn(){
-    const manualOn = $('manualBox').classList.contains('on');
-    if (manualOn){
-      const name = $('manName').value.trim();
-      const addr = $('manAddr').value.trim();
-      selectedPlace = name || null;
-      selectedAddr = addr || null;
-      if (name && addr){
-        $('addrName').textContent = name;
-        $('addrTxt').textContent = addr;
-        $('addrCard').style.display = 'block';
-      } else {
-        $('addrCard').style.display = 'none';
-      }
-    }
-    const ok = manualOn ? !!(selectedPlace && selectedAddr) : !!selectedPlace;
-    $('addBtn').disabled = !ok;
-  }
-  function addPlace(){
-    if (!selectedPlace) return;
-    const t = currentTrip();
-    const day = +$('dateSel').value || addDay;
-    const type = addKind;
-    t.items.push({
-      id: newId(), day, type, name: selectedPlace,
-      addr: selectedAddr || '', done: false, amt: 0
-    });
-    save();
-    closeModals();
-    renderTrip(day);
-    toast(`'${selectedPlace}' 을(를) 일정에 추가했어요`);
-    selectedPlace = null; selectedAddr = null;
-  }
-
-  /* ============ 새 여행 추가 ============ */
-  let calYear = 2026, calMonth = 11;
-  let startDate = new Date(2026, 11, 20), endDate = new Date(2026, 11, 22);
-  let pickMode = 'start';
-  const sameDay = (a,b) => a.toDateString() === b.toDateString();
-
-  function openAddTrip(){
-    closeModals();
-    $('addTripModal').classList.add('on');
-    pickMode = 'start';
-    calYear = startDate.getFullYear(); calMonth = startDate.getMonth();
-    renderCal(); setPickUI();
-  }
-  function setPickUI(){
-    $('btnStart').classList.toggle('on', pickMode === 'start');
-    $('btnEnd').classList.toggle('on', pickMode === 'end');
-    $('startTxt').textContent = fmtDot(startDate);
-    $('endTxt').textContent = fmtDot(endDate);
-    $('calFoot').textContent = pickMode === 'start' ? '출발일을 선택하세요' : '도착일을 선택하세요 (같은 날이면 당일치기)';
-  }
-  function showCal(mode){ pickMode = mode; setPickUI(); renderCal(); }
-  function moveMonth(d){
-    calMonth += d;
-    if (calMonth < 0){ calMonth = 11; calYear--; }
-    if (calMonth > 11){ calMonth = 0; calYear++; }
-    renderCal();
-  }
-  function renderCal(){
-    $('calTitle').textContent = `${calYear}년 ${calMonth+1}월`;
-    const first = new Date(calYear, calMonth, 1).getDay();
-    const last = new Date(calYear, calMonth+1, 0).getDate();
-    const today = new Date(2026, 11, 15);
-    let html = '일월화수목금토'.split('').map(w => `<div class="wd">${w}</div>`).join('');
-    for (let i = 0; i < first; i++) html += '<button class="pad"></button>';
-    for (let d = 1; d <= last; d++){
-      const date = new Date(calYear, calMonth, d);
-      const isStart = sameDay(date, startDate), isEnd = sameDay(date, endDate);
-      const inRange = date > startDate && date < endDate;
-      const past = date < today;
-      let cls = '';
-      if (isStart || isEnd) cls = 'sel';
-      else if (inRange) cls = 'inrange';
-      html += `<button class="${cls}" ${past ? 'disabled' : ''} onclick="pickDate(${calYear},${calMonth},${d})">${d}</button>`;
-    }
-    $('calGrid').innerHTML = html;
-  }
-  function pickDate(y,m,d){
-    const picked = new Date(y,m,d);
-    if (pickMode === 'start'){
-      startDate = picked;
-      if (endDate < startDate) endDate = new Date(startDate);
-      pickMode = 'end';
-    } else {
-      if (picked < startDate) startDate = picked; else endDate = picked;
-      pickMode = 'start';
-    }
-    setPickUI(); renderCal();
-  }
-  function onRegionChange(){
-    const v = $('regionSel').value;
-    $('regionEtc').style.display = v === '__etc' ? 'block' : 'none';
-  }
-  function createTrip(){
-    const name = $('newName').value.trim() || '새 여행';
-    const sel = $('regionSel');
-    const region = sel.value === '__etc'
-      ? ($('regionEtc').value.trim() || '기타')
-      : (sel.value || '지역 미정');
-    db.trips.push({ id: newId(), name, start: isoOf(startDate), end: isoOf(endDate), region, ended: false, excl: 0, settle: null,  items: [] });
-    save();
-    closeModals();
-    toast('여행을 추가했어요');
-    goHome();
-  }
-
-  /* ============ 시작 ============ */
-  if (db.trips.length) currentId = db.trips[0].id;
-  renderHome();
+/* ===== 시작 ===== */
+goHome();
 </script>
 </body>
 </html>
