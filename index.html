@@ -1156,45 +1156,17 @@ function deleteItem(){
   save(); closeModal(); renderTrip(curDay); toast('삭제했어요');
 }
 
-/* ===== 네이버 지도 자동차 길찾기 (출발지: 네이버 지도 앱의 현재 위치) =====
-   slat/slng를 생략하면 네이버 지도 앱이 사용자의 현재 위치를 출발지로 사용합니다. */
-async function navTo(id){
+/* ===== 네이버 지도에서 목적지 주소 확인 화면 열기 =====
+   일정 카드에서도 주소 확인 버튼과 동일한 네이버 지도 검색 화면을 엽니다. */
+function navTo(id){
   const it = tripOf().items.find(x => x.id === id);
   if (!it || it.pending) { toast('먼저 목적지를 확정해 주세요'); return; }
 
-  let dest = (Number.isFinite(it.lat) && Number.isFinite(it.lng) && it.lat > 0 && it.lng > 0)
-    ? { lat: it.lat, lng: it.lng } : null;
-  const query = (it.addr || it.name || '').trim();
-  if (!dest && query) {
-    const cached = naverCache['geo:' + query];
-    if (cached && Number.isFinite(cached.lat) && Number.isFinite(cached.lng)) dest = cached;
-  }
-  if (!dest && query && naverProxy()) {
-    try { dest = await naverGeocode(query, naverProxy()); }
-    catch (e) { console.warn('목적지 좌표 조회 실패', e); }
-  }
-  if (!dest || !Number.isFinite(dest.lat) || !Number.isFinite(dest.lng)) {
-    toast('정확한 목적지 좌표를 찾지 못했어요. 장소 검색 결과를 다시 선택해 주세요.');
-    return;
-  }
+  const q = `${it.name || ''} ${it.addr || ''}`.trim();
+  if (!q) { toast('목적지 이름이나 주소가 없어요'); return; }
 
-  // 출발지(slAT/slng)는 일부러 전달하지 않음: 네이버 지도 앱의 현재 위치가 기본 출발지
-  const params = new URLSearchParams({
-    dlat: String(dest.lat), dlng: String(dest.lng),
-    dname: it.name || it.addr || '목적지',
-    appname: location.href.split('#')[0]
-  });
-  const appUrl = `nmap://route/car?${params.toString()}`;
-  const webUrl = `https://map.naver.com/p/directions/-/${dest.lng},${dest.lat},${encodeURIComponent(it.name || it.addr || '목적지')}/-/car`;
-
-  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-    window.open(webUrl, '_blank', 'noopener');
-    return;
-  }
-  location.href = appUrl;
-  setTimeout(() => {
-    if (document.visibilityState === 'visible') location.href = webUrl;
-  }, 1400);
+  const url = `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+  window.open(url, '_blank', 'noopener');
 }
 
 /* ===== 정산 ===== */
