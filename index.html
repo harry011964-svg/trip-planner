@@ -2,8 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>여행 플래너</title>
+<link rel="icon" type="image/png" sizes="512x512" href="travel-planner-icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="여행 플래너">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -249,9 +254,22 @@
   .tabbar .ic { font-size:18px; display:block; }
   .toast { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:var(--settle); color:#fff; font-size:13px; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:20; }
   .toast.on { opacity:1; }
+
+  /* 앱 실행 스플래시 */
+  #launchSplash { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:linear-gradient(160deg,#dce6f5 0%,#f4e6e1 58%,#f8eee5 100%); opacity:1; visibility:visible; transition:opacity .35s ease, visibility .35s ease; }
+  #launchSplash.hide { opacity:0; visibility:hidden; pointer-events:none; }
+  #launchSplash img { width: min(48vw, 190px); height:min(48vw,190px); object-fit:cover; border-radius:28%; box-shadow:0 12px 32px rgba(74,87,119,.14); }
+  #launchSplash .launch-name { color:#52647f; font-size:20px; font-weight:650; letter-spacing:-.5px; }
+  #launchSplash .launch-caption { color:#78879b; font-size:12px; letter-spacing:1.2px; }
+  @media (prefers-reduced-motion: reduce) { #launchSplash { transition:none; } }
 </style>
 </head>
 <body>
+<div id="launchSplash" aria-label="여행 플래너 시작">
+  <img src="travel-planner-icon-512.png" alt="여행 플래너 아이콘">
+  <div class="launch-name">여행 플래너</div>
+  <div class="launch-caption">YOUR JOURNEY, YOUR STORY</div>
+</div>
 <div class="app">
 
   <!-- 홈 -->
@@ -1775,6 +1793,13 @@ function tabSetting(){
 
 /* ===== 시작 ===== */
 goHome();
+// 홈 화면 웹앱 실행 시 브랜드 화면을 잠시 보여준 뒤 본 화면으로 전환
+(function showLaunchSplash(){
+  const splash = document.getElementById('launchSplash');
+  if (!splash) return;
+  window.setTimeout(() => splash.classList.add('hide'), 1450);
+  window.setTimeout(() => splash.remove(), 1900);
+})();
 </script>
 </body>
 </html>
