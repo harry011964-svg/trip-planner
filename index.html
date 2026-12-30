@@ -166,6 +166,11 @@
   .addr-check { width:100%; margin-top:8px; border:1px solid var(--line); background:#fff; color:var(--text); border-radius:12px; padding:10px; font-size:13px; font-weight:600; cursor:pointer; }
   .addr-note { font-size:11px; color:var(--muted); margin-top:6px; }
   .search-result { margin-top:8px; }
+  .hit { display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px; cursor:pointer; color:var(--text); }
+  .hit:hover { border-color:var(--accent); }
+  .hit b { display:block; font-size:14px; }
+  .hit span { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  .hit-note { font-size:12px; color:var(--muted); padding:6px 2px; }
   .addr-row { display:flex; gap:8px; align-items:center; }
   .addr-row .inp { flex:1; }
   .pend-btn { flex:none; border:1.5px dashed var(--accent); background:#fff; color:var(--soft-text); border-radius:14px; padding:10px 12px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
@@ -187,6 +192,56 @@
   .time-line { font-size:12px; color:var(--settle); margin-top:6px; }
   .io-row { display:flex; gap:8px; margin:10px 16px 0; }
   .io-row button { flex:1; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:14px; padding:12px 0; font-size:13px; font-weight:700; cursor:pointer; }
+
+  .replay-btn { width:100%; margin-top:10px; border:none; background:var(--settle); color:#fff; border-radius:12px; padding:10px; font-size:13px; font-weight:700; cursor:pointer; }
+
+  /* 여행 돌아보기 (이동 리플레이) */
+  .rp-map { position:relative; background:#F3ECE3; margin:14px 16px 0; border-radius:20px; overflow:hidden; border:1px solid var(--line); }
+  .rp-map svg { width:100%; height:auto; display:block; position:relative; z-index:1; }
+  #rpGl { position:absolute; inset:0; z-index:0; }
+  .rp-hud, .rp-compass, .rp-scale, .rp-attr, .rp-load { z-index:2; }
+  .rp-grid { fill:none; stroke:#E9DDD0; stroke-width:1; }
+  .rp-base { fill:none; stroke:#C97A4F; stroke-width:3; opacity:.6; stroke-dasharray:2 7; stroke-linecap:round; stroke-linejoin:round; }
+  .rp-case { fill:none; stroke:#fff; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; }
+  .rp-trail { fill:none; stroke:#D98C63; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+  .rp-pin { fill:#fff; stroke:#8A5A44; stroke-width:2; }
+  .rp-pin.hit { fill:#D98C63; }
+  .rp-num { font-size:9px; font-weight:800; fill:#6B4535; text-anchor:middle; dominant-baseline:central; }
+  .rp-num.hit { fill:#fff; }
+  .rp-lbl { font-size:11px; fill:#5A4236; font-weight:700; paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round; text-anchor:middle; }
+  .rp-ping { fill:none; stroke:#D98C63; stroke-width:2; transform-box:fill-box; transform-origin:center; opacity:0; }
+  .rp-ping.go { animation:rppg .7s ease-out; }
+  @keyframes rppg { from { opacity:.9; transform:scale(.4); } to { opacity:0; transform:scale(3); } }
+  .rp-carbody { fill:#6B4A3C; stroke:#fff; stroke-width:2.5; }
+  .rp-arrow { fill:#fff; }
+  .rp-hud { position:absolute; left:10px; top:10px; background:rgba(255,255,255,.92); border-radius:12px; padding:6px 10px; font-size:11px; color:#6B4535; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .rp-compass { position:absolute; right:10px; top:10px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.95); box-shadow:0 2px 8px rgba(0,0,0,.1); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#8A5A44; }
+  .rp-scale { position:absolute; left:10px; bottom:10px; background:rgba(255,255,255,.92); border-radius:6px; padding:3px 6px; font-size:10px; color:#5A4236; }
+  .rp-scale i { display:block; height:4px; border:2px solid #5A4236; border-top:none; margin-bottom:2px; }
+  .rp-load { white-space:pre-line; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; background:rgba(255,249,244,.88); color:var(--settle); font-size:13px; font-weight:700; line-height:1.5; }
+  .rp-tiles { filter:saturate(.8) sepia(.1); }
+  .rp-attr { position:absolute; right:6px; bottom:4px; font-size:9px; background:rgba(255,255,255,.8); border-radius:4px; padding:1px 4px; }
+  .rp-attr a { color:#5A4236; text-decoration:none; }
+  .rp-panel { padding:14px 16px 0; }
+  .rp-stats { display:flex; gap:10px; }
+  .rp-box { flex:1; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
+  .rp-box small { font-size:11px; color:var(--muted); }
+  .rp-box b { display:block; font-size:20px; font-weight:800; color:var(--primary); margin-top:2px; }
+  .rp-box b.sm { font-size:14px; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rp-now { margin-top:12px; font-size:13px; color:var(--settle); min-height:20px; }
+  .rp-bar { height:6px; background:var(--line); border-radius:999px; margin-top:12px; overflow:hidden; }
+  .rp-bar i { display:block; height:100%; width:0; background:var(--accent); }
+  .rp-sty { display:flex; gap:6px; margin-top:12px; }
+  .rp-sty button { flex:1; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:999px; padding:7px 0; font-size:12px; font-weight:700; cursor:pointer; }
+  .rp-sty button.on { background:var(--soft); color:var(--soft-text); border-color:var(--accent); }
+  .rp-speed { display:flex; gap:6px; margin-top:12px; }
+  .rp-speed button { flex:1; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:999px; padding:7px 0; font-size:12px; font-weight:700; cursor:pointer; }
+  .rp-speed button.on { background:var(--btn-end); color:var(--btn-end-text); border-color:var(--btn-end); }
+  .rp-ctrl { display:flex; gap:8px; margin-top:10px; }
+  .rp-ctrl button { flex:1; border:none; border-radius:999px; padding:12px 0; font-size:14px; font-weight:700; cursor:pointer; }
+  .rp-play { background:var(--settle); color:#fff; }
+  .rp-reset { background:var(--btn-end); color:var(--btn-end-text); }
+  .rp-note { font-size:11px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.5; padding:0 6px; }
 
   .tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:420px; background:var(--card); border-top:1px solid var(--line); display:flex; justify-content:space-around; padding:10px 0 14px; z-index:5; }
   .tabbar div { font-size:12px; color:var(--muted); text-align:center; cursor:pointer; }
@@ -222,6 +277,7 @@
     <div id="dayBody"></div>
     <div class="bottom-pad" id="addWrap"><button class="btn-add-wide" onclick="openItem()">＋ 장소 · 음식점 · 숙소 추가</button></div>
     <div class="bottom-pad" id="endWrap"><button class="btn-end-trip" onclick="goSettle()">🏁 이번 여행 끝내기</button></div>
+    <div class="bottom-pad" id="replayWrap"><button class="btn-add-wide" onclick="openReplay(null,'trip')">🎬 이동 경로 돌아보기</button></div>
     <button class="del-trip" onclick="deleteTrip()">이 여행 삭제</button>
   </section>
 
@@ -321,9 +377,68 @@
     </div>
   </section>
 
+  <!-- 여행 돌아보기 -->
+  <section class="screen" id="replay">
+    <div class="hero">
+      <div class="back" onclick="backFromReplay()">← 돌아가기</div>
+      <h1 id="rpTitle"></h1>
+      <div class="meta" id="rpMeta"></div>
+    </div>
+    <div class="rp-map">
+      <div id="rpGl"></div>
+      <svg viewBox="0 0 320 420" aria-label="이동 경로 지도">
+        <rect id="rpBg" width="320" height="420" fill="#F3ECE3"/>
+        <path id="rpGrid" class="rp-grid" d=""/>
+        <g id="rpTiles" class="rp-tiles"></g>
+        <path id="rpBase" class="rp-base" d=""/>
+        <path id="rpCase" class="rp-case" d=""/>
+        <path id="rpTrail" class="rp-trail" d=""/>
+        <g id="rpPins"></g>
+        <text id="rpLbl" class="rp-lbl" x="0" y="0"></text>
+        <circle id="rpPulse" class="rp-ping" r="9" cx="0" cy="0"/>
+        <g id="rpCar" transform="translate(-50 -50) rotate(0)">
+          <circle class="rp-carbody" r="9"/>
+          <path class="rp-arrow" d="M5 0 L-3 -4.5 L-3 4.5 Z"/>
+        </g>
+      </svg>
+      <div class="rp-hud">🚗 <b id="rpHud">0.0</b> km 달림</div>
+      <div class="rp-compass">N↑</div>
+      <div class="rp-scale"><i id="rpScaleBar"></i><span id="rpScaleTxt"></span></div>
+      <div class="rp-attr"><a id="rpAttr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+      <div class="rp-load" id="rpLoad"></div>
+    </div>
+    <div class="rp-panel">
+      <div class="rp-stats">
+        <div class="rp-box"><small>누적 이동 거리</small><b id="rpKm">0.0 km</b></div>
+        <div class="rp-box"><small>지금 위치</small><b class="sm" id="rpPlace">-</b></div>
+      </div>
+      <div class="rp-now" id="rpNow"></div>
+      <div class="rp-bar"><i id="rpProg"></i></div>
+      <div class="rp-speed">
+        <button data-s="1" onclick="rpSpeed(1)">1배속</button>
+        <button data-s="2" class="on" onclick="rpSpeed(2)">2배속</button>
+        <button data-s="4" onclick="rpSpeed(4)">4배속</button>
+      </div>
+      <div class="rp-ctrl">
+        <button class="rp-play" id="rpBtn" onclick="rpToggle()">▶ 재생</button>
+        <button class="rp-reset" onclick="rpReset()">처음으로</button>
+      </div>
+      <div class="rp-note" id="rpNote"></div>
+    </div>
+  </section>
+
   <!-- 설정 -->
   <section class="screen" id="setting">
     <div class="head"><h1>설정</h1><p>데이터는 이 기기 브라우저에 저장돼요</p></div>
+    <div class="setting-card">
+      <h3>네이버 길찾기 프록시 주소</h3>
+      <p>네이버 API는 브라우저에서 직접 호출할 수 없어서 프록시(Cloudflare Worker)를 거쳐요. API 키는 프록시에만 보관되고 이 기기에는 저장되지 않아요. 비워 두면 직선거리 추정값을 써요.</p>
+      <input class="inp" id="nProxy" placeholder="https://naver-travel-search.harry01191.workers.dev" style="margin-bottom:8px" autocapitalize="off" autocorrect="off">
+      <div style="display:flex;gap:8px">
+        <button class="btn-cancel" style="flex:1;border:none;border-radius:999px;padding:13px;font-weight:700;cursor:pointer" onclick="testNaverProxy()">연결 테스트</button>
+        <button class="btn-confirm" style="margin:0;flex:1;width:auto" onclick="saveNaverProxy()">저장</button>
+      </div>
+    </div>
     <div class="setting-card">
       <h3>저장된 데이터 초기화</h3>
       <p>모든 여행, 일정, 금액 기록이 삭제돼요. 되돌릴 수 없어요.</p>
@@ -363,10 +478,14 @@
       <button data-k="stay" onclick="setKind('stay')">🛏 숙소</button>
     </div>
     <label class="fl">이름</label>
-    <input class="inp" id="iName" placeholder="예: 흑돼지 한상">
+    <div class="addr-row">
+      <input class="inp" id="iName" placeholder="예: 흑돼지 한상" oninput="selectedPlaceCoords=null" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlace();}">
+      <button class="pend-btn" style="border-style:solid" onclick="searchPlace()">🔍 검색</button>
+    </div>
+    <div id="placeResults" class="search-result"></div>
     <label class="fl">상세 주소 (길찾기에 쓰여요)</label>
     <div class="addr-row">
-      <input class="inp" id="iAddr" placeholder="예: 제주특별자치도 제주시 연동 ○○로 12">
+      <input class="inp" id="iAddr" placeholder="예: 제주특별자치도 제주시 연동 ○○로 12" oninput="selectedPlaceCoords=null">
       <button class="pend-btn" id="iPendBtn" onclick="setPending(!pending)">🤔 미정</button>
     </div>
     <div id="addrCheckWrap">
@@ -375,9 +494,9 @@
     </div>
     <div class="cand-box hidden" id="candBox">
       <div class="ch">후보 1~3곳 · 이름이나 주소, 둘 다 적어도 돼요</div>
-      <div class="cand"><small>후보 1</small><input class="inp" id="c1n" placeholder="이름 (예: 영덕 대게 식당)"><input class="inp" id="c1a" placeholder="주소 (선택)"></div>
-      <div class="cand"><small>후보 2</small><input class="inp" id="c2n" placeholder="이름 (선택)"><input class="inp" id="c2a" placeholder="주소 (선택)"></div>
-      <div class="cand"><small>후보 3</small><input class="inp" id="c3n" placeholder="이름 (선택)"><input class="inp" id="c3a" placeholder="주소 (선택)"></div>
+      <div class="cand"><small>후보 1</small><div class="addr-row"><input class="inp" id="c1n" placeholder="이름 (예: 영덕 대게 식당)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchCand(1);}"><button class="pend-btn" style="border-style:solid;padding:8px 10px" onclick="searchCand(1)">🔍</button></div><div id="cr1" class="search-result"></div><input class="inp" style="margin-top:5px" id="c1a" placeholder="주소 (선택)"></div>
+      <div class="cand"><small>후보 2</small><div class="addr-row"><input class="inp" id="c2n" placeholder="이름 (선택)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchCand(2);}"><button class="pend-btn" style="border-style:solid;padding:8px 10px" onclick="searchCand(2)">🔍</button></div><div id="cr2" class="search-result"></div><input class="inp" style="margin-top:5px" id="c2a" placeholder="주소 (선택)"></div>
+      <div class="cand"><small>후보 3</small><div class="addr-row"><input class="inp" id="c3n" placeholder="이름 (선택)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchCand(3);}"><button class="pend-btn" style="border-style:solid;padding:8px 10px" onclick="searchCand(3)">🔍</button></div><div id="cr3" class="search-result"></div><input class="inp" style="margin-top:5px" id="c3a" placeholder="주소 (선택)"></div>
     </div>
     <div class="two">
       <div><label class="fl">날짜</label><select class="inp" id="iDay"></select></div>
@@ -429,6 +548,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catc
 const tripOf = () => db.trips.find(t => t.id === curId);
 
 let pending = false;
+let selectedPlaceCoords = null;
 let curId = null, curDay = 1, editId = null, kind = 'place', calcMode = 'quick', calcTripId = null, calcCat = 'car';
 const CATS = [
   { k: 'car', label: '🚗 차량', ph: '예: 렌터카, 주유' },
@@ -463,6 +583,7 @@ function tripCard(t){
     <h2>${esc(t.name)}${t.start === t.end ? ' <span class="chip">당일치기</span>' : ''}</h2>
     <div class="m">${t.start.replace(/-/g, '.')} – ${t.end.slice(5).replace('-', '.')} · ${n}일 · ${esc(t.region)}</div>
     ${s ? `<div class="mini">최종 정산 <b>${won(s.final)}</b> · 1인당 ${won(s.per)}</div>` : ''}
+    ${t.ended ? `<button class="replay-btn" onclick="event.stopPropagation();openReplay(${t.id},'home')">🎬 여행 돌아보기</button>` : ''}
   </div>`;
 }
 function openTripModal(){
@@ -523,7 +644,9 @@ function renderTrip(d){
   </div>`;
   $('addWrap').style.display = t.ended ? 'none' : 'block';
   $('endWrap').style.display = t.ended ? 'none' : 'block';
+  $('replayWrap').style.display = 'block';
   show('trip', 'trip');
+  refreshNaverRoutes();
 }
 function pendCard(i){
   const kindTxt = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' }[i.type];
@@ -729,6 +852,175 @@ function estLeg(from, to){
   const speed = road < 15 ? 30 : (road < 60 ? 50 : 100);
   return { km: Math.round(road * 10) / 10, mins: Math.max(1, Math.round(road / speed * 60)) };
 }
+/* ===== 네이버 클라우드 길찾기 (프록시 경유: Geocoding · Directions 5) =====
+   API 키는 브라우저가 아니라 프록시(Cloudflare Worker)에만 보관해요.
+   여기에는 프록시 주소만 저장해요. */
+const PKEY = 'trip-naver-proxy';
+const RKEY = 'trip-naver-cache';
+localStorage.removeItem('trip-naver-keys'); // 예전 버전에서 저장된 키 제거
+let naverCache = JSON.parse(localStorage.getItem(RKEY) || '{}');
+const routeFail = new Set();   // 실패는 새로고침하면 다시 시도하도록 메모리에만 보관
+let routeBusy = false, routeErrAt = 0;
+const DEFAULT_PROXY = 'https://naver-travel-search.harry01191.workers.dev';
+// 저장된 값이 없으면 기본 프록시를 쓰고, 설정에서 비워 저장하면(빈 문자열) 프록시를 끄고 추정값을 써요
+const naverProxy = () => { const v = localStorage.getItem(PKEY); return (v === null ? DEFAULT_PROXY : v).replace(/\/+$/, ''); };
+const saveNaverCache = () => { try { localStorage.setItem(RKEY, JSON.stringify(naverCache)); } catch (e) {} };
+const placeKey = p => `${p.addr || p.name || ''}`.trim();   // 이름만 바꿔도 캐시가 깨지지 않게 주소 기준
+const routeId = (a, b) => placeKey(a) + ' → ' + placeKey(b);
+function naverRoute(from, to){ return naverCache[routeId(from, to)] || null; }
+/* 경로 좌표를 최대 max개로 솎아서 저장 (localStorage 용량 절약) */
+function samplePath(path, max){
+  if (!Array.isArray(path) || !path.length) return [];
+  const r = v => Math.round(v * 1e5) / 1e5;
+  const step = Math.max(1, Math.ceil(path.length / max));
+  const out = [];
+  for (let i = 0; i < path.length; i += step) out.push([r(path[i][0]), r(path[i][1])]);
+  const last = path[path.length - 1], lo = out[out.length - 1];
+  if (!lo || lo[0] !== r(last[0]) || lo[1] !== r(last[1])) out.push([r(last[0]), r(last[1])]);
+  return out;
+}
+async function proxyGet(base, path, params){
+  let r;
+  try { r = await fetch(base + path + '?' + new URLSearchParams(params)); }
+  catch (e) { throw new Error('프록시에 연결하지 못했어요. 프록시 주소와 Worker의 ALLOWED_ORIGIN(현재 ' + location.origin + ')을 확인해 주세요'); }
+  if (!r.ok) {
+    let msg = '';
+    try { msg = (await r.json()).error || ''; } catch (e) {}
+    throw new Error(`${r.status}${msg ? ' ' + msg : ''}`);
+  }
+  return r.json();
+}
+async function naverGeocode(q, base){
+  const k = 'geo:' + q;
+  if (naverCache[k]) return naverCache[k];
+  const a = ((await proxyGet(base, '/geocode', { query: q })).addresses || [])[0];
+  if (a) { naverCache[k] = { lng: +a.x, lat: +a.y }; return naverCache[k]; }
+  // 주소가 아니라 가게 이름이면 검색 API로 좌표를 찾아봐요
+  try {
+    const hit = hitsOf(await proxyGet(base, '/search', { query: q, display: 1 }))[0];
+    if (hit && hit.lng) { naverCache[k] = { lng: hit.lng, lat: hit.lat }; return naverCache[k]; }
+  } catch (e) {}
+  return null;
+}
+/* 네이버 검색(지역) 결과 정리: 태그 제거, 좌표(×1e7) 변환 */
+function hitsOf(data){
+  const fix = v => { const n = +v; return !n ? 0 : (n > 1000 ? n / 1e7 : n); };
+  return (data.items || []).map(i => ({
+    name: String(i.title || '').replace(/<[^>]+>/g, '').trim(),
+    addr: String(i.roadAddress || i.address || '').trim(),
+    cat: String(i.category || '').trim(),
+    lng: fix(i.mapx), lat: fix(i.mapy)
+  }));
+}
+let placeHits = [];
+async function searchPlace(){
+  const q = $('iName').value.trim();
+  const box = $('placeResults');
+  if (!q) { toast('검색할 이름을 입력해 주세요'); return; }
+  const base = naverProxy();
+  if (!base) { toast('설정 탭에서 프록시 주소를 먼저 입력해 주세요'); return; }
+  box.innerHTML = '<div class="hit-note">검색 중…</div>';
+  try {
+    const region = (tripOf() || {}).region || '';
+    let hits = hitsOf(await proxyGet(base, '/search', { query: q }));
+    if (!hits.length && region) hits = hitsOf(await proxyGet(base, '/search', { query: region + ' ' + q }));
+    placeHits = hits;
+    box.innerHTML = hits.length
+      ? hits.map((h, i) => `<button class="hit" onclick="pickPlace(${i})"><b>${esc(h.name)}</b><span>${esc(h.addr)}${h.cat ? ' · ' + esc(h.cat) : ''}</span></button>`).join('')
+        + '<div class="hit-note">누르면 이름과 주소가 채워져요</div>'
+      : '<div class="hit-note">검색 결과가 없어요. 지역명을 붙여 보세요 (예: 영덕 대게)</div>';
+  } catch (e) { box.innerHTML = `<div class="hit-note">검색에 실패했어요: ${esc(e.message)}</div>`; }
+}
+function pickPlace(i){
+  const h = placeHits[i]; if (!h) return;
+  $('iName').value = h.name;
+  if (!pending) $('iAddr').value = h.addr;
+  selectedPlaceCoords = (Number.isFinite(h.lat) && Number.isFinite(h.lng) && h.lat > 0 && h.lng > 0) ? { lat: h.lat, lng: h.lng } : null;
+  if (selectedPlaceCoords && h.addr) { naverCache['geo:' + h.addr] = selectedPlaceCoords; saveNaverCache(); }
+  $('placeResults').innerHTML = '';
+  toast('이름과 주소를 채웠어요');
+}
+
+/* 후보 칸 검색 */
+const candHits = {};
+async function searchCand(n){
+  const q = $('c' + n + 'n').value.trim();
+  const box = $('cr' + n);
+  if (!q) { toast('후보 ' + n + ' 이름을 먼저 입력해 주세요'); return; }
+  const base = naverProxy();
+  if (!base) { toast('설정 탭에서 프록시 주소를 먼저 입력해 주세요'); return; }
+  box.innerHTML = '<div class="hit-note">검색 중…</div>';
+  try {
+    const region = (tripOf() || {}).region || '';
+    let hits = hitsOf(await proxyGet(base, '/search', { query: q }));
+    if (!hits.length && region) hits = hitsOf(await proxyGet(base, '/search', { query: region + ' ' + q }));
+    candHits[n] = hits;
+    box.innerHTML = hits.length
+      ? hits.map((h, i) => `<button class="hit" onclick="pickCand(${n},${i})"><b>${esc(h.name)}</b><span>${esc(h.addr)}${h.cat ? ' · ' + esc(h.cat) : ''}</span></button>`).join('')
+      : '<div class="hit-note">검색 결과가 없어요. 지역명을 붙여 보세요</div>';
+  } catch (e) { box.innerHTML = `<div class="hit-note">검색에 실패했어요: ${esc(e.message)}</div>`; }
+}
+function pickCand(n, i){
+  const h = (candHits[n] || [])[i]; if (!h) return;
+  $('c' + n + 'n').value = h.name;
+  $('c' + n + 'a').value = h.addr;
+  if (h.lng && h.addr) { naverCache['geo:' + h.addr] = { lng: h.lng, lat: h.lat }; saveNaverCache(); }
+  $('cr' + n).innerHTML = '';
+  toast('후보 ' + n + '에 채웠어요');
+}
+async function naverDrive(from, to, base){
+  const key = routeId(from, to);
+  if (naverCache[key] || routeFail.has(key)) return null;
+  const a = await naverGeocode(from.addr || from.name, base);
+  const b = await naverGeocode(to.addr || to.name, base);
+  if (!a || !b) { routeFail.add(key); return 'fail'; }
+  const data = await proxyGet(base, '/directions', { start: `${a.lng},${a.lat}`, goal: `${b.lng},${b.lat}`, option: 'trafast' });
+  const s = (data.route || {}).trafast;
+  const sum = s && s[0] && s[0].summary;
+  if (!sum) { routeFail.add(key); return 'fail'; }
+  naverCache[key] = { km: Math.round(sum.distance / 100) / 10, mins: Math.max(1, Math.round(sum.duration / 60000)), path: samplePath(s[0].path, 80) };
+  return 'ok';
+}
+async function refreshNaverRoutes(){
+  const base = naverProxy(), t = tripOf();
+  if (!base || !t || routeBusy || Date.now() - routeErrAt < 60000) return;
+  routeBusy = true;
+  let changed = false;
+  try {
+    for (let d = 1; d <= dayCount(t); d++){
+      const list = t.items.filter(x => x.day === d);
+      for (let k = 1; k < list.length; k++){
+        const a = list[k - 1], b = list[k];
+        if (a.pending || b.pending || b.km || b.mins) continue;
+        const res = await naverDrive(a, b, base);
+        if (res === 'ok') { changed = true; saveNaverCache(); }
+      }
+    }
+  } catch (e) {
+    routeErrAt = Date.now();   // 1분간 재시도 안 함 (토스트 반복 방지)
+    toast('네이버 길찾기를 불러오지 못했어요: ' + e.message);
+  }
+  routeBusy = false;
+  saveNaverCache();
+  if (changed && document.getElementById('trip').classList.contains('on')) renderTrip(curDay);
+}
+function saveNaverProxy(){
+  let u = $('nProxy').value.trim().replace(/\/+$/, '');
+  if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+  localStorage.setItem(PKEY, u);
+  naverCache = {}; routeFail.clear(); routeErrAt = 0; saveNaverCache();
+  $('nProxy').value = u;
+  toast(u ? '프록시 주소를 저장했어요' : '프록시를 지웠어요. 추정값을 써요');
+}
+async function testNaverProxy(){
+  const u = $('nProxy').value.trim().replace(/\/+$/, '');
+  if (!u) { toast('프록시 주소를 먼저 입력해 주세요'); return; }
+  try {
+    const d = await proxyGet(/^https?:\/\//i.test(u) ? u : 'https://' + u, '/geocode', { query: '제주특별자치도 제주시 첨단로 242' });
+    toast((d.addresses || []).length ? '연결 성공! 주소 변환이 잘 돼요 ✅' : '연결은 됐지만 주소 결과가 없어요');
+  } catch (e) { toast('연결 실패: ' + e.message); }
+}
+
 function itemCard(i, prev){
   if (i.pending) return pendCard(i);
   const kindTxt = { place: '📍 장소', food: '🍽 음식점', stay: '🛏 숙소' }[i.type];
@@ -736,18 +1028,22 @@ function itemCard(i, prev){
     ? `<button class="badge done" onclick="toggleDone(${i.id})">${i.type === 'stay' ? '확정' : '방문 완료'}</button>`
     : `<button class="badge planned" onclick="toggleDone(${i.id})">예정</button>`;
   let travel = '';
-  const est = (!i.km && !i.mins && prev && !prev.pending && !i.pending) ? estLeg(prev, i) : null;
-  const dKm = i.km || (est ? est.km : 0), dMin = i.mins || (est ? est.mins : 0);
-  const estTag = est ? ' <span class="chip">추정</span>' : '';
-  let depart = '';
+  const nv = (prev && !prev.pending && !i.pending) ? naverRoute(prev, i) : null;
+  const est = (!i.km && !i.mins && prev && !prev.pending && !i.pending && !nv) ? estLeg(prev, i) : null;
+  const dKm = i.km || (nv ? nv.km : (est ? est.km : 0));
+  const dMin = i.mins || (nv ? nv.mins : (est ? est.mins : 0));
+  const srcTag = (i.km || i.mins) ? '' : (nv ? ' <span class="chip">네이버</span>' : (est ? ' <span class="chip">추정</span>' : ''));
+  const info = [];
   if (i.arr && dMin){
     const [h, m] = i.arr.split(':').map(Number);
     const t0 = ((h * 60 + m - dMin) % 1440 + 1440) % 1440;
-    depart = `<div class="depart">출발 권장 <b>${p2(Math.floor(t0 / 60))}:${p2(t0 % 60)}</b> → 도착 ${i.arr}</div>`;
-  } else if (i.arr) depart = `<div class="time-line">🕒 도착 ${i.arr}</div>`;
-  if (dKm || dMin) travel = `<div class="route"><span class="dot"></span><span class="from">${esc(prev ? prev.name : '현재 위치')} → ${esc(i.name)}</span><span class="dist">${dKm ? dKm + 'km' : ''}${dKm && dMin ? ' · ' : ''}${dMin ? dMin + '분' : ''}${estTag}</span></div>${depart}`;
-  else travel = depart;
-    const amtLabel = i.type === 'stay' ? '숙박비' : '사용 금액';
+    info.push(`출발 권장 <b>${p2(Math.floor(t0 / 60))}:${p2(t0 % 60)}</b>`);
+  }
+  if (dMin) info.push(`소요 ${dMin}분`);
+  if (dKm) info.push(`이동 ${dKm}km`);
+  travel = (i.arr ? `<div class="time-line">🕒 도착 ${i.arr}</div>` : '')
+    + (info.length ? `<div class="depart">${info.join(' · ')}${srcTag}</div>` : '');
+  const amtLabel = i.type === 'stay' ? '숙박비' : '사용 금액';
   return `<div class="item ${i.done ? '' : 'planned'}">
     <div class="top"><div><div class="name">${esc(i.name)}</div><div class="sub">${kindTxt}${i.addr ? ' · ' + esc(i.addr) : ''}</div></div>${badge}</div>
     ${travel}
@@ -782,6 +1078,9 @@ function openItem(id){
   setKind(it ? it.type : 'place');
   $('iName').value = it ? it.name : '';
   $('iAddr').value = it ? it.addr : '';
+  selectedPlaceCoords = (it && Number.isFinite(it.lat) && Number.isFinite(it.lng)) ? { lat: it.lat, lng: it.lng } : null;
+  $('placeResults').innerHTML = '';
+  [1, 2, 3].forEach(n => { $('cr' + n).innerHTML = ''; });
   $('iDay').innerHTML = [...Array(dayCount(t))].map((_, i) =>
     `<option value="${i + 1}">${i + 1}일차 · ${fmtDate(addDays(t.start, i))}</option>`).join('');
   $('iDay').value = it ? it.day : curDay;
@@ -818,6 +1117,8 @@ function saveItem(){
   else if (!name) { toast('이름을 입력해 주세요'); return; }
   const data = {
     type: kind, name: pending ? (name || '') : name, addr: pending ? '' : addr,
+    lat: pending ? null : (selectedPlaceCoords?.lat ?? null),
+    lng: pending ? null : (selectedPlaceCoords?.lng ?? null),
     pending, cands: pending ? cands : [],
     day: +$('iDay').value,
     arr: $('iArr').value,
@@ -837,15 +1138,45 @@ function deleteItem(){
   save(); closeModal(); renderTrip(curDay); toast('삭제했어요');
 }
 
-/* ===== 네이버 지도 길찾기 (현위치 → 목적지) ===== */
-function navTo(id){
+/* ===== 네이버 지도 자동차 길찾기 (출발지: 네이버 지도 앱의 현재 위치) =====
+   slat/slng를 생략하면 네이버 지도 앱이 사용자의 현재 위치를 출발지로 사용합니다. */
+async function navTo(id){
   const it = tripOf().items.find(x => x.id === id);
-  if (!it) return;
-  const q = `${it.name} ${it.addr}`;
-  const web = `https://map.naver.com/p/directions/-/-/-/car/place/-?destination=${encodeURIComponent(q)}`;
-  if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) { window.open(web, '_blank'); return; }
-  location.href = `nmap://route/car?dname=${encodeURIComponent(it.name)}&appname=trip-planner`;
-  setTimeout(() => { if (document.visibilityState === 'visible') location.href = web; }, 1000);
+  if (!it || it.pending) { toast('먼저 목적지를 확정해 주세요'); return; }
+
+  let dest = (Number.isFinite(it.lat) && Number.isFinite(it.lng) && it.lat > 0 && it.lng > 0)
+    ? { lat: it.lat, lng: it.lng } : null;
+  const query = (it.addr || it.name || '').trim();
+  if (!dest && query) {
+    const cached = naverCache['geo:' + query];
+    if (cached && Number.isFinite(cached.lat) && Number.isFinite(cached.lng)) dest = cached;
+  }
+  if (!dest && query && naverProxy()) {
+    try { dest = await naverGeocode(query, naverProxy()); }
+    catch (e) { console.warn('목적지 좌표 조회 실패', e); }
+  }
+  if (!dest || !Number.isFinite(dest.lat) || !Number.isFinite(dest.lng)) {
+    toast('정확한 목적지 좌표를 찾지 못했어요. 장소 검색 결과를 다시 선택해 주세요.');
+    return;
+  }
+
+  // 출발지(slAT/slng)는 일부러 전달하지 않음: 네이버 지도 앱의 현재 위치가 기본 출발지
+  const params = new URLSearchParams({
+    dlat: String(dest.lat), dlng: String(dest.lng),
+    dname: it.name || it.addr || '목적지',
+    appname: location.href.split('#')[0]
+  });
+  const appUrl = `nmap://route/car?${params.toString()}`;
+  const webUrl = `https://map.naver.com/p/directions/-/${dest.lng},${dest.lat},${encodeURIComponent(it.name || it.addr || '목적지')}/-/car`;
+
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    window.open(webUrl, '_blank', 'noopener');
+    return;
+  }
+  location.href = appUrl;
+  setTimeout(() => {
+    if (document.visibilityState === 'visible') location.href = webUrl;
+  }, 1400);
 }
 
 /* ===== 정산 ===== */
@@ -1093,8 +1424,354 @@ function importExcel(input){
   rd.readAsArrayBuffer(f);
 }
 
+/* ===== 여행 돌아보기 (이동 리플레이) =====
+   일정에 넣은 장소를 날짜·순서대로 이은 경로를 직접 그린 지도 위에서 재생해요. (실제 GPS 기록은 아니에요) */
+const RP = { token: 0, from: 'trip', legs: [], stops: [], cum: [], total: 0, t: 0, speed: 2, playing: false, raf: null, last: null, lastStop: -1, dur: 6000, ang: 0, view: null, style: 'proto' };
+const RW = 320, RH = 420;
+const rpMsg = txt => { $('rpLoad').textContent = txt || ''; $('rpLoad').classList.toggle('hidden', !txt); };
+function rpClear(){
+  RP.legs = []; RP.stops = []; RP.cum = []; RP.total = 0; RP.t = 0; RP.lastStop = -1;
+  ['rpGrid', 'rpBase', 'rpCase', 'rpTrail'].forEach(id => $(id).setAttribute('d', ''));
+  RP.view = null;
+  $('rpPins').innerHTML = ''; $('rpTiles').innerHTML = ''; $('rpLbl').textContent = '';
+  $('rpCar').setAttribute('transform', 'translate(-50 -50) rotate(0)');
+  $('rpHud').textContent = '0.0'; $('rpKm').textContent = '0.0 km'; $('rpPlace').textContent = '-';
+  $('rpNow').textContent = ''; $('rpProg').style.width = '0'; $('rpNote').textContent = '';
+  $('rpScaleBar').style.width = '0'; $('rpScaleTxt').textContent = '';
+}
+function rpStop(){
+  RP.playing = false; cancelAnimationFrame(RP.raf); RP.last = null;
+  $('rpBtn').textContent = RP.t >= 1 ? '↺ 다시 보기' : '▶ 재생';
+}
+function backFromReplay(){
+  RP.token++; rpStop();
+  if (RP.from === 'home' || !tripOf()) goHome(); else renderTrip(curDay);
+}
+const RP_STYLES = {
+  proto: { gl: true, attr: '© OpenStreetMap contributors · OpenFreeMap', link: 'https://openfreemap.org' },
+  osm:   { max: 19, attr: '© OpenStreetMap contributors', link: 'https://www.openstreetmap.org/copyright', url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png` },
+  clean: { max: 19, attr: '© OpenStreetMap © CARTO', link: 'https://carto.com/attributions', url: (z, x, y) => `https://${'abcd'[(x + y) % 4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png` },
+  topo:  { max: 17, attr: '© OpenStreetMap, SRTM · © OpenTopoMap', link: 'https://opentopomap.org', url: (z, x, y) => `https://${'abc'[(x + y) % 3]}.tile.opentopomap.org/${z}/${x}/${y}.png` }
+};
+/* ===== 예시풍 벡터 지도 (MapLibre + OpenFreeMap, 키 없음) =====
+   예시 화면의 색감(바다·육지·공원·강·도로)으로 실제 지도 데이터를 그려요. 경로 SVG와 같은 좌표계로 맞춰 겹쳐요. */
+let rpMap = null, rpMapPromise = null;
+function loadMapLibre(){
+  if (window.maplibregl) return Promise.resolve();
+  if (rpMapPromise) return rpMapPromise;
+  rpMapPromise = new Promise((res, rej) => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+    document.head.appendChild(l);
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+    const to = setTimeout(() => { rpMapPromise = null; rej(new Error('timeout')); }, 8000);
+    s.onload = () => { clearTimeout(to); res(); };
+    s.onerror = () => { clearTimeout(to); rpMapPromise = null; rej(new Error('load')); };
+    document.head.appendChild(s);
+  });
+  return rpMapPromise;
+}
+function rpGlStyleJson(){
+  const W = (a, b, c) => ['interpolate', ['exponential', 1.5], ['zoom'], 6, a, 12, b, 18, c];
+  const cls = list => ['match', ['get', 'class'], list, true, false];
+  const nm = ['coalesce', ['get', 'name:ko'], ['get', 'name']];
+  const road = (id, list, minzoom, casing, fill, wc, wf) => [
+    { id: id + '-c', type: 'line', source: 'o', 'source-layer': 'transportation', minzoom, filter: cls(list),
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': casing, 'line-width': wc } },
+    { id: id + '-f', type: 'line', source: 'o', 'source-layer': 'transportation', minzoom, filter: cls(list),
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': fill, 'line-width': wf } }
+  ];
+  return {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: { o: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#F7F4EE' } },
+      { id: 'wood', type: 'fill', source: 'o', 'source-layer': 'landcover', filter: cls(['wood', 'grass']), paint: { 'fill-color': '#E8F0DB', 'fill-opacity': 0.85 } },
+      { id: 'park', type: 'fill', source: 'o', 'source-layer': 'park', paint: { 'fill-color': '#D5E8C4' } },
+      { id: 'water', type: 'fill', source: 'o', 'source-layer': 'water', paint: { 'fill-color': '#CFE6F1' } },
+      { id: 'river', type: 'line', source: 'o', 'source-layer': 'waterway', filter: cls(['river', 'canal']), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#B4D6E6', 'line-width': W(1, 3, 9) } },
+      { id: 'stream', type: 'line', source: 'o', 'source-layer': 'waterway', minzoom: 11, filter: cls(['stream']), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#C6E0EC', 'line-width': W(0.4, 1, 3) } },
+      ...road('minor', ['minor', 'tertiary'], 11, '#E2D9CB', '#FFFFFF', W(0.8, 2.4, 8), W(0.3, 1.5, 6)),
+      ...road('mid', ['secondary', 'primary'], 8, '#E2D9CB', '#FFFFFF', W(1.6, 4, 11), W(0.8, 2.5, 8)),
+      ...road('major', ['motorway', 'trunk'], 5, '#E3C9A8', '#FFF3E0', W(2.2, 5.5, 14), W(1.2, 3.5, 11)),
+      { id: 'water-name', type: 'symbol', source: 'o', 'source-layer': 'water_name', layout: { 'text-field': nm, 'text-font': ['Noto Sans Regular'], 'text-size': 11 }, paint: { 'text-color': '#5D8CA3', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } },
+      { id: 'place', type: 'symbol', source: 'o', 'source-layer': 'place', filter: cls(['city', 'town', 'village']),
+        layout: { 'text-field': nm, 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 6, 10, 12, 13] },
+        paint: { 'text-color': '#7C6A5A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.6 } }
+    ]
+  };
+}
+/* 경로 SVG(viewBox 320×420)의 중심과 배율에 맞는 지도 카메라 */
+function rpGlView(cssW){
+  const v = RP.view; if (!v || !cssW) return null;
+  const ux = (RW / 2 - v.ox) / v.sc, uy = (RH / 2 - v.oy) / v.sc;
+  return { center: [ux * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * uy))) * 180 / Math.PI], zoom: Math.log2(v.sc * (cssW / RW) / 512) };
+}
+function rpGlFail(msg){
+  if (RP.style !== 'proto') return;
+  toast(msg + ' · 일반 지도로 바꿀게요');
+  if (rpMap) { try { rpMap.remove(); } catch (e) {} rpMap = null; }
+  rpStyle('osm');
+}
+async function rpGl(){
+  try { await loadMapLibre(); } catch (e) { rpGlFail('예시풍 지도를 불러오지 못했어요'); return; }
+  if (RP.style !== 'proto') return;
+  const box = $('rpGl'), view = rpGlView(box.clientWidth);
+  if (!view) return;
+  try {
+    if (!rpMap) {
+      rpMap = new maplibregl.Map({ container: box, style: rpGlStyleJson(), center: view.center, zoom: view.zoom, interactive: false, attributionControl: false, fadeDuration: 0 });
+      const timer = setTimeout(() => { if (rpMap && !rpMap.loaded()) rpGlFail('지도 데이터를 불러오지 못했어요'); }, 12000);
+      rpMap.once('load', () => clearTimeout(timer));
+    } else { rpMap.resize(); rpMap.jumpTo(view); }
+  } catch (e) { rpGlFail('이 기기에서는 예시풍 지도를 쓸 수 없어요'); }
+}
+window.addEventListener('resize', () => {
+  if (!rpMap || RP.style !== 'proto') return;
+  const v = rpGlView($('rpGl').clientWidth);
+  if (v) { rpMap.resize(); rpMap.jumpTo(v); }
+});
+/* 배경 지도 타일 그리기 (경로와 같은 웹 메르카토르 좌표계) */
+function rpTiles(){
+  const v = RP.view; if (!v) return;
+  const st = RP_STYLES[RP.style] || RP_STYLES.osm;
+  const gl = !!st.gl;
+  $('rpGl').style.display = gl ? 'block' : 'none';
+  $('rpBg').style.display = gl ? 'none' : '';
+  $('rpGrid').style.display = gl ? 'none' : '';
+  if (gl) {
+    $('rpTiles').innerHTML = '';
+    const a0 = $('rpAttr'); a0.textContent = st.attr; a0.href = st.link;
+    document.querySelectorAll('.rp-sty button').forEach(b => b.classList.toggle('on', b.dataset.m === RP.style));
+    rpGl(); return;
+  }
+  const { ox, oy, sc } = v;
+  const zt = Math.max(3, Math.min(st.max, Math.ceil(Math.log2(sc / 256) - 0.2)));
+  const nT = 2 ** zt, ts = sc / nT;
+  const tx0 = Math.max(0, Math.floor(((0 - ox) / sc) * nT)), tx1 = Math.min(nT - 1, Math.floor(((RW - ox) / sc) * nT));
+  const ty0 = Math.max(0, Math.floor(((0 - oy) / sc) * nT)), ty1 = Math.min(nT - 1, Math.floor(((RH - oy) / sc) * nT));
+  let tiles = '';
+  if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= 36) {
+    for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++)
+      tiles += `<image href="${st.url(zt, tx, ty)}" x="${(ox + tx * ts).toFixed(2)}" y="${(oy + ty * ts).toFixed(2)}" width="${(ts + 0.6).toFixed(2)}" height="${(ts + 0.6).toFixed(2)}" preserveAspectRatio="none" onerror="this.style.display='none'"/>`;
+  }
+  $('rpTiles').innerHTML = tiles;
+  const a = $('rpAttr'); a.textContent = st.attr; a.href = st.link;
+  document.querySelectorAll('.rp-sty button').forEach(b => b.classList.toggle('on', b.dataset.m === RP.style));
+}
+function rpStyle(m){
+  RP.style = m;
+  rpTiles();
+}
+async function rpCoord(it, ctx){
+  const q = it.addr || it.name;
+  const c0 = naverCache['geo:' + q];
+  if (c0) return { lng: c0.lng, lat: c0.lat, approx: false };
+  if (ctx.net) {
+    try { const c = await naverGeocode(q, ctx.base); if (c) return { lng: c.lng, lat: c.lat, approx: false }; }
+    catch (e) { ctx.net = false; }
+  }
+  const g = geoOf(it.name + ' ' + (it.addr || ''));
+  return g ? { lng: g.lng, lat: g.lat, approx: true } : null;
+}
+async function rpLeg(a, b, ca, cb, ctx){
+  const key = routeId(a, b);
+  let nv = naverCache[key];
+  const same = ca.lng === cb.lng && ca.lat === cb.lat;
+  if (ctx.net && !same && !(nv && nv.path) && !routeFail.has(key) && !ca.approx && !cb.approx) {
+    try {
+      const data = await proxyGet(ctx.base, '/directions', { start: `${ca.lng},${ca.lat}`, goal: `${cb.lng},${cb.lat}`, option: 'trafast' });
+      const s = (((data.route || {}).trafast) || [])[0];
+      if (s && s.summary) {
+        nv = { km: Math.round(s.summary.distance / 100) / 10, mins: Math.max(1, Math.round(s.summary.duration / 60000)), path: samplePath(s.path, 80) };
+        naverCache[key] = nv; saveNaverCache();
+      } else routeFail.add(key);
+    } catch (e) { ctx.net = false; }
+  }
+  const pts = (nv && nv.path && nv.path.length > 1) ? nv.path : [[ca.lng, ca.lat], [cb.lng, cb.lat]];
+  const straight = haversine(ca, cb);
+  let km;
+  if (same || straight < 0.05) km = 0;
+  else if (a.day === b.day && b.km) km = b.km;
+  else if (nv && nv.km) km = nv.km;
+  else km = Math.round(straight * 1.35 * 10) / 10;
+  return { pts, km };
+}
+async function openReplay(id, from){
+  if (id) curId = id;
+  const t = tripOf(); if (!t) return;
+  RP.from = from || 'trip';
+  rpStop(); rpClear();
+  const token = ++RP.token;
+  $('rpTitle').textContent = t.name;
+  $('rpMeta').textContent = `${t.start.replace(/-/g, '.')} – ${t.end.slice(5).replace('-', '.')} · ${dayCount(t)}일 · ${t.region}`;
+  rpMsg('경로를 불러오는 중…');
+  show('replay', 'trip');
+  const base = naverProxy();
+  const ctx = { net: !!base, base };
+  const items = [];
+  for (let d = 1; d <= dayCount(t); d++) t.items.filter(x => x.day === d && !x.pending && (x.name || x.addr)).forEach(x => items.push(x));
+  const stops = []; let approx = 0, skipped = 0;
+  for (const it of items){
+    const c = await rpCoord(it, ctx);
+    if (token !== RP.token) return;
+    if (!c) { skipped++; continue; }
+    if (c.approx) approx++;
+    stops.push({ it, c });
+  }
+  if (stops.length < 2) { rpMsg('위치를 확인할 수 있는 장소가 2곳 이상 있어야 해요.\n장소를 추가하거나 주소를 입력해 주세요.'); return; }
+  const raw = [];
+  for (let i = 1; i < stops.length; i++){
+    const L = await rpLeg(stops[i - 1].it, stops[i].it, stops[i - 1].c, stops[i].c, ctx);
+    if (token !== RP.token) return;
+    raw.push(L);
+  }
+  rpBuild(stops, raw, { approx, skipped, noNet: !base || !ctx.net });
+}
+function rpBuild(stops, raw, info){
+  const all = [];
+  raw.forEach(l => l.pts.forEach(p => all.push(p)));
+  stops.forEach(s => all.push([s.c.lng, s.c.lat]));
+  let minLng = 1e9, maxLng = -1e9, minLat = 1e9, maxLat = -1e9;
+  all.forEach(p => { minLng = Math.min(minLng, p[0]); maxLng = Math.max(maxLng, p[0]); minLat = Math.min(minLat, p[1]); maxLat = Math.max(maxLat, p[1]); });
+  // 웹 메르카토르 투영: 지도 타일과 경로가 정확히 겹치도록 같은 좌표계를 써요
+  const mx = lng => (lng + 180) / 360;
+  const my = lat => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2; };
+  const uxMin = mx(minLng), uxMax = mx(maxLng), uyMin = my(maxLat), uyMax = my(minLat);
+  const w = Math.max(uxMax - uxMin, 1e-7), h = Math.max(uyMax - uyMin, 1e-7);
+  const pad = 44;
+  const sc = Math.min((RW - 2 * pad) / w, (RH - 2 * pad) / h);   // 지구 전체(단위 정사각형)를 화면 px로
+  const ox = (RW - w * sc) / 2 - uxMin * sc, oy = (RH - h * sc) / 2 - uyMin * sc;
+  const proj = p => [ox + mx(p[0]) * sc, oy + my(p[1]) * sc];
+  const kmPerPx = 40075 * Math.cos((minLat + maxLat) / 2 * Math.PI / 180) / sc;
+  RP.view = { ox, oy, sc };
+  rpTiles();
+  RP.legs = raw.map(l => {
+    const xy = l.pts.map(proj);
+    const seg = [0];
+    for (let i = 1; i < xy.length; i++) seg.push(seg[i - 1] + Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]));
+    return { xy, seg, len: seg[seg.length - 1], km: l.km };
+  });
+  RP.cum = [0];
+  RP.legs.forEach((l, i) => RP.cum.push(RP.cum[i] + l.km));
+  RP.total = RP.cum[RP.cum.length - 1];
+  if (RP.total <= 0) { RP.legs = []; rpMsg('이동 거리가 없어요. 서로 다른 장소를 2곳 이상 넣어 주세요.'); return; }
+  RP.stops = stops.map((s, i) => ({ name: s.it.name || s.it.addr, day: s.it.day, xy: proj([s.c.lng, s.c.lat]), at: RP.cum[i] }));
+  RP.dur = Math.min(16000, Math.max(5000, 3500 + stops.length * 900));
+  RP.t = 0; RP.lastStop = -1; RP.ang = 0;
+
+  let grid = '';
+  for (let x = 40; x < RW; x += 40) grid += `M${x} 0V${RH}`;
+  for (let y = 40; y < RH; y += 40) grid += `M0 ${y}H${RW}`;
+  $('rpGrid').setAttribute('d', grid);
+  $('rpBase').setAttribute('d', RP.legs.map(l => 'M' + l.xy.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')).join(' '));
+  $('rpPins').innerHTML = RP.stops.map((s, i) =>
+    `<g transform="translate(${s.xy[0].toFixed(1)} ${s.xy[1].toFixed(1)})"><circle class="rp-pin" id="rpPb${i}" r="8"/><text class="rp-num" id="rpPn${i}" y="0.5">${i + 1}</text></g>`).join('');
+  const nice = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+  let nk = nice[0];
+  nice.forEach(v => { if (v / kmPerPx <= 90) nk = v; });
+  $('rpScaleBar').style.width = Math.max(8, nk / kmPerPx).toFixed(0) + 'px';
+  $('rpScaleTxt').textContent = '약 ' + nk + ' km';
+  const notes = ['일정에 넣은 장소를 이은 경로예요. 실제 GPS 기록은 아니에요.'];
+  if (info.noNet) notes.push('네이버 길찾기를 쓰지 못해 장소를 직선으로 이었어요.');
+  if (info.approx) notes.push(`${info.approx}곳은 시·군 중심 좌표로 추정했어요.`);
+  if (info.skipped) notes.push(`위치를 찾지 못한 ${info.skipped}곳은 빠졌어요.`);
+  $('rpNote').textContent = notes.join(' ');
+  rpMsg('');
+  $('rpBtn').textContent = '▶ 재생';
+  rpDraw(0);
+}
+function rpDraw(p){
+  if (!RP.legs.length) return;
+  const km = p * RP.total;
+  let Li = 0;
+  while (Li < RP.legs.length - 1 && km >= RP.cum[Li + 1]) Li++;
+  const leg = RP.legs[Li];
+  const f = leg.km > 0 ? Math.min(1, Math.max(0, (km - RP.cum[Li]) / leg.km)) : 1;
+  const target = f * leg.len;
+  const f1 = n => n.toFixed(1);
+  const s0 = RP.legs[0].xy[0];
+  let d = `M${f1(s0[0])} ${f1(s0[1])}`;
+  for (let i = 0; i < Li; i++) RP.legs[i].xy.forEach(q => { d += ` L${f1(q[0])} ${f1(q[1])}`; });
+  let x = leg.xy[0][0], y = leg.xy[0][1];
+  d += ` L${f1(x)} ${f1(y)}`;
+  for (let i = 1; i < leg.xy.length; i++){
+    const a = leg.xy[i - 1], b = leg.xy[i];
+    if (leg.seg[i] >= target || i === leg.xy.length - 1){
+      const sl = leg.seg[i] - leg.seg[i - 1];
+      const g = sl > 0 ? Math.min(1, Math.max(0, (target - leg.seg[i - 1]) / sl)) : 1;
+      x = a[0] + (b[0] - a[0]) * g; y = a[1] + (b[1] - a[1]) * g;
+      if (sl > 0) RP.ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+      d += ` L${f1(x)} ${f1(y)}`;
+      break;
+    }
+    d += ` L${f1(b[0])} ${f1(b[1])}`;
+  }
+  $('rpTrail').setAttribute('d', d); $('rpCase').setAttribute('d', d);
+  $('rpCar').setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(RP.ang)})`);
+  $('rpHud').textContent = f1(km);
+  $('rpKm').textContent = f1(km) + ' km';
+  $('rpProg').style.width = (p * 100).toFixed(1) + '%';
+
+  let idx = 0;
+  RP.stops.forEach((s, i) => {
+    const hit = km >= s.at - 0.001;
+    $('rpPb' + i).classList.toggle('hit', hit);
+    $('rpPn' + i).classList.toggle('hit', hit);
+    if (hit) idx = i;
+  });
+  const cur = RP.stops[idx], nxt = RP.stops[Math.min(idx + 1, RP.stops.length - 1)];
+  if (idx !== RP.lastStop){
+    RP.lastStop = idx;
+    const pl = $('rpPulse');
+    pl.setAttribute('cx', cur.xy[0]); pl.setAttribute('cy', cur.xy[1]);
+    pl.classList.remove('go'); void pl.getBoundingClientRect(); pl.classList.add('go');
+    const lb = $('rpLbl');
+    lb.textContent = cur.name;
+    const half = Math.min(140, (cur.name || '').length * 5.8 + 6);   // 글자 폭만큼 안쪽으로 밀어서 잘리지 않게
+    lb.setAttribute('x', Math.min(RW - half, Math.max(half, cur.xy[0])));
+    lb.setAttribute('y', cur.xy[1] < 40 ? cur.xy[1] + 26 : cur.xy[1] - 14);
+  }
+  const done = p >= 1;
+  $('rpPlace').textContent = done ? '도착 · ' + RP.stops[RP.stops.length - 1].name : cur.name;
+  $('rpNow').textContent = done
+    ? `🏁 여행 끝! 총 ${RP.total.toFixed(1)} km를 이동했어요`
+    : `▶ ${nxt.name}${nxt.day ? ' (' + (tripOf() && tripOf().start === tripOf().end ? '당일' : nxt.day + '일차') + ')' : ''} 방향으로 이동 중`;
+}
+function rpFrame(ts){
+  if (!$('replay').classList.contains('on')) { rpStop(); return; }
+  if (RP.last === null) RP.last = ts;
+  const dt = ts - RP.last; RP.last = ts;
+  RP.t = Math.min(1, RP.t + dt * RP.speed / RP.dur);
+  rpDraw(RP.t);
+  if (RP.t < 1 && RP.playing) RP.raf = requestAnimationFrame(rpFrame);
+  else rpStop();
+}
+function rpToggle(){
+  if (!RP.legs.length) return;
+  if (RP.playing) { rpStop(); return; }
+  if (RP.t >= 1) { RP.t = 0; RP.lastStop = -1; }
+  RP.playing = true; RP.last = null;
+  $('rpBtn').textContent = '❚❚ 일시정지';
+  RP.raf = requestAnimationFrame(rpFrame);
+}
+function rpSpeed(s){
+  RP.speed = s;
+  document.querySelectorAll('.rp-speed button').forEach(b => b.classList.toggle('on', +b.dataset.s === s));
+}
+function rpReset(){
+  if (!RP.legs.length) return;
+  rpStop(); RP.t = 0; RP.lastStop = -1; rpDraw(0);
+  $('rpBtn').textContent = '▶ 재생';
+}
+
 /* ===== 설정 ===== */
-function tabSetting(){ show('setting', 'setting'); }
+function tabSetting(){
+  $('nProxy').value = naverProxy();
+  show('setting', 'setting');
+}
 
 /* ===== 시작 ===== */
 goHome();
